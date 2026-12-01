@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 import type { Bi } from "@/i18n";
 import T, { B } from "@/components/ui/T";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
-import TechIcon from "@/components/ui/TechIcon";
+import TechOrbit from "@/components/ui/TechOrbit";
 import SocialLinks from "@/components/ui/SocialLinks";
 
 const stats: { value: string; label: Bi }[] = [
@@ -12,17 +12,10 @@ const stats: { value: string; label: Bi }[] = [
   { value: "1", label: { en: "Freelance project", id: "Proyek freelance" } },
 ];
 
-const floating = [
-  { label: "Laravel", className: "-left-4 top-10 sm:-left-10" },
-  { label: "Kotlin", className: "-right-3 top-1/3 sm:-right-8" },
-  { label: "React", className: "-left-2 bottom-16 sm:-left-8" },
-];
-
 export default function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-8 sm:px-8 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr]">
+    <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
-        <SocialLinks className="mb-7" />
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 font-mono text-xs text-accent">
             <span className="relative flex h-2 w-2 shrink-0">
@@ -103,6 +96,7 @@ export default function Hero() {
               }
             />
           </div>
+          <SocialLinks className="mt-6" />
         </div>
 
         <div>
@@ -120,21 +114,13 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-sm lg:max-w-none">
-        <div className="parallax relative mx-auto w-full max-w-[16rem] sm:max-w-[22rem]">
-          <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/60 via-accent/20 to-transparent blur-2xl" />
-          <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
-            <ProfilePhoto />
-          </div>
-
-          {floating.map((chip) => (
-            <span
-              key={chip.label}
-              className={`absolute inline-flex items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-1.5 font-mono text-xs text-accent shadow-lg backdrop-blur ${chip.className}`}
-            >
-              <TechIcon name={chip.label} />
-              {chip.label}
-            </span>
-          ))}
+        <div className="parallax relative mx-auto w-[min(15rem,64vw)] sm:w-[19rem]">
+          <TechOrbit>
+            <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/60 via-accent/20 to-transparent blur-2xl" />
+            <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
+              <ProfilePhoto />
+            </div>
+          </TechOrbit>
         </div>
       </div>
     </section>

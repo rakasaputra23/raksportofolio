@@ -31,7 +31,7 @@ export const site = {
   phoneHref: "+6281359161718",
   location: "Sidoarjo, Jawa Timur, Indonesia",
   github: "https://github.com/rakasaputra23",
-  linkedin: "https://www.linkedin.com/in/mohammadraka-saputra-965652327",
+  linkedin: "https://www.linkedin.com/in/mohammad-raka-saputra-965652327",
   instagram: "https://www.instagram.com/raksvne",
   // Tombol WhatsApp (nomor tidak ditampilkan di halaman, hanya dipakai di link)
   whatsapp: {
