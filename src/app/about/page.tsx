@@ -55,7 +55,7 @@ const principles: { title: Bi; text: Bi; slug: string }[] = [
 
 const himatif = experience.find((e) => e.key === "himatif");
 
-const card = "card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm";
+const card = "card-glow h-full rounded-3xl border border-line bg-surface/60 p-6";
 const chip = "rounded-lg border border-line bg-bg/60 px-2.5 py-1.5 font-mono text-xs text-fg/85";
 
 export default function AboutPage() {

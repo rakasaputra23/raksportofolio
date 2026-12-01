@@ -45,7 +45,7 @@ export default function ContactPage() {
       <div className="mt-12 grid gap-5">
         {/* Email */}
         <div>
-          <div className="card-glow flex flex-col gap-5 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="card-glow flex flex-col gap-5 rounded-3xl border border-line bg-surface/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="font-mono text-xs text-accent">Email</p>
               <a
@@ -67,7 +67,7 @@ export default function ContactPage() {
         <div className="grid gap-5 sm:grid-cols-2">
           {/* WhatsApp: nomor tidak ditampilkan, hanya tombol */}
           <div>
-            <div className="card-glow flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
+            <div className="card-glow flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
               <div>
                 <p className="font-mono text-xs text-accent">WhatsApp</p>
                 <p className="mt-2 font-heading text-xl font-semibold">
@@ -97,7 +97,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div>
-            <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
+            <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
               <p className="font-mono text-xs text-accent">
                 <T en="Location" id="Lokasi" />
               </p>
@@ -112,7 +112,7 @@ export default function ContactPage() {
               href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8"
+              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8"
             >
               <p className="font-mono text-xs text-accent">LinkedIn</p>
               <p className="mt-2 font-heading text-xl font-semibold">Mohammad Raka Saputra</p>
@@ -133,7 +133,7 @@ export default function ContactPage() {
               href={site.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8"
+              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8"
             >
               <p className="font-mono text-xs text-accent">GitHub</p>
               <p className="mt-2 font-heading text-xl font-semibold">{githubHandle}</p>
@@ -151,7 +151,7 @@ export default function ContactPage() {
         </div>
 
         <div>
-          <div className="card-glow flex flex-col gap-4 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="card-glow flex flex-col gap-4 rounded-3xl border border-line bg-surface/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="font-mono text-xs text-accent">Curriculum Vitae</p>
               <p className="mt-2 text-muted">

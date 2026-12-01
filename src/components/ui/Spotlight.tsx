@@ -8,7 +8,10 @@ export default function Spotlight() {
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const onMove = (e: PointerEvent) => {
+    // Layar sentuh tidak butuh efek kursor, jadi listener tidak dipasang.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let frame = 0;
+    const apply = (e: PointerEvent) => {
       const root = document.documentElement.style;
       root.setProperty("--px", `${(e.clientX / window.innerWidth - 0.5) * 14}px`);
       root.setProperty("--py", `${(e.clientY / window.innerHeight - 0.5) * 14}px`);
@@ -20,8 +23,16 @@ export default function Spotlight() {
       card.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 4}deg`);
       card.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 4}deg`);
     };
+    // Maksimal satu pembaruan per frame.
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => apply(e));
+    };
     document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", onMove);
+    };
   }, []);
 
   return (

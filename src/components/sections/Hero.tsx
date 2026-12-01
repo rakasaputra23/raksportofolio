@@ -22,7 +22,7 @@ export default function Hero() {
     <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 font-mono text-xs text-accent backdrop-blur">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 font-mono text-xs text-accent">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
@@ -47,7 +47,7 @@ export default function Hero() {
             {site.focusAreas.map((area) => (
               <li
                 key={area.en}
-                className="rounded-full border border-line bg-surface/60 px-3 py-1 font-mono text-xs text-fg/85 backdrop-blur"
+                className="rounded-full border border-line bg-surface/60 px-3 py-1 font-mono text-xs text-fg/85"
               >
                 <B v={area} />
               </li>
@@ -74,7 +74,7 @@ export default function Hero() {
             </Link>
             <Link
               href={site.cvPage}
-              className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg backdrop-blur transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
+              className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
             >
               <T en="View CV" id="Lihat CV" />
             </Link>
@@ -84,7 +84,7 @@ export default function Hero() {
                   href={site.whatsapp.en}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg backdrop-blur transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
+                  className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
                 >
                   Chat on WhatsApp ↗
                 </a>
@@ -94,7 +94,7 @@ export default function Hero() {
                   href={site.whatsapp.id}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg backdrop-blur transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
+                  className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
                 >
                   Chat WhatsApp ↗
                 </a>

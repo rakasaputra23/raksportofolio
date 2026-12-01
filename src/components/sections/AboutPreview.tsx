@@ -65,7 +65,7 @@ export default function AboutPreview() {
         <div className="grid grid-cols-2 gap-3">
           {facts.map((fact) => (
             <div key={fact.label.en}>
-              <div className="card-glow rounded-2xl border border-line bg-surface/60 p-5 backdrop-blur-sm">
+              <div className="card-glow rounded-2xl border border-line bg-surface/60 p-5">
                 <p className="font-mono text-xs text-accent">
                   <B v={fact.label} />
                 </p>

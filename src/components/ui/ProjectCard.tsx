@@ -16,7 +16,7 @@ export default function ProjectCard({ project, index, large = false }: Props) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card-glow tilt group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/60 backdrop-blur-sm"
+      className="card-glow tilt group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/60"
     >
       {/* Cover: screenshot 1 jika ada, jika tidak tampil visual gradient */}
       <ViewTransition name={`project-${project.slug}`}>
@@ -28,7 +28,7 @@ export default function ProjectCard({ project, index, large = false }: Props) {
           alt={`${project.title} preview`}
           sizes={large ? "(min-width: 1024px) 900px, 100vw" : "(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg/85 via-bg/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg from-10% via-bg/70 via-35% to-transparent to-70%" />
         <span className="absolute left-5 top-4 rounded-full bg-bg/70 px-2.5 py-1 font-mono text-xs text-accent backdrop-blur">
           {String(index + 1).padStart(2, "0")}
         </span>

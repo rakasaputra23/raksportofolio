@@ -21,7 +21,7 @@ export default function ExperiencePreview() {
           <li key={item.key} className="relative">
             <span className="absolute -left-[1.95rem] top-7 h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:-left-[2.45rem]" />
             <div>
-              <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-7">
+              <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-mono text-xs text-accent">
                     <B v={item.period} />

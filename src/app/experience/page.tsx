@@ -35,7 +35,7 @@ export default function ExperiencePage() {
           <li key={item.key} className="relative">
             <span className="absolute -left-[1.95rem] top-8 h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:-left-[2.7rem]" />
             <div>
-              <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
+              <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-mono text-xs text-accent">
                     <B v={item.period} />
@@ -83,7 +83,7 @@ export default function ExperiencePage() {
           <SectionHeading title={<T en="Education" id="Pendidikan" />} />
         </div>
         <div>
-          <div className="card-glow mt-8 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
+          <div className="card-glow mt-8 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
             <h3 className="font-heading text-xl font-semibold">
               <B v={education.program} />
             </h3>
@@ -97,7 +97,7 @@ export default function ExperiencePage() {
           </div>
         </div>
         <div>
-          <div className="card-glow mt-5 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
+          <div className="card-glow mt-5 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
             <h3 className="font-heading text-xl font-semibold">{highSchool.school}</h3>
             <p className="text-muted">
               <B v={highSchool.program} />
@@ -116,7 +116,7 @@ export default function ExperiencePage() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {certifications.map((c) => (
             <div key={c.title.en}>
-              <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm">
+              <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6">
                 <h3 className="font-heading text-lg font-semibold">
                   <B v={c.title} />
                 </h3>

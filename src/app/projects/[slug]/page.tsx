@@ -240,7 +240,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div>
-            <div className="rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm">
+            <div className="rounded-3xl border border-line bg-surface/60 p-6">
               <dl className="space-y-5 text-sm">
                 {project.role && (
                   <div>

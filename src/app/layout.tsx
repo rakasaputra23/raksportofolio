@@ -115,6 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-bg text-fg">
@@ -128,8 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Background layers: grid + blue glow */}
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="bg-grid absolute inset-0" />
-          <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]" />
-          <div className="absolute top-1/3 -right-40 h-[360px] w-[360px] rounded-full bg-accent/10 blur-[120px]" />
+          <div className="bg-glow absolute inset-0" />
         </div>
 
         <Spotlight />

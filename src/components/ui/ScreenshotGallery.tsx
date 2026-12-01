@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import T from "@/components/ui/T";
 
@@ -27,6 +27,22 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
     caption: captions[i] ?? `Screenshot ${i + 1}`,
     captionId: captionsId[i] ?? captions[i] ?? `Tangkapan layar ${i + 1}`,
   }));
+
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const isOpen = active !== null;
+
+  // Saat lightbox terbuka: kunci scroll halaman dan pindahkan fokus, lalu kembalikan.
+  useEffect(() => {
+    if (!isOpen) return;
+    const root = document.documentElement;
+    const previous = document.activeElement as HTMLElement | null;
+    root.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      root.style.overflow = "";
+      previous?.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (active === null) return;
@@ -65,8 +81,8 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
                     }`}
                   >
                     <span
-                      className={`relative block overflow-hidden ${phone ? "rounded-[1.6rem]" : "aspect-[16/10]"}`}
-                      style={phone && it.size ? { aspectRatio: `${it.size.width} / ${it.size.height}` } : undefined}
+                      className={`relative block overflow-hidden ${phone ? "rounded-[1.6rem]" : it.size ? "" : "aspect-[16/10]"}`}
+                      style={it.size ? { aspectRatio: `${it.size.width} / ${it.size.height}` } : undefined}
                     >
                       {failed[it.n] ? (
                         <span className="absolute inset-0 grid place-items-center text-xs text-muted">
@@ -112,6 +128,7 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
             className="fixed inset-0 z-[100] grid place-items-center bg-bg/90 p-4 backdrop-blur-md"
           >
             <button
+              ref={closeRef}
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close"
