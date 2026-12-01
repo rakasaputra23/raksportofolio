@@ -4,15 +4,24 @@ import type { Bi } from "@/i18n";
 import T, { B } from "@/components/ui/T";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
 import TechOrbit from "@/components/ui/TechOrbit";
+import { techCount } from "@/data/techStack";
+import { getGithubActivity } from "@/lib/github";
 import SocialLinks from "@/components/ui/SocialLinks";
 
 const stats: { value: string; label: Bi }[] = [
+  { value: "1+", label: { en: "Year as software developer", id: "Tahun sebagai software developer" } },
   { value: "14", label: { en: "Projects built", id: "Proyek dibangun" } },
+  { value: String(techCount), label: { en: "Technologies used", id: "Teknologi dipakai" } },
   { value: "6 mo", label: { en: "Industry internship", id: "Magang di industri" } },
   { value: "1", label: { en: "Freelance project", id: "Proyek freelance" } },
 ];
 
-export default function Hero() {
+export default async function Hero() {
+  const github = await getGithubActivity();
+  const allStats = github
+    ? [...stats, { value: String(github.repos), label: { en: "Public GitHub repos", id: "Repo publik GitHub" } }]
+    : stats;
+
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
@@ -100,8 +109,8 @@ export default function Hero() {
         </div>
 
         <div>
-          <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6">
-            {stats.map((stat) => (
+          <dl className="mt-12 grid max-w-xl grid-cols-3 gap-x-4 gap-y-6 border-t border-line pt-6">
+            {allStats.map((stat) => (
               <div key={stat.label.en}>
                 <dt className="font-heading text-3xl font-bold tracking-tight text-fg">{stat.value}</dt>
                 <dd className="mt-1 text-xs leading-snug text-muted">

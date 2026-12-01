@@ -52,3 +52,10 @@ export const techStack: TechGroup[] = [
     items: ["Git", "GitHub", "Vercel", "IT Project Management", "Team Coordination"],
   },
 ];
+
+// Keahlian (bukan teknologi) tidak ikut dihitung pada angka "Teknologi".
+const nonTech = new Set([
+  "PDF Generation", "Workflow Design", "Database Management", "IT Technical Support", "Computer Networking",
+  "System Administration", "Cyber Security Basics", "Android Development", "IT Project Management", "Team Coordination",
+]);
+export const techCount = new Set(techStack.flatMap((g) => g.items).filter((item) => !nonTech.has(item))).size;
