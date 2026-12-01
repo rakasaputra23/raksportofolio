@@ -20,8 +20,8 @@ export default async function GithubActivity() {
         title={<T en="GitHub activity" id="Aktivitas GitHub" />}
         description={
           <T
-            en="My public repositories and commit history, updated automatically."
-            id="Repositori publik dan riwayat commit saya, diperbarui otomatis."
+            en="My repositories and commit history, updated automatically. Private work is counted without revealing its details."
+            id="Repositori dan riwayat commit saya, diperbarui otomatis. Karya privat ikut dihitung tanpa membuka detailnya."
           />
         }
       />
@@ -37,8 +37,8 @@ export default async function GithubActivity() {
         <div className="mt-10 space-y-5">
           <dl className="grid grid-cols-3 gap-3 sm:gap-5">
             {[
-              { value: data.repos, en: "Public repositories", id: "Repositori publik" },
-              { value: data.totalCommits, en: "Public commits", id: "Commit publik" },
+              { value: data.repos, en: data.includesPrivate ? "Total repositories" : "Public repositories", id: data.includesPrivate ? "Total repositori" : "Repositori publik" },
+              { value: data.totalCommits, en: data.includesPrivate ? "Total commits" : "Public commits", id: data.includesPrivate ? "Total commit" : "Commit publik" },
               { value: data.lastYearCommits, en: "Commits in the last year", id: "Commit setahun terakhir" },
             ].map((s) => (
               <div key={s.en} className="card-glow rounded-2xl border border-line bg-surface/60 p-4 sm:p-6">
@@ -53,7 +53,7 @@ export default async function GithubActivity() {
           <div className="rounded-3xl border border-line bg-surface/60 p-5 sm:p-6">
             {/* dir="rtl" membuat gulir mulai dari minggu terbaru di layar kecil */}
             <div dir="rtl" className="overflow-x-auto pb-2">
-              <div dir="ltr" role="img" aria-label="Public commit calendar, last 12 months" className="mx-auto flex w-max gap-[3px]">
+              <div dir="ltr" role="img" aria-label="Commit calendar, last 12 months" className="mx-auto flex w-max gap-[3px]">
                 {data.weeks.map((week) => (
                   <div key={week[0].date} className="flex flex-col gap-[3px]">
                     {week.map((d) => (
@@ -81,16 +81,28 @@ export default async function GithubActivity() {
               <T en="Latest commits" id="Commit terbaru" />
             </h3>
             <ol>
-              {data.recent.map((c) => (
-                <li key={c.sha} className="border-t border-line">
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="block rounded-xl px-3 py-3 transition hover:bg-bg/60">
-                    <p className="truncate text-sm text-fg">{c.message}</p>
-                    <p className="mt-1 font-mono text-xs text-muted">
-                      <span className="text-accent">{c.repo}</span> · <T en={formatDate(c.date, "en-GB")} id={formatDate(c.date, "id-ID")} />
-                    </p>
-                  </a>
-                </li>
-              ))}
+              {data.recent.map((c) => {
+                const date = <T en={formatDate(c.date, "en-GB")} id={formatDate(c.date, "id-ID")} />;
+                return (
+                  <li key={c.key} className="border-t border-line">
+                    {c.private ? (
+                      <div className="px-3 py-3">
+                        <p className="text-sm text-muted">
+                          <T en="🔒 Commit in a private repository" id="🔒 Commit di repositori privat" />
+                        </p>
+                        <p className="mt-1 font-mono text-xs text-muted">{date}</p>
+                      </div>
+                    ) : (
+                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="block rounded-xl px-3 py-3 transition hover:bg-bg/60">
+                        <p className="truncate text-sm text-fg">{c.message}</p>
+                        <p className="mt-1 font-mono text-xs text-muted">
+                          <span className="text-accent">{c.repo}</span> · {date}
+                        </p>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </div>
 

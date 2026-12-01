@@ -19,7 +19,7 @@ const stats: { value: string; label: Bi }[] = [
 export default async function Hero() {
   const github = await getGithubActivity();
   const allStats = github
-    ? [...stats, { value: String(github.repos), label: { en: "Public GitHub repos", id: "Repo publik GitHub" } }]
+    ? [...stats, { value: String(github.repos), label: github.includesPrivate ? { en: "GitHub repos", id: "Repo GitHub" } : { en: "Public GitHub repos", id: "Repo publik GitHub" } }]
     : stats;
 
   return (
