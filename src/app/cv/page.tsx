@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { site } from "@/data/site";
-import Reveal from "@/components/ui/Reveal";
 import T from "@/components/ui/T";
 
 export const metadata: Metadata = {
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function CvPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal>
+      <div>
         <p className="font-mono text-sm text-accent">{"// curriculum vitae"}</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
           <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-6xl">
@@ -27,10 +26,10 @@ export default function CvPage() {
             <T en="Download PDF" id="Unduh PDF" />
           </a>
         </div>
-      </Reveal>
+      </div>
 
       {/* Ditampilkan langsung di halaman dengan bingkai yang sama seperti foto profil */}
-      <Reveal delay={0.1}>
+      <div>
         <div className="relative mt-10">
           <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/50 via-accent/15 to-transparent blur-2xl" />
           <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
@@ -48,7 +47,7 @@ export default function CvPage() {
             </div>
           </div>
         </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

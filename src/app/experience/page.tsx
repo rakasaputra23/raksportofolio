@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { certifications, education, experience, highSchool } from "@/data/experience";
 import { zip } from "@/i18n";
-import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal>
+      <div>
         <p className="font-mono text-sm text-accent">{"// experience"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <span className="text-gradient">
@@ -29,13 +28,13 @@ export default function ExperiencePage() {
             id="Pekerjaan freelance, tugas akhir, magang, dan peran kepemimpinan di organisasi kampus saya."
           />
         </p>
-      </Reveal>
+      </div>
 
       <ol className="relative mt-14 space-y-8 border-l border-line pl-6 sm:pl-9">
-        {experience.map((item, i) => (
+        {experience.map((item) => (
           <li key={item.key} className="relative">
             <span className="absolute -left-[1.95rem] top-8 h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:-left-[2.7rem]" />
-            <Reveal delay={i * 0.06}>
+            <div>
               <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-mono text-xs text-accent">
@@ -74,16 +73,16 @@ export default function ExperiencePage() {
                   </ul>
                 )}
               </div>
-            </Reveal>
+            </div>
           </li>
         ))}
       </ol>
 
       <section className="mt-20">
-        <Reveal>
+        <div>
           <SectionHeading title={<T en="Education" id="Pendidikan" />} />
-        </Reveal>
-        <Reveal delay={0.08}>
+        </div>
+        <div>
           <div className="card-glow mt-8 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
             <h3 className="font-heading text-xl font-semibold">
               <B v={education.program} />
@@ -96,8 +95,8 @@ export default function ExperiencePage() {
               <B v={education.note} />
             </p>
           </div>
-        </Reveal>
-        <Reveal delay={0.12}>
+        </div>
+        <div>
           <div className="card-glow mt-5 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
             <h3 className="font-heading text-xl font-semibold">{highSchool.school}</h3>
             <p className="text-muted">
@@ -105,18 +104,18 @@ export default function ExperiencePage() {
             </p>
             <p className="mt-1 font-mono text-xs text-accent">{highSchool.period}</p>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       <section className="mt-20">
-        <Reveal>
+        <div>
           <SectionHeading
             title={<T en="Certifications" id="Sertifikasi" />}
           />
-        </Reveal>
+        </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {certifications.map((c, i) => (
-            <Reveal key={c.title.en} delay={i * 0.08}>
+          {certifications.map((c) => (
+            <div key={c.title.en}>
               <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm">
                 <h3 className="font-heading text-lg font-semibold">
                   <B v={c.title} />
@@ -125,12 +124,12 @@ export default function ExperiencePage() {
                   <B v={c.issuer} />
                 </p>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
 
-      <Reveal>
+      <div>
         <div className="mt-16 text-center">
           <Link
             href="/projects"
@@ -142,7 +141,7 @@ export default function ExperiencePage() {
             </span>
           </Link>
         </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

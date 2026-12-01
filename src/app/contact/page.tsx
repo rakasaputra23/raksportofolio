@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
 import CopyButton from "@/components/ui/CopyButton";
-import Reveal from "@/components/ui/Reveal";
 import T from "@/components/ui/T";
 
 export const metadata: Metadata = {
@@ -19,7 +18,7 @@ const primaryBtn =
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal>
+      <div>
         <p className="font-mono text-sm text-accent">{"// contact"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <T
@@ -41,11 +40,11 @@ export default function ContactPage() {
             id="Mencari lulusan TI untuk pekerjaan software, infrastruktur, atau jaringan, atau punya proyek? Atau sekadar ingin menyapa? Email atau WhatsApp adalah cara tercepat menghubungi saya. Saya senang mendengar dari Anda."
           />
         </p>
-      </Reveal>
+      </div>
 
       <div className="mt-12 grid gap-5">
         {/* Email */}
-        <Reveal>
+        <div>
           <div className="card-glow flex flex-col gap-5 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="font-mono text-xs text-accent">Email</p>
@@ -63,11 +62,11 @@ export default function ContactPage() {
               <CopyButton value={site.email} label={<T en="Copy address" id="Salin alamat" />} />
             </div>
           </div>
-        </Reveal>
+        </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           {/* WhatsApp: nomor tidak ditampilkan, hanya tombol */}
-          <Reveal delay={0.03}>
+          <div>
             <div className="card-glow flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
               <div>
                 <p className="font-mono text-xs text-accent">WhatsApp</p>
@@ -96,19 +95,19 @@ export default function ContactPage() {
                 />
               </div>
             </div>
-          </Reveal>
-          <Reveal delay={0.06}>
+          </div>
+          <div>
             <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
               <p className="font-mono text-xs text-accent">
                 <T en="Location" id="Lokasi" />
               </p>
               <p className="mt-2 font-heading text-xl font-semibold">{site.location}</p>
             </div>
-          </Reveal>
+          </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <Reveal delay={0.06}>
+          <div>
             <a
               href={site.linkedin}
               target="_blank"
@@ -127,9 +126,9 @@ export default function ContactPage() {
                 </span>
               </span>
             </a>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.12}>
+          <div>
             <a
               href={site.github}
               target="_blank"
@@ -148,10 +147,10 @@ export default function ContactPage() {
                 </span>
               </span>
             </a>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal delay={0.18}>
+        <div>
           <div className="card-glow flex flex-col gap-4 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="font-mono text-xs text-accent">Curriculum Vitae</p>
@@ -178,7 +177,7 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </div>
   );

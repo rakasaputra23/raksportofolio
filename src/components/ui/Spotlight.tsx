@@ -9,11 +9,16 @@ export default function Spotlight() {
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
+      const root = document.documentElement.style;
+      root.setProperty("--px", `${(e.clientX / window.innerWidth - 0.5) * 14}px`);
+      root.setProperty("--py", `${(e.clientY / window.innerHeight - 0.5) * 14}px`);
       const card = (e.target as Element).closest<HTMLElement>(".card-glow");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);
       card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      card.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 4}deg`);
+      card.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 4}deg`);
     };
     document.addEventListener("pointermove", onMove, { passive: true });
     return () => document.removeEventListener("pointermove", onMove);

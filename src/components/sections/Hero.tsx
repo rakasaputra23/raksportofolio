@@ -4,7 +4,6 @@ import type { Bi } from "@/i18n";
 import T, { B } from "@/components/ui/T";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
 import TechIcon from "@/components/ui/TechIcon";
-import Reveal from "@/components/ui/Reveal";
 
 const stats: { value: string; label: Bi }[] = [
   { value: "14", label: { en: "Projects built", id: "Proyek dibangun" } },
@@ -13,39 +12,38 @@ const stats: { value: string; label: Bi }[] = [
 ];
 
 const floating = [
-  { label: "Laravel", className: "-left-4 top-10 sm:-left-10", delay: "0s" },
-  { label: "Kotlin", className: "-right-3 top-1/3 sm:-right-8", delay: "1.2s" },
-  { label: "React", className: "-left-2 bottom-16 sm:-left-8", delay: "2.1s" },
+  { label: "Laravel", className: "-left-4 top-10 sm:-left-10" },
+  { label: "Kotlin", className: "-right-3 top-1/3 sm:-right-8" },
+  { label: "React", className: "-left-2 bottom-16 sm:-left-8" },
 ];
 
 export default function Hero() {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
-        <Reveal>
+        <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 font-mono text-xs text-accent backdrop-blur">
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             <T en={site.role} id={site.roleId} />
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
+        <div>
           <h1 className="mt-6 font-heading text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="text-gradient">{site.name}</span>
           </h1>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.16}>
+        <div>
           <p className="mt-5 max-w-xl font-heading text-xl text-fg sm:text-2xl">
             <T en={site.tagline} id={site.taglineId} />
           </p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted">
+          <p className="mt-4 hidden max-w-xl leading-relaxed text-muted sm:block">
             <T en={site.description} id={site.descriptionId} />
           </p>
-          <ul className="mt-5 flex flex-wrap gap-2">
+          <ul className="mt-5 hidden flex-wrap gap-2 sm:flex">
             {site.focusAreas.map((area) => (
               <li
                 key={area.en}
@@ -57,7 +55,6 @@ export default function Hero() {
           </ul>
           <p className="mt-5 inline-flex items-center gap-2.5 text-sm text-fg/90">
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             <T
@@ -65,9 +62,9 @@ export default function Hero() {
               id="Terbuka untuk posisi full-time dan proyek freelance"
             />
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.24}>
+        <div>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/projects"
@@ -104,9 +101,9 @@ export default function Hero() {
               }
             />
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.32}>
+        <div>
           <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6">
             {stats.map((stat) => (
               <div key={stat.label.en}>
@@ -117,11 +114,11 @@ export default function Hero() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
 
-      <Reveal delay={0.2} className="mx-auto w-full max-w-sm lg:max-w-none">
-        <div className="relative mx-auto w-full max-w-[22rem]">
+      <div className="mx-auto w-full max-w-sm lg:max-w-none">
+        <div className="parallax relative mx-auto w-full max-w-[16rem] sm:max-w-[22rem]">
           <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/60 via-accent/20 to-transparent blur-2xl" />
           <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
             <ProfilePhoto />
@@ -130,15 +127,14 @@ export default function Hero() {
           {floating.map((chip) => (
             <span
               key={chip.label}
-              style={{ animationDelay: chip.delay }}
-              className={`animate-float absolute inline-flex items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-1.5 font-mono text-xs text-accent shadow-lg backdrop-blur ${chip.className}`}
+              className={`absolute inline-flex items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-1.5 font-mono text-xs text-accent shadow-lg backdrop-blur ${chip.className}`}
             >
               <TechIcon name={chip.label} />
               {chip.label}
             </span>
           ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

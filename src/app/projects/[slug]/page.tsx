@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import {
   SCREENSHOT_COUNT,
   getAdjacentProjects,
@@ -11,8 +12,8 @@ import {
 } from "@/data/projects";
 import { zip, type Bi } from "@/i18n";
 import TechChip from "@/components/ui/TechChip";
+import { screenshotSize } from "@/lib/screenshots";
 import T, { B } from "@/components/ui/T";
-import Reveal from "@/components/ui/Reveal";
 import ScreenshotGallery from "@/components/ui/ScreenshotGallery";
 
 type Params = { slug: string };
@@ -46,7 +47,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <Reveal>
+    <div>
       <section>
         <p className="font-mono text-xs text-accent">{eyebrow}</p>
         <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -54,7 +55,7 @@ function Section({
         </h2>
         <div className="mt-5">{children}</div>
       </section>
-    </Reveal>
+    </div>
   );
 }
 
@@ -122,7 +123,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
         <T en="All projects" id="Semua proyek" />
       </Link>
 
-      <Reveal>
+      <div>
         <header className="mt-8 max-w-3xl">
           <p className="font-mono text-sm text-accent">
             <T en={project.category} id={id.category} />
@@ -134,19 +135,35 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
             <T en={project.summary} id={id.summary} />
           </p>
         </header>
-      </Reveal>
+      </div>
+
+      {screenshotSize(project.slug, 1) && (
+        <ViewTransition name={`project-${project.slug}`}>
+          <div className="relative mt-10 aspect-[1365/600] overflow-hidden rounded-3xl border border-line bg-surface">
+            <Image
+              src={`/images/projects/${project.slug}/1.png`}
+              alt={`${project.title} preview`}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        </ViewTransition>
+      )}
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_300px]">
         <div className="space-y-14">
-          <Reveal>
+          <div>
             <ScreenshotGallery
               slug={project.slug}
               title={project.title}
               count={SCREENSHOT_COUNT}
+              sizes={Array.from({ length: SCREENSHOT_COUNT }, (_, i) => screenshotSize(project.slug, i + 1))}
               captions={project.screenshotCaptions}
               captionsId={id.screenshotCaptions}
             />
-          </Reveal>
+          </div>
 
           {project.overview && (
             <Section eyebrow="// overview" title={{ en: "Overview", id: "Ikhtisar" }}>
@@ -222,7 +239,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <Reveal delay={0.1}>
+          <div>
             <div className="rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm">
               <dl className="space-y-5 text-sm">
                 {project.role && (
@@ -274,7 +291,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
                 </a>
               )}
             </div>
-          </Reveal>
+          </div>
         </aside>
       </div>
 

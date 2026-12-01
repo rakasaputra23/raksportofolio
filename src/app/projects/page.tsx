@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/ui/ProjectCard";
-import Reveal from "@/components/ui/Reveal";
 import T from "@/components/ui/T";
 
 export const metadata: Metadata = {
@@ -16,7 +15,7 @@ const TOTAL_PROJECTS = 14;
 export default function ProjectsPage() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal>
+      <div>
         <p className="font-mono text-sm text-accent">{"// projects"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <span className="text-gradient">
@@ -29,13 +28,13 @@ export default function ProjectsPage() {
             id="Kumpulan aplikasi web dan mobile, dari sistem pelacakan real-time sampai alat bisnis internal. Buka sebuah proyek untuk melihat masalah, fitur, dan peran saya."
           />
         </p>
-      </Reveal>
+      </div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
-          <Reveal key={project.slug} delay={(i % 2) * 0.08}>
+          <div key={project.slug}>
             <ProjectCard project={project} index={i} />
-          </Reveal>
+          </div>
         ))}
       </div>
 

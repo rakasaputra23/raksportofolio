@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Reveal from "@/components/ui/Reveal";
 import T from "@/components/ui/T";
 
 export const metadata: Metadata = {
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-5 py-24 text-center sm:px-8">
-      <Reveal>
+      <div>
         <p className="font-mono text-sm text-accent">{"// error 404"}</p>
         <h1 className="mt-4 font-heading text-7xl font-bold tracking-tight sm:text-9xl">
           <span className="text-gradient">404</span>
@@ -39,7 +38,7 @@ export default function NotFound() {
             <T en="See my projects" id="Lihat proyek saya" />
           </Link>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

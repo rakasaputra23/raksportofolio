@@ -82,45 +82,6 @@ h2 {
   box-shadow: 0 0 40px -12px rgba(37, 99, 235, 0.55);
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-/* ---- Marquee ikon tech stack (jalan otomatis, berhenti saat hover/sentuh) ---- */
-.marquee {
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-.marquee-track {
-  animation: marquee 34s linear infinite;
-  will-change: transform;
-}
-.marquee-reverse {
-  animation-direction: reverse;
-}
-.marquee:hover .marquee-track,
-.marquee:active .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -130,9 +91,6 @@ h2 {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-  .marquee-track {
-    animation: none !important;
   }
 }
 
@@ -160,4 +118,40 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
   background: rgba(37, 99, 235, 0.28);
   color: #fff;
   box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.35);
+}
+
+/* ---- Skeleton saat gambar dimuat ---- */
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--surface) 30%, #1d2c47 50%, var(--surface) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* ---- Tilt kartu & parallax hero: hanya mouse dan jika gerak diizinkan ---- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    transition: transform 0.2s ease;
+  }
+  .tilt:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .parallax {
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+    transition: transform 0.25s ease-out;
+  }
+}
+
+/* ---- Transisi gambar proyek ke halaman detail ---- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

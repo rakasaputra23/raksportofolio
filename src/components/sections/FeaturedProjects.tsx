@@ -1,13 +1,12 @@
 import { featuredProjects } from "@/data/projects";
 import ProjectCard from "@/components/ui/ProjectCard";
-import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T from "@/components/ui/T";
 
 export default function FeaturedProjects() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <Reveal>
+      <div>
         <SectionHeading
           title={<T en="Selected work" id="Karya pilihan" />}
           description={
@@ -18,13 +17,13 @@ export default function FeaturedProjects() {
           }
           action={{ href: "/projects", label: <T en="All projects" id="Semua proyek" /> }}
         />
-      </Reveal>
+      </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr]">
         {featuredProjects.map((project, i) => (
-          <Reveal key={project.slug} delay={i * 0.08}>
-            <ProjectCard project={project} index={i} />
-          </Reveal>
+          <div key={project.slug} className={i === 0 ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : ""}>
+            <ProjectCard project={project} index={i} large={i === 0} />
+          </div>
         ))}
       </div>
     </section>

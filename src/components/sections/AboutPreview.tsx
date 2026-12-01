@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Bi } from "@/i18n";
-import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
 
@@ -37,7 +36,7 @@ export default function AboutPreview() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <Reveal>
+        <div>
           <SectionHeading
             title={
               <T
@@ -52,12 +51,6 @@ export default function AboutPreview() {
               id="Saya lulusan D3 Teknologi Informasi yang senang mengubah masalah nyata menjadi solusi yang berfungsi. Di pengembangan perangkat lunak, saya membangun aplikasi web dengan Laravel dan React, serta aplikasi mobile dengan Kotlin dan Jetpack Compose."
             />
           </p>
-          <p className="mt-4 leading-relaxed text-muted">
-            <T
-              en="Beyond code, I work with IT support and infrastructure, networking, system administration, and database management. I care about clean structure, practical features, and systems that people can rely on, from the database all the way to the screen."
-              id="Selain kode, saya menangani dukungan dan infrastruktur TI, jaringan, administrasi sistem, dan manajemen database. Saya peduli pada struktur yang rapi, fitur yang praktis, dan sistem yang bisa diandalkan orang, dari database sampai ke layar."
-            />
-          </p>
           <Link
             href="/about"
             className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-white"
@@ -67,11 +60,11 @@ export default function AboutPreview() {
               →
             </span>
           </Link>
-        </Reveal>
+        </div>
 
-        <div className="grid gap-4">
-          {facts.map((fact, i) => (
-            <Reveal key={fact.label.en} delay={i * 0.08}>
+        <div className="grid grid-cols-2 gap-3">
+          {facts.map((fact) => (
+            <div key={fact.label.en}>
               <div className="card-glow rounded-2xl border border-line bg-surface/60 p-5 backdrop-blur-sm">
                 <p className="font-mono text-xs text-accent">
                   <B v={fact.label} />
@@ -83,7 +76,7 @@ export default function AboutPreview() {
                   <B v={fact.sub} />
                 </p>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

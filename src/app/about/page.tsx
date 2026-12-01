@@ -5,7 +5,6 @@ import { techStack } from "@/data/techStack";
 import { site } from "@/data/site";
 import { zip, type Bi } from "@/i18n";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
-import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TechChip from "@/components/ui/TechChip";
 import T, { B } from "@/components/ui/T";
@@ -64,16 +63,16 @@ export default function AboutPage() {
     <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
       {/* Intro */}
       <section className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal className="mx-auto w-full max-w-xs lg:max-w-sm">
+        <div className="mx-auto w-full max-w-xs lg:max-w-sm">
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/50 via-accent/15 to-transparent blur-2xl" />
             <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
               <ProfilePhoto />
             </div>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1}>
+        <div>
           <p className="font-mono text-sm text-accent">{"// about"}</p>
           <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-5xl">
             <T
@@ -129,12 +128,12 @@ export default function AboutPage() {
               <T en="Get in touch" id="Hubungi saya" />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* How I work */}
       <section className="mt-24">
-        <Reveal>
+        <div>
           <SectionHeading
             title={<T en="How I work, in practice" id="Cara kerja saya, dalam praktik" />}
             description={
@@ -144,10 +143,10 @@ export default function AboutPage() {
               />
             }
           />
-        </Reveal>
+        </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {principles.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.08}>
+            <div key={p.slug}>
               <Link href={`/projects/${p.slug}`} className={`${card} group flex flex-col`}>
                 <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-heading text-lg font-semibold">
@@ -163,20 +162,20 @@ export default function AboutPage() {
                   </span>
                 </span>
               </Link>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Education & organization */}
       <section className="mt-24">
-        <Reveal>
+        <div>
           <SectionHeading
             title={<T en="Education & organization" id="Pendidikan & organisasi" />}
           />
-        </Reveal>
+        </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          <Reveal>
+          <div>
             <div className={card}>
               <p className="font-mono text-xs text-accent">
                 <T en="Education" id="Pendidikan" />
@@ -196,9 +195,9 @@ export default function AboutPage() {
                 <span className="font-mono text-xs">{highSchool.period}</span>
               </p>
             </div>
-          </Reveal>
+          </div>
           {himatif && (
-            <Reveal delay={0.08}>
+            <div>
               <div className={card}>
                 <p className="font-mono text-xs text-accent">
                   <T en="Organization" id="Organisasi" /> · <B v={himatif.period} />
@@ -218,14 +217,14 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           )}
         </div>
       </section>
 
       {/* Skills */}
       <section className="mt-24">
-        <Reveal>
+        <div>
           <SectionHeading
             title={<T en="Skills & tools" id="Skill & tools" />}
             description={
@@ -235,10 +234,10 @@ export default function AboutPage() {
               />
             }
           />
-        </Reveal>
+        </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {techStack.map((group, i) => (
-            <Reveal key={group.label} delay={(i % 2) * 0.08}>
+          {techStack.map((group) => (
+            <div key={group.label}>
               <div className={card}>
                 <h3 className="font-heading text-lg font-semibold">{group.label}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -247,20 +246,20 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Training, languages & certifications */}
       <section className="mt-24">
-        <Reveal>
+        <div>
           <SectionHeading
             title={<T en="Training, languages & certifications" id="Pelatihan, bahasa & sertifikasi" />}
           />
-        </Reveal>
+        </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <Reveal>
+          <div>
             <div className={card}>
               <h3 className="font-heading text-lg font-semibold">
                 <T en="Training" id="Pelatihan" />
@@ -273,8 +272,8 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
+          </div>
+          <div>
             <div className={card}>
               <h3 className="font-heading text-lg font-semibold">
                 <T en="Languages" id="Bahasa" />
@@ -292,8 +291,8 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-          </Reveal>
-          <Reveal delay={0.16}>
+          </div>
+          <div>
             <div className={card}>
               <h3 className="font-heading text-lg font-semibold">
                 <T en="Certifications" id="Sertifikasi" />
@@ -311,7 +310,7 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </div>

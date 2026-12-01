@@ -11,15 +11,19 @@ type Props = {
   count: number;
   captions?: string[];
   captionsId?: string[];
+  sizes?: ({ width: number; height: number } | null)[];
 };
 
-export default function ScreenshotGallery({ slug, title, count, captions = [], captionsId = [] }: Props) {
+export default function ScreenshotGallery({ slug, title, count, captions = [], captionsId = [], sizes = [] }: Props) {
   const [failed, setFailed] = useState<Record<number, boolean>>({});
+  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const [active, setActive] = useState<number | null>(null);
 
   const items = Array.from({ length: count }, (_, i) => ({
     n: i + 1,
     src: `/images/projects/${slug}/${i + 1}.png`,
+    size: sizes[i] ?? null,
+    phone: !!sizes[i] && sizes[i]!.height > sizes[i]!.width,
     caption: captions[i] ?? `Screenshot ${i + 1}`,
     captionId: captionsId[i] ?? captions[i] ?? `Tangkapan layar ${i + 1}`,
   }));
@@ -39,36 +43,59 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {items.map((it) => (
-          <figure key={it.n} className="group">
-            <button
-              type="button"
-              disabled={failed[it.n]}
-              onClick={() => setActive(it.n)}
-              aria-label={`Enlarge: ${it.caption}`}
-              className="card-glow relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-primary/15 via-surface to-bg enabled:cursor-zoom-in"
+      {/* Screenshot desktop (landscape) dan HP (portrait) dikelompokkan terpisah */}
+      <div className="space-y-8">
+        {[false, true].map((phone) => {
+          const group = items.filter((it) => it.phone === phone);
+          if (group.length === 0) return null;
+          return (
+            <div
+              key={String(phone)}
+              className={phone ? "flex flex-wrap justify-center gap-5" : "grid gap-4 sm:grid-cols-2"}
             >
-              {failed[it.n] ? (
-                <span className="absolute inset-0 grid place-items-center font-mono text-xs text-muted">
-                  <T en="Screenshot coming soon" id="Tangkapan layar segera hadir" />
-                </span>
-              ) : (
-                <Image
-                  src={it.src}
-                  alt={`${title} — ${it.caption}`}
-                  fill
-                  sizes="(min-width: 1024px) 420px, (min-width: 640px) 45vw, 100vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  onError={() => setFailed((f) => ({ ...f, [it.n]: true }))}
-                />
-              )}
-            </button>
-            <figcaption className="mt-2 px-1 font-mono text-xs text-muted">
-              <T en={it.caption} id={it.captionId} />
-            </figcaption>
-          </figure>
-        ))}
+              {group.map((it) => (
+                <figure key={it.n} className={phone ? "group w-[calc(50%-0.625rem)] max-w-[15rem]" : "group"}>
+                  <button
+                    type="button"
+                    disabled={failed[it.n]}
+                    onClick={() => setActive(it.n)}
+                    aria-label={`Enlarge: ${it.caption}`}
+                    className={`card-glow block w-full border border-line bg-surface enabled:cursor-zoom-in ${
+                      phone ? "rounded-[2rem] p-1.5" : "overflow-hidden rounded-2xl"
+                    }`}
+                  >
+                    <span
+                      className={`relative block overflow-hidden ${phone ? "rounded-[1.6rem]" : "aspect-[16/10]"}`}
+                      style={phone && it.size ? { aspectRatio: `${it.size.width} / ${it.size.height}` } : undefined}
+                    >
+                      {failed[it.n] ? (
+                        <span className="absolute inset-0 grid place-items-center text-xs text-muted">
+                          <T en="Screenshot coming soon" id="Tangkapan layar segera hadir" />
+                        </span>
+                      ) : (
+                        <>
+                          {!loaded[it.n] && <span aria-hidden className="skeleton" />}
+                          <Image
+                            src={it.src}
+                            alt={`${title} — ${it.caption}`}
+                            fill
+                            sizes={phone ? "240px" : "(min-width: 1024px) 420px, (min-width: 640px) 45vw, 100vw"}
+                            className="object-cover object-top"
+                            onLoad={() => setLoaded((v) => ({ ...v, [it.n]: true }))}
+                            onError={() => setFailed((f) => ({ ...f, [it.n]: true }))}
+                          />
+                        </>
+                      )}
+                    </span>
+                  </button>
+                  <figcaption className="mt-2 px-1 text-center text-xs text-muted">
+                    <T en={it.caption} id={it.captionId} />
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          );
+        })}
       </div>
 
       <AnimatePresence>
