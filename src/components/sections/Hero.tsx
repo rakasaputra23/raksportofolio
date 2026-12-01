@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { projects } from "@/data/projects";
 import type { Bi } from "@/i18n";
 import T, { B } from "@/components/ui/T";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
 import Reveal from "@/components/ui/Reveal";
 
 const stats: { value: string; label: Bi }[] = [
-  { value: String(projects.length), label: { en: "Projects built", id: "Proyek dibangun" } },
-  { value: "3", label: { en: "Apps in my final project", id: "Aplikasi di tugas akhir saya" } },
+  { value: "14", label: { en: "Projects built", id: "Proyek dibangun" } },
   { value: "6 mo", label: { en: "Industry internship", id: "Magang di industri" } },
+  { value: "1", label: { en: "Freelance project", id: "Proyek freelance" } },
 ];
 
 const floating = [
