@@ -1,8 +1,29 @@
 
 import { techStack } from "@/data/techStack";
+import TechIcon from "@/components/ui/TechIcon";
 import TechChip from "@/components/ui/TechChip";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
+
+const rowTop = ["React", "Next.js", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "MySQL", "Filament", "Inertia.js"];
+const rowBottom = ["Kotlin", "Jetpack Compose", "Android", "Firebase", "Git", "GitHub", "Linux", "Nginx", "Vercel"];
+
+function MarqueeRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+  // Daftar digandakan agar loop -50% terlihat mulus tanpa jeda.
+  const loop = [...items, ...items];
+  return (
+    <div className="marquee overflow-hidden py-2" aria-hidden="true">
+      <div className={`marquee-track flex w-max ${reverse ? "marquee-reverse" : ""}`}>
+        {loop.map((name, i) => (
+          <div key={`${name}-${i}`} className="mr-4 flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-surface/70 px-5 py-4">
+            <TechIcon name={name} className="h-7 w-7" />
+            <span className="text-sm font-medium">{name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function TechStack() {
   return (
@@ -17,6 +38,11 @@ export default function TechStack() {
             />
           }
         />
+      </div>
+
+      <div className="-mx-5 mt-10 space-y-2 sm:-mx-8">
+        <MarqueeRow items={rowTop} />
+        <MarqueeRow items={rowBottom} reverse />
       </div>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-6">
