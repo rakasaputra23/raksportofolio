@@ -12,7 +12,7 @@ import T, { B } from "@/components/ui/T";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Mohammad Raka Saputra, an Information Technology graduate working across software development, IT support, and networking.",
+    "About Mohammad Raka Saputra, an Information Technology graduate working across software development, web and mobile applications, IT infrastructure, networking, and system administration.",
   alternates: { canonical: "/about" },
 };
 
@@ -91,8 +91,8 @@ export default function AboutPage() {
           <div className="mt-6 space-y-4 leading-relaxed text-muted">
             <p>
               <T
-                en="I am a D3 Information Technology graduate from Politeknik Negeri Madiun and a software development enthusiast who enjoys turning real-world needs into working software. As a freelance developer I build web applications with PHP, Laravel, and React, and mobile apps with Kotlin and Jetpack Compose."
-                id="Saya lulusan D3 Teknologi Informasi Politeknik Negeri Madiun dan peminat pengembangan perangkat lunak yang senang mengubah kebutuhan dunia nyata menjadi perangkat lunak yang berfungsi. Sebagai freelance developer saya membangun aplikasi web dengan PHP, Laravel, dan React, serta aplikasi mobile dengan Kotlin dan Jetpack Compose."
+                en="I am a D3 Information Technology graduate from Politeknik Negeri Madiun who enjoys turning real-world needs into working solutions. In software development I build web applications with PHP, Laravel, and React, and mobile apps with Kotlin and Jetpack Compose."
+                id="Saya lulusan D3 Teknologi Informasi Politeknik Negeri Madiun yang senang mengubah kebutuhan dunia nyata menjadi solusi yang berfungsi. Di pengembangan perangkat lunak, saya membangun aplikasi web dengan PHP, Laravel, dan React, serta aplikasi mobile dengan Kotlin dan Jetpack Compose."
               />
             </p>
             <p>
@@ -103,8 +103,8 @@ export default function AboutPage() {
             </p>
             <p>
               <T
-                en="My interests also cover the wider IT field: IT support, computer networking, and database management. During my internship I handled IT technical support and data management alongside development work."
-                id="Minat saya juga mencakup bidang TI yang lebih luas: dukungan TI, jaringan komputer, dan manajemen database. Selama magang saya menangani dukungan teknis TI dan pengelolaan data di samping pekerjaan pengembangan."
+                en="My work also covers the wider IT field: IT support and infrastructure, networking, system administration, and database management. During my internship I handled IT technical support and data management alongside development work."
+                id="Bidang saya juga mencakup TI yang lebih luas: dukungan dan infrastruktur TI, jaringan, administrasi sistem, dan manajemen database. Selama magang saya menangani dukungan teknis TI dan pengelolaan data di samping pekerjaan pengembangan."
               />
             </p>
             <p>

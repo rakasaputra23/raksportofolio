@@ -4,19 +4,20 @@ export const site = {
   role: "Information Technology Graduate",
   roleId: "Lulusan Teknologi Informasi",
   headline:
-    "Information Technology Graduate | Software Development Enthusiast | Freelance Web & Mobile Developer | IT Support & Networking",
+    "Information Technology Graduate | Software Development | Web & Mobile Applications | IT Support & Infrastructure | Networking & System Administration",
   focusAreas: [
     { en: "Software Development", id: "Pengembangan Perangkat Lunak" },
-    { en: "Freelance Web & Mobile", id: "Freelance Web & Mobile" },
-    { en: "IT Support & Networking", id: "Dukungan TI & Jaringan" },
+    { en: "Web & Mobile Applications", id: "Aplikasi Web & Mobile" },
+    { en: "IT Support & Infrastructure", id: "Dukungan & Infrastruktur TI" },
+    { en: "Networking & System Administration", id: "Jaringan & Administrasi Sistem" },
   ],
-  focus: "Software Development & IT Support",
-  tagline: "From web and mobile applications to IT support and networking.",
-  taglineId: "Dari aplikasi web dan mobile sampai dukungan TI dan jaringan.",
+  focus: "Software Development, IT Infrastructure & Networking",
+  tagline: "Software, web and mobile applications, IT infrastructure, and networking.",
+  taglineId: "Perangkat lunak, aplikasi web dan mobile, infrastruktur TI, dan jaringan.",
   description:
-    "D3 Information Technology graduate and software development enthusiast. As a freelance developer I build web apps with PHP and Laravel and mobile apps with Kotlin and Jetpack Compose, and I also work across IT support, networking, and database management.",
+    "D3 Information Technology graduate working across software development, web and mobile applications, IT support and infrastructure, and networking and system administration. I build with PHP, Laravel, Kotlin, and Jetpack Compose, and work with Linux VPS deployment and database management.",
   descriptionId:
-    "Lulusan D3 Teknologi Informasi dan peminat pengembangan perangkat lunak. Sebagai freelance developer saya membangun aplikasi web dengan PHP dan Laravel serta aplikasi mobile dengan Kotlin dan Jetpack Compose, dan saya juga bekerja di bidang dukungan TI, jaringan, dan manajemen database.",
+    "Lulusan D3 Teknologi Informasi yang bergerak di pengembangan perangkat lunak, aplikasi web dan mobile, dukungan dan infrastruktur TI, serta jaringan dan administrasi sistem. Saya membangun dengan PHP, Laravel, Kotlin, dan Jetpack Compose, serta menangani deployment VPS Linux dan manajemen database.",
   // URL situs. Atur NEXT_PUBLIC_SITE_URL di environment (mis. domain sendiri) agar sitemap,
   // canonical, dan gambar share preview memakai alamat yang benar. Di Vercel, otomatis memakai
   // domain produksi proyek jika variabel itu tidak diisi.

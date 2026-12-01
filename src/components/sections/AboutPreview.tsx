@@ -15,15 +15,15 @@ const facts: { label: Bi; value: Bi; sub: Bi }[] = [
   },
   {
     label: { en: "Focus", id: "Fokus" },
-    value: { en: "Software Development & IT Support", id: "Pengembangan Perangkat Lunak & Dukungan TI" },
-    sub: { en: "Laravel · React · Kotlin · Networking", id: "Laravel · React · Kotlin · Jaringan" },
+    value: { en: "Software, IT Infrastructure & Networking", id: "Perangkat Lunak, Infrastruktur TI & Jaringan" },
+    sub: { en: "Web & Mobile · IT Support · System Administration", id: "Web & Mobile · Dukungan TI · Administrasi Sistem" },
   },
   {
     label: { en: "Now", id: "Saat ini" },
-    value: { en: "Freelance Full-Stack Developer", id: "Freelance Full-Stack Developer" },
+    value: { en: "Open to IT Opportunities", id: "Terbuka untuk Peluang di Bidang TI" },
     sub: {
-      en: "Open to full-time roles and freelance work",
-      id: "Terbuka untuk posisi full-time dan pekerjaan freelance",
+      en: "Full-time roles and freelance work",
+      id: "Posisi full-time dan pekerjaan freelance",
     },
   },
   {
@@ -49,14 +49,14 @@ export default function AboutPreview() {
           />
           <p className="mt-6 leading-relaxed text-muted">
             <T
-              en="I am a D3 Information Technology graduate and software development enthusiast who enjoys turning real problems into working solutions. As a freelance developer I build web applications with Laravel and React, and mobile apps with Kotlin and Jetpack Compose."
-              id="Saya lulusan D3 Teknologi Informasi dan peminat pengembangan perangkat lunak yang senang mengubah masalah nyata menjadi solusi yang berfungsi. Sebagai freelance developer saya membangun aplikasi web dengan Laravel dan React, serta aplikasi mobile dengan Kotlin dan Jetpack Compose."
+              en="I am a D3 Information Technology graduate who enjoys turning real problems into working solutions. In software development I build web applications with Laravel and React, and mobile apps with Kotlin and Jetpack Compose."
+              id="Saya lulusan D3 Teknologi Informasi yang senang mengubah masalah nyata menjadi solusi yang berfungsi. Di pengembangan perangkat lunak, saya membangun aplikasi web dengan Laravel dan React, serta aplikasi mobile dengan Kotlin dan Jetpack Compose."
             />
           </p>
           <p className="mt-4 leading-relaxed text-muted">
             <T
-              en="Beyond code, I am comfortable with IT support, computer networking, and database management. I care about clean structure, practical features, and systems that people can rely on, from the database all the way to the screen."
-              id="Selain kode, saya nyaman dengan dukungan TI, jaringan komputer, dan manajemen database. Saya peduli pada struktur yang rapi, fitur yang praktis, dan sistem yang bisa diandalkan orang, dari database sampai ke layar."
+              en="Beyond code, I work with IT support and infrastructure, networking, system administration, and database management. I care about clean structure, practical features, and systems that people can rely on, from the database all the way to the screen."
+              id="Selain kode, saya menangani dukungan dan infrastruktur TI, jaringan, administrasi sistem, dan manajemen database. Saya peduli pada struktur yang rapi, fitur yang praktis, dan sistem yang bisa diandalkan orang, dari database sampai ke layar."
             />
           </p>
           <Link

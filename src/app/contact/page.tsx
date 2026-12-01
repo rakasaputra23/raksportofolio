@@ -37,8 +37,8 @@ export default function ContactPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-muted">
           <T
-            en="Looking for an IT graduate, a freelance web or mobile developer, or have a project in mind? Or just want to say hello? Email or WhatsApp are the fastest ways to reach me. I am happy to hear from you."
-            id="Mencari lulusan TI, freelance developer web atau mobile, atau punya proyek? Atau sekadar ingin menyapa? Email atau WhatsApp adalah cara tercepat menghubungi saya. Saya senang mendengar dari Anda."
+            en="Looking for an IT graduate for software, infrastructure, or networking work, or have a project in mind? Or just want to say hello? Email or WhatsApp are the fastest ways to reach me. I am happy to hear from you."
+            id="Mencari lulusan TI untuk pekerjaan software, infrastruktur, atau jaringan, atau punya proyek? Atau sekadar ingin menyapa? Email atau WhatsApp adalah cara tercepat menghubungi saya. Saya senang mendengar dari Anda."
           />
         </p>
       </Reveal>

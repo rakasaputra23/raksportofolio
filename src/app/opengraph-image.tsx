@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 14 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
           {tags.map((t) => (
             <div
               key={t}
