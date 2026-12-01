@@ -114,7 +114,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-sm lg:max-w-none">
-        <div className="parallax relative mx-auto w-[min(15rem,64vw)] sm:w-[19rem]">
+        <div className="parallax relative mx-auto my-14 w-[min(15rem,64vw)] sm:w-[19rem]">
           <TechOrbit>
             <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/60 via-accent/20 to-transparent blur-2xl" />
             <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">

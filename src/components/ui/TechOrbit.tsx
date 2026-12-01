@@ -8,47 +8,19 @@ const techs = [
   "Android", "Firebase", "MySQL", "Linux", "Git",
 ];
 
-// Bentuk cincin, dalam satuan lebar foto: jari-jari, kemiringan, dan posisi vertikal.
-const RADIUS_X = 0.6;
-const RADIUS_Y = 0.17;
-const TILT = (-9 * Math.PI) / 180;
-const CENTER_Y = "42%";
-const SECONDS_PER_TURN = 22;
+// Cincin tegak yang mengitari foto, dalam satuan lebar foto. Cukup lebar dan tinggi
+// agar ikon hanya melintas di tepi foto dan tidak menutupi orang di tengahnya.
+const RADIUS_X = 0.62;
+const RADIUS_Y = 0.76;
+const SECONDS_PER_TURN = 28;
 
 function place(index: number, turn: number): CSSProperties {
   const angle = (index / techs.length + turn) * Math.PI * 2;
-  const x = Math.cos(angle) * RADIUS_X;
-  const y = Math.sin(angle) * RADIUS_Y;
-  const rx = x * Math.cos(TILT) - y * Math.sin(TILT);
-  const ry = x * Math.sin(TILT) + y * Math.cos(TILT);
-  // depth: 0 = paling belakang, 1 = paling depan
-  const depth = (Math.sin(angle) + 1) / 2;
+  const x = Math.cos(angle) * RADIUS_X * 100;
+  const y = Math.sin(angle) * RADIUS_Y * 100;
   return {
-    transform: `translate(-50%, -50%) translate(${(rx * 100).toFixed(2)}cqw, ${(ry * 100).toFixed(2)}cqw) scale(${(0.72 + depth * 0.38).toFixed(3)})`,
-    opacity: Number((0.55 + depth * 0.45).toFixed(3)),
-    zIndex: Math.sin(angle) > 0 ? 30 : 1,
+    transform: `translate(-50%, -50%) translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw)`,
   };
-}
-
-// Setengah garis cincin: bagian belakang berada di balik foto, bagian depan di atasnya.
-function RingLine({ front }: { front: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`pointer-events-none absolute left-1/2 rounded-[50%] border ${
-        front
-          ? "z-20 border-accent/70 drop-shadow-[0_0_6px_rgba(96,165,250,0.8)]"
-          : "z-[1] border-accent/35"
-      }`}
-      style={{
-        top: CENTER_Y,
-        width: `${RADIUS_X * 200}cqw`,
-        height: `${RADIUS_Y * 200}cqw`,
-        transform: `translate(-50%, -50%) rotate(${TILT}rad)`,
-        clipPath: front ? "inset(50% -10px -10px -10px)" : "inset(-10px -10px 50% -10px)",
-      }}
-    />
-  );
 }
 
 // Cincin ikon teknologi yang berputar mengelilingi foto (children).
@@ -85,9 +57,13 @@ export default function TechOrbit({ children }: { children: ReactNode }) {
 
   return (
     <div ref={rootRef} className="relative isolate [container-type:inline-size]">
-      <RingLine front={false} />
+      {/* Garis cincin berada di balik foto */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-accent/40 shadow-[0_0_24px_-6px_rgba(96,165,250,0.6)]"
+        style={{ width: `${RADIUS_X * 200}cqw`, height: `${RADIUS_Y * 200}cqw` }}
+      />
       <div className="relative z-10">{children}</div>
-      <RingLine front />
       <ul aria-label="Tech stack">
         {techs.map((name, i) => (
           <li
@@ -96,8 +72,8 @@ export default function TechOrbit({ children }: { children: ReactNode }) {
               itemRefs.current[i] = el;
             }}
             title={name}
-            className="absolute left-1/2 grid h-10 w-10 place-items-center rounded-full border border-accent/40 bg-bg/90 shadow-[0_0_18px_-4px_rgba(37,99,235,0.9)] sm:h-12 sm:w-12"
-            style={{ top: CENTER_Y, ...place(i, 0) }}
+            className="absolute left-1/2 top-1/2 z-20 grid h-9 w-9 place-items-center rounded-full border border-accent/40 bg-bg/90 shadow-[0_0_18px_-4px_rgba(37,99,235,0.9)] sm:h-11 sm:w-11"
+            style={place(i, 0)}
           >
             <TechIcon name={name} className="h-5 w-5 sm:h-6 sm:w-6" />
             <span className="sr-only">{name}</span>
