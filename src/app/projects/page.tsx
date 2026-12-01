@@ -17,13 +17,13 @@ export default function ProjectsPage() {
         <p className="font-mono text-sm text-accent">{"// projects"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <span className="text-gradient">
-            <T en="Things I have built" id="Yang sudah saya bangun" />
+            <T en="Featured projects" id="Proyek unggulan" />
           </span>
         </h1>
         <p className="mt-5 max-w-2xl text-muted">
           <T
-            en="A collection of web and mobile applications, from real-time tracking systems to internal business tools. Open a project to see the problem, features, and my role."
-            id="Kumpulan aplikasi web dan mobile, dari sistem pelacakan real-time sampai alat bisnis internal. Buka sebuah proyek untuk melihat masalah, fitur, dan peran saya."
+            en="A selection of my web and mobile applications, from real-time tracking systems to internal business tools. Open a project to see the problem, features, and my role."
+            id="Pilihan aplikasi web dan mobile saya, dari sistem pelacakan real-time sampai alat bisnis internal. Buka sebuah proyek untuk melihat masalah, fitur, dan peran saya."
           />
         </p>
       </Reveal>
