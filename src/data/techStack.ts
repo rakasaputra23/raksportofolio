@@ -10,12 +10,12 @@ export const techStack: TechGroup[] = [
   {
     label: "Frontend",
     hint: { en: "Interfaces that feel fast and clear", id: "Antarmuka yang terasa cepat dan jelas" },
-    items: ["React", "Next.js", "Inertia.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+    items: ["React", "Next.js", "Inertia.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "JavaScript", "Alpine.js", "Recharts"],
   },
   {
     label: "Backend",
     hint: { en: "APIs and admin systems", id: "API dan sistem admin" },
-    items: ["Laravel", "PHP", "MySQL", "REST API", "Filament", "PDF Generation", "Workflow Design", "Database Management"],
+    items: ["Laravel", "PHP", "MySQL", "REST API", "Filament", "PDF Generation", "Workflow Design", "Database Management", "Laravel Sanctum", "DOMPDF", "Laravel Excel", "QR Code"],
   },
   {
     label: "IT Support & Networking",
@@ -27,12 +27,24 @@ export const techStack: TechGroup[] = [
       "Linux & VPS Deployment",
       "Nginx",
       "Cyber Security Basics",
+      "Kali Linux",
+      "DVWA",
     ],
   },
   {
     label: "Mobile",
     hint: { en: "Native Android applications", id: "Aplikasi Android native" },
-    items: ["Kotlin", "Jetpack Compose", "Android Development", "Firebase", "Google Maps API"],
+    items: ["Kotlin", "Jetpack Compose", "Android Development", "Firebase", "Google Maps API", "Java", "Retrofit", "Room", "Flutter"],
+  },
+  {
+    label: "Machine Learning & Data",
+    hint: { en: "From datasets to interactive models", id: "Dari dataset sampai model interaktif" },
+    items: ["Python", "scikit-learn", "pandas", "NumPy", "Matplotlib", "Seaborn", "Streamlit", "Altair"],
+  },
+  {
+    label: "Internet of Things",
+    hint: { en: "Sensors, microcontrollers, and live alerts", id: "Sensor, mikrokontroler, dan notifikasi langsung" },
+    items: ["ESP32", "Arduino", "C++", "DHT22 Sensor", "MQ-9 Gas Sensor", "PIR Motion Sensor", "Telegram Bot"],
   },
   {
     label: "Tools",

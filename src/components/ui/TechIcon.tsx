@@ -1,6 +1,8 @@
 import {
   siAndroid, siFilament, siFirebase, siGit, siGithub, siGooglemaps, siInertia,
   siJetpackcompose, siKotlin, siLaravel, siLinux, siMysql, siNextdotjs, siNginx,
+  siAlpinedotjs, siArduino, siCplusplus, siEspressif, siFlutter, siJavascript, siKalilinux,
+  siNumpy, siOpenjdk, siPandas, siPython, siScikitlearn, siStreamlit, siTelegram,
   siPhp, siReact, siShadcnui, siTailwindcss, siTypescript, siVercel, siVite,
 } from "simple-icons";
 
@@ -32,6 +34,21 @@ const brands: Record<string, Brand> = {
   Nginx: siNginx,
   "Linux & VPS Deployment": siLinux,
   Linux: siLinux,
+  JavaScript: siJavascript,
+  "Alpine.js": siAlpinedotjs,
+  "Laravel Sanctum": siLaravel,
+  Java: siOpenjdk,
+  Flutter: siFlutter,
+  Python: siPython,
+  "scikit-learn": siScikitlearn,
+  pandas: siPandas,
+  NumPy: siNumpy,
+  Streamlit: siStreamlit,
+  ESP32: siEspressif,
+  Arduino: siArduino,
+  "C++": siCplusplus,
+  "Telegram Bot": siTelegram,
+  "Kali Linux": siKalilinux,
 };
 
 // Warna merek yang terlalu gelap untuk latar gelap diganti agar tetap terbaca.
@@ -39,10 +56,17 @@ const readable: Record<string, string> = {
   "000000": "#ffffff",
   "181717": "#ffffff",
   "4479A1": "#6fb3dd",
+  "150458": "#a99cf0",
+  "013243": "#6fa8dc",
+  "02569B": "#47c5fb",
 };
 
 // Ikon garis untuk keahlian yang tidak punya logo merek.
 const glyphs: [RegExp, string][] = [
+  [/sensor/i, "M12 12h.01M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.5 5.5a9 9 0 000 13M18.5 5.5a9 9 0 010 13"],
+  [/matplotlib|seaborn|altair|recharts/i, "M4 4v16h16M8 16v-5M13 16V7M18 16v-8"],
+  [/qr/i, "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"],
+  [/dvwa/i, "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01"],
   [/network/i, "M12 3v6M5 21v-4h14v4M12 9v8M9 3h6v6H9z"],
   [/security|verification/i, "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"],
   [/support/i, "M4 14v-2a8 8 0 0116 0v2M4 14h4v6H5a1 1 0 01-1-1zM20 14h-4v6h3a1 1 0 001-1z"],

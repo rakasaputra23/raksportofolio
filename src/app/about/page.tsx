@@ -229,8 +229,8 @@ export default function AboutPage() {
             title={<T en="Skills & tools" id="Skill & tools" />}
             description={
               <T
-                en="The technologies I use most often across web, backend, and mobile."
-                id="Teknologi yang paling sering saya pakai di web, backend, dan mobile."
+                en="The technologies I use across web, backend, mobile, data, and IoT."
+                id="Teknologi yang saya pakai di web, backend, mobile, data, dan IoT."
               />
             }
           />

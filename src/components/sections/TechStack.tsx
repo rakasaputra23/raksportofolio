@@ -5,8 +5,8 @@ import TechChip from "@/components/ui/TechChip";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
 
-const rowTop = ["React", "Next.js", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "MySQL", "Filament", "Inertia.js"];
-const rowBottom = ["Kotlin", "Jetpack Compose", "Android", "Firebase", "Git", "GitHub", "Linux", "Nginx", "Vercel"];
+const rowTop = ["React", "Next.js", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "MySQL", "Filament", "Inertia.js", "JavaScript", "Python", "scikit-learn", "pandas"];
+const rowBottom = ["Kotlin", "Jetpack Compose", "Android", "Firebase", "Git", "GitHub", "Linux", "Nginx", "Vercel", "Flutter", "ESP32", "Arduino", "Telegram Bot"];
 
 function MarqueeRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   // Daftar digandakan agar loop -50% terlihat mulus tanpa jeda.
@@ -33,8 +33,8 @@ export default function TechStack() {
           title={<T en="Tools I build with" id="Tools yang saya pakai" />}
           description={
             <T
-              en="A toolkit across web, backend, mobile, and IT infrastructure."
-              id="Toolkit di web, backend, mobile, dan infrastruktur TI."
+              en="A toolkit across web, backend, mobile, data, IoT, and IT infrastructure."
+              id="Toolkit di web, backend, mobile, data, IoT, dan infrastruktur TI."
             />
           }
         />
@@ -47,7 +47,7 @@ export default function TechStack() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-6">
         {techStack.map((group, i) => (
-          <div key={group.label} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+          <div key={group.label} className={i < 4 ? "lg:col-span-3" : "lg:col-span-2"}>
             <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6">
               <h3 className="font-heading text-lg font-semibold">{group.label}</h3>
               <p className="mt-1 text-sm text-muted">

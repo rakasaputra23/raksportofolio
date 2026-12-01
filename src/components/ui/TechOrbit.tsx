@@ -5,7 +5,8 @@ import TechIcon from "@/components/ui/TechIcon";
 
 const techs = [
   "Laravel", "PHP", "React", "Kotlin", "Jetpack Compose",
-  "Android", "Firebase", "MySQL", "Linux", "Git",
+  "Python", "Android", "Firebase", "Arduino", "MySQL",
+  "Telegram Bot", "Linux", "Git",
 ];
 
 // Cincin tegak yang mengitari foto, dalam satuan lebar foto. Cukup lebar dan tinggi
