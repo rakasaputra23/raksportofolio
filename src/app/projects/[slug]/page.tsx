@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import {
   SCREENSHOT_COUNT,
   getAdjacentProjects,
@@ -137,22 +136,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
         </header>
       </div>
 
-      {screenshotSize(project.slug, 1) && (
-        <ViewTransition name={`project-${project.slug}`}>
-          <div className="relative mt-10 aspect-[1365/600] overflow-hidden rounded-3xl border border-line bg-surface">
-            <Image
-              src={`/images/projects/${project.slug}/1.png`}
-              alt={`${project.title} preview`}
-              fill
-              priority
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-        </ViewTransition>
-      )}
-
-      <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_300px]">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_300px]">
         <div className="space-y-14">
           <div>
             <ScreenshotGallery

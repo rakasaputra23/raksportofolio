@@ -96,7 +96,7 @@ const personJsonLd = {
     addressRegion: "East Java",
     addressCountry: "ID",
   },
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.github, site.linkedin, site.instagram],
   knowsAbout: [
     "Laravel",
     "PHP",

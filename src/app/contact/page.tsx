@@ -106,7 +106,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-3">
           <div>
             <a
               href={site.linkedin}
@@ -139,6 +139,27 @@ export default function ContactPage() {
               <p className="mt-2 font-heading text-xl font-semibold">{githubHandle}</p>
               <p className="mt-2 text-sm text-muted">
                 <T en="Browse my repositories and code." id="Jelajahi repositori dan kode saya." />
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
+                <T en="Open profile" id="Buka profil" />
+                <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                  ↗
+                </span>
+              </span>
+            </a>
+          </div>
+
+          <div>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8"
+            >
+              <p className="font-mono text-xs text-accent">Instagram</p>
+              <p className="mt-2 font-heading text-xl font-semibold">@raksvne</p>
+              <p className="mt-2 text-sm text-muted">
+                <T en="Follow my daily activity." id="Ikuti keseharian saya." />
               </p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
                 <T en="Open profile" id="Buka profil" />

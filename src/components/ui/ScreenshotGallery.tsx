@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, ViewTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import T from "@/components/ui/T";
 
@@ -69,8 +69,9 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
               key={String(phone)}
               className={phone ? "flex flex-wrap justify-center gap-5" : "grid gap-4 sm:grid-cols-2"}
             >
-              {group.map((it) => (
-                <figure key={it.n} className={phone ? "group w-[calc(50%-0.625rem)] max-w-[15rem]" : "group"}>
+              {group.map((it) => {
+                const figure = (
+                <figure className={phone ? "group w-[calc(50%-0.625rem)] max-w-[15rem]" : "group"}>
                   <button
                     type="button"
                     disabled={failed[it.n]}
@@ -95,6 +96,7 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
                             src={it.src}
                             alt={`${title} — ${it.caption}`}
                             fill
+                            priority={it.n === 1}
                             sizes={phone ? "240px" : "(min-width: 1024px) 420px, (min-width: 640px) 45vw, 100vw"}
                             className="object-cover object-top"
                             onLoad={() => setLoaded((v) => ({ ...v, [it.n]: true }))}
@@ -108,7 +110,16 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
                     <T en={it.caption} id={it.captionId} />
                   </figcaption>
                 </figure>
-              ))}
+                );
+                // Gambar pertama menjadi tujuan transisi dari kartu proyek.
+                return it.n === 1 ? (
+                  <ViewTransition key={it.n} name={`project-${slug}`}>
+                    {figure}
+                  </ViewTransition>
+                ) : (
+                  <Fragment key={it.n}>{figure}</Fragment>
+                );
+              })}
             </div>
           );
         })}

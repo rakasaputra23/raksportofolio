@@ -97,8 +97,8 @@ export default function AboutPage() {
             </p>
             <p>
               <T
-                en="For my final project I built STJ Tracker, a real-time bus monitoring system with Android apps and an admin dashboard. As a software development intern at PT INKA Multi Solusi I built Kasbon Online, and as a freelancer I built a Customer Complaint System with multi-department approval and QR-verified PDF reports, and co-built a Food Ordering Management System."
-                id="Untuk tugas akhir, saya membangun STJ Tracker, sistem pemantauan bus real-time dengan aplikasi Android dan dashboard admin. Sebagai software development intern di PT INKA Multi Solusi saya membangun Kasbon Online, dan sebagai freelancer saya membangun Customer Complaint System dengan persetujuan multi-departemen dan laporan PDF terverifikasi QR, serta ikut membangun Food Ordering Management System."
+                en="For my final project I built STJ Tracker, a real-time bus monitoring system with Android apps and an admin dashboard. As a software development intern at PT INKA Multi Solusi I built Kasbon Online, and as a freelancer I built a Customer Complaint System with multi-department approval and QR-verified PDF reports. I also co-built a Food Ordering Management System."
+                id="Untuk tugas akhir, saya membangun STJ Tracker, sistem pemantauan bus real-time dengan aplikasi Android dan dashboard admin. Sebagai software development intern di PT INKA Multi Solusi saya membangun Kasbon Online, dan sebagai freelancer saya membangun Customer Complaint System dengan persetujuan multi-departemen dan laporan PDF terverifikasi QR. Saya juga ikut membangun Food Ordering Management System."
               />
             </p>
             <p>

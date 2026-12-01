@@ -4,11 +4,12 @@ import type { Bi } from "@/i18n";
 import T, { B } from "@/components/ui/T";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
 import TechIcon from "@/components/ui/TechIcon";
+import SocialLinks from "@/components/ui/SocialLinks";
 
 const stats: { value: string; label: Bi }[] = [
   { value: "14", label: { en: "Projects built", id: "Proyek dibangun" } },
   { value: "6 mo", label: { en: "Industry internship", id: "Magang di industri" } },
-  { value: "2", label: { en: "Freelance projects", id: "Proyek freelance" } },
+  { value: "1", label: { en: "Freelance project", id: "Proyek freelance" } },
 ];
 
 const floating = [
@@ -19,8 +20,9 @@ const floating = [
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
+    <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-8 sm:px-8 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
+        <SocialLinks className="mb-7" />
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 font-mono text-xs text-accent">
             <span className="relative flex h-2 w-2 shrink-0">

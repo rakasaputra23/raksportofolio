@@ -187,13 +187,13 @@ export const projectsId: Record<string, Partial<Project>> = {
   },
 
   "food-ordering-ims": {
-    category: "Aplikasi Web · Freelance",
+    category: "Aplikasi Web · Kolaborasi",
     summary:
-      "Sistem manajemen pemesanan makanan dengan izin multi-peran, dibangun sebagai kolaborasi freelance bersama sesama peserta magang.",
-    role: "Full-Stack Developer (Kolaborasi, freelance)",
+      "Sistem manajemen pemesanan makanan dengan izin multi-peran, dibangun sebagai kolaborasi bersama sesama peserta magang.",
+    role: "Full-Stack Developer (Kolaborasi)",
     timeline: "Jan — Feb 2026",
     overview:
-      "Sistem manajemen pemesanan makanan, proyek freelance yang diterima melalui karyawan PT INKA Multi Solusi (IMS) dan dibangun bersama sesama peserta magang: backend Laravel yang terpisah dipasangkan dengan frontend Vite + React tersendiri berbasis shadcn/ui. Sistem ini menangani banyak peran — termasuk vendor — masing-masing dengan akses dan izin yang terbatas pada lingkupnya.",
+      "Sistem manajemen pemesanan makanan yang dibangun bersama sesama peserta magang: backend Laravel yang terpisah dipasangkan dengan frontend Vite + React tersendiri berbasis shadcn/ui. Sistem ini menangani banyak peran — termasuk vendor — masing-masing dengan akses dan izin yang terbatas pada lingkupnya.",
     problem:
       "Pencatatan pemesanan makanan masih dikelola manual di spreadsheet, tanpa sistem di baliknya — input data, pelacakan, dan pelaporan semuanya bergantung pada seseorang yang memperbarui spreadsheet secara manual.",
     features: [

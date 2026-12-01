@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navLinks, site } from "@/data/site";
 import T from "@/components/ui/T";
+import SocialLinks from "@/components/ui/SocialLinks";
 
 export default function Footer() {
   return (
@@ -23,33 +24,7 @@ export default function Footer() {
           ))}
         </ul>
 
-        <ul className="flex gap-4 text-sm">
-          <li>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted transition hover:text-accent"
-            >
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted transition hover:text-accent"
-            >
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${site.email}`} className="text-muted transition hover:text-accent">
-              Email
-            </a>
-          </li>
-        </ul>
+        <SocialLinks />
       </div>
       <p className="border-t border-line py-5 text-center font-mono text-xs text-muted">
         © {site.name}. <T en="Built with Next.js." id="Dibuat dengan Next.js." />

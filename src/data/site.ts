@@ -32,6 +32,7 @@ export const site = {
   location: "Sidoarjo, Jawa Timur, Indonesia",
   github: "https://github.com/rakasaputra23",
   linkedin: "https://www.linkedin.com/in/mohammadraka-saputra-965652327",
+  instagram: "https://www.instagram.com/raksvne",
   // Tombol WhatsApp (nomor tidak ditampilkan di halaman, hanya dipakai di link)
   whatsapp: {
     en: "https://wa.me/6281359161718?text=Hi%20Raka%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk.",

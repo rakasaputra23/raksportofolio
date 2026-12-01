@@ -243,15 +243,15 @@ export const projects: Project[] = [
   {
     slug: "food-ordering-ims",
     title: "Food Ordering Management System",
-    category: "Web Application · Freelance",
+    category: "Web Application · Collaboration",
     summary:
-      "A food ordering management system with multi-role permissions, built as a freelance collaboration with a fellow intern.",
+      "A food ordering management system with multi-role permissions, built in collaboration with a fellow intern.",
     stack: ["Laravel", "Vite", "React", "shadcn/ui", "MySQL"],
     featured: false,
-    role: "Full-Stack Developer (Collaboration, freelance)",
+    role: "Full-Stack Developer (Collaboration)",
     timeline: "Jan — Feb 2026",
     overview:
-      "A food ordering management system, a freelance project received through an employee of PT INKA Multi Solusi (IMS) and built together with a fellow intern: a decoupled Laravel backend paired with a separate Vite + React frontend built on shadcn/ui. The system handles multiple roles — including vendors — each with their own scoped access and permissions.",
+      "A food ordering management system built together with a fellow intern: a decoupled Laravel backend paired with a separate Vite + React frontend built on shadcn/ui. The system handles multiple roles — including vendors — each with their own scoped access and permissions.",
     problem:
       "Food ordering records were still being managed manually in spreadsheets, with no system behind the process — data entry, tracking, and reporting all depended on someone keeping the spreadsheet up to date by hand.",
     features: [
