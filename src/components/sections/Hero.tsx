@@ -8,7 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 const stats: { value: string; label: Bi }[] = [
   { value: "14", label: { en: "Projects built", id: "Proyek dibangun" } },
   { value: "6 mo", label: { en: "Industry internship", id: "Magang di industri" } },
-  { value: "1", label: { en: "Freelance project", id: "Proyek freelance" } },
+  { value: "2", label: { en: "Freelance projects", id: "Proyek freelance" } },
 ];
 
 const floating = [

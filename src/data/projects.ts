@@ -186,7 +186,7 @@ export const projects: Project[] = [
     role: "Freelance Full-Stack Developer",
     timeline: "Aug 2026",
     overview:
-      "The Customer Complaint System is a freelance project built for PT INKA Multi Solusi with Laravel 13 and Filament, split into a Customer panel and an Admin panel. A customer submits a complaint with product details and supporting attachments; the admin team then investigates, records corrective actions, and routes the case through a structured approval process before the customer confirms the resolution. Every closed complaint produces a PDF report with a QR-coded verification signature.",
+      "The Customer Complaint System is a freelance project I received through an employee of PT INKA Multi Solusi, built with Laravel 13 and Filament, split into a Customer panel and an Admin panel. A customer submits a complaint with product details and supporting attachments; the admin team then investigates, records corrective actions, and routes the case through a structured approval process before the customer confirms the resolution. Every closed complaint produces a PDF report with a QR-coded verification signature.",
     problem:
       "Customer complaints about delivered products were being tracked informally, with no single record of a complaint's investigation, the corrective action taken, or who had signed off on closing it. There was no structured way to make sure every stage — investigation, repair, and multi-department approval — was actually completed and documented before a complaint was marked resolved, and no way for a customer to formally confirm the outcome.",
     features: [
@@ -251,7 +251,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer (Collaboration, freelance)",
     timeline: "Jan — Feb 2026",
     overview:
-      "A food ordering management system built for PT INKA Multi Solusi (IMS) as a freelance project together with a fellow intern: a decoupled Laravel backend paired with a separate Vite + React frontend built on shadcn/ui. The system handles multiple roles — including vendors — each with their own scoped access and permissions.",
+      "A food ordering management system, a freelance project received through an employee of PT INKA Multi Solusi (IMS) and built together with a fellow intern: a decoupled Laravel backend paired with a separate Vite + React frontend built on shadcn/ui. The system handles multiple roles — including vendors — each with their own scoped access and permissions.",
     problem:
       "Food ordering records were still being managed manually in spreadsheets, with no system behind the process — data entry, tracking, and reporting all depended on someone keeping the spreadsheet up to date by hand.",
     features: [

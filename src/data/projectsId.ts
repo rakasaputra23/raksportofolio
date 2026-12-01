@@ -131,7 +131,7 @@ export const projectsId: Record<string, Partial<Project>> = {
     role: "Freelance Full-Stack Developer",
     timeline: "Agu 2026",
     overview:
-      "Customer Complaint System adalah proyek freelance yang dibangun untuk PT INKA Multi Solusi dengan Laravel 13 dan Filament, terbagi menjadi panel Customer dan panel Admin. Pelanggan mengajukan komplain dengan detail produk dan lampiran pendukung; tim admin kemudian menyelidiki, mencatat tindakan korektif, dan mengarahkan kasus melalui proses persetujuan terstruktur sebelum pelanggan mengonfirmasi penyelesaian. Setiap komplain yang ditutup menghasilkan laporan PDF dengan tanda tangan verifikasi berkode QR.",
+      "Customer Complaint System adalah proyek freelance yang saya terima melalui karyawan PT INKA Multi Solusi, dibangun dengan Laravel 13 dan Filament, terbagi menjadi panel Customer dan panel Admin. Pelanggan mengajukan komplain dengan detail produk dan lampiran pendukung; tim admin kemudian menyelidiki, mencatat tindakan korektif, dan mengarahkan kasus melalui proses persetujuan terstruktur sebelum pelanggan mengonfirmasi penyelesaian. Setiap komplain yang ditutup menghasilkan laporan PDF dengan tanda tangan verifikasi berkode QR.",
     problem:
       "Komplain pelanggan atas produk yang sudah dikirim dicatat secara informal, tanpa satu catatan pun tentang investigasi komplain, tindakan korektif yang diambil, atau siapa yang menyetujui penutupannya. Tidak ada cara terstruktur untuk memastikan setiap tahap — investigasi, perbaikan, dan persetujuan multi-departemen — benar-benar selesai dan terdokumentasi sebelum komplain dinyatakan selesai, dan pelanggan tidak punya cara resmi untuk mengonfirmasi hasilnya.",
     features: [
@@ -193,7 +193,7 @@ export const projectsId: Record<string, Partial<Project>> = {
     role: "Full-Stack Developer (Kolaborasi, freelance)",
     timeline: "Jan — Feb 2026",
     overview:
-      "Sistem manajemen pemesanan makanan yang dibangun untuk PT INKA Multi Solusi (IMS) sebagai proyek freelance bersama sesama peserta magang: backend Laravel yang terpisah dipasangkan dengan frontend Vite + React tersendiri berbasis shadcn/ui. Sistem ini menangani banyak peran — termasuk vendor — masing-masing dengan akses dan izin yang terbatas pada lingkupnya.",
+      "Sistem manajemen pemesanan makanan, proyek freelance yang diterima melalui karyawan PT INKA Multi Solusi (IMS) dan dibangun bersama sesama peserta magang: backend Laravel yang terpisah dipasangkan dengan frontend Vite + React tersendiri berbasis shadcn/ui. Sistem ini menangani banyak peran — termasuk vendor — masing-masing dengan akses dan izin yang terbatas pada lingkupnya.",
     problem:
       "Pencatatan pemesanan makanan masih dikelola manual di spreadsheet, tanpa sistem di baliknya — input data, pelacakan, dan pelaporan semuanya bergantung pada seseorang yang memperbarui spreadsheet secara manual.",
     features: [
