@@ -286,18 +286,19 @@ export const projects: Project[] = [
     category: "IoT · Coursework",
     summary:
       "An ESP32-based warehouse monitoring system that reads temperature, humidity, gas level, and motion, stores the data in Firebase, and raises warnings through Telegram.",
-    stack: ["ESP32", "C++", "DHT22", "MQ-9", "PIR Sensor", "Firebase", "Telegram"],
+    stack: ["ESP32", "C++", "DHT22", "MQ-9", "PIR Sensor", "Firebase", "JavaScript", "Tailwind CSS", "Chart.js", "Telegram"],
     featured: false,
     overview:
       "A coursework project for the Internet of Things class. An ESP32 reads a DHT22, an MQ-9, and a PIR sensor every few seconds and sends the readings and warehouse status to Firebase Realtime Database over WiFi. Warning messages are delivered to a Telegram bot.",
     features: [
+      { title: "Real-time web dashboard", description: "Live sensor cards, warehouse status, temperature and humidity charts, and an activity log read from Firebase." },
       { title: "Temperature and humidity", description: "A DHT22 sensor tracks conditions and flags high temperature or humidity." },
       { title: "Gas level", description: "An MQ-9 sensor reads the gas level in the storage area." },
       { title: "Motion detection", description: "A PIR sensor reports activity inside the warehouse." },
       { title: "Telegram warnings", description: "Warning messages include the sensor readings and the current status." },
     ],
-    screenshotCaptions: ["System overview"],
-    screenshotCount: 1,
+    screenshotCaptions: ["Web dashboard", "System overview"],
+    screenshotCount: 2,
   },
 ];
 
