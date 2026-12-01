@@ -7,6 +7,7 @@ import { zip, type Bi } from "@/i18n";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
+import TechChip from "@/components/ui/TechChip";
 import T, { B } from "@/components/ui/T";
 
 export const metadata: Metadata = {
@@ -135,7 +136,6 @@ export default function AboutPage() {
       <section className="mt-24">
         <Reveal>
           <SectionHeading
-            eyebrow="// principles"
             title={<T en="How I work, in practice" id="Cara kerja saya, dalam praktik" />}
             description={
               <T
@@ -172,7 +172,6 @@ export default function AboutPage() {
       <section className="mt-24">
         <Reveal>
           <SectionHeading
-            eyebrow="// background"
             title={<T en="Education & organization" id="Pendidikan & organisasi" />}
           />
         </Reveal>
@@ -228,7 +227,6 @@ export default function AboutPage() {
       <section className="mt-24">
         <Reveal>
           <SectionHeading
-            eyebrow="// skills"
             title={<T en="Skills & tools" id="Skill & tools" />}
             description={
               <T
@@ -245,9 +243,7 @@ export default function AboutPage() {
                 <h3 className="font-heading text-lg font-semibold">{group.label}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <li key={item} className={chip}>
-                      {item}
-                    </li>
+                    <TechChip key={item} name={item} />
                   ))}
                 </ul>
               </div>
@@ -260,7 +256,6 @@ export default function AboutPage() {
       <section className="mt-24">
         <Reveal>
           <SectionHeading
-            eyebrow="// credentials"
             title={<T en="Training, languages & certifications" id="Pelatihan, bahasa & sertifikasi" />}
           />
         </Reveal>

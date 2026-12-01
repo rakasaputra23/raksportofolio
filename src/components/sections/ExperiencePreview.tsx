@@ -9,7 +9,6 @@ export default function ExperiencePreview() {
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <Reveal>
         <SectionHeading
-          eyebrow="// experience"
           title={<T en="Where I have worked and built" id="Tempat saya bekerja dan berkarya" />}
           action={{
             href: "/experience",

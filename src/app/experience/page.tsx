@@ -81,7 +81,7 @@ export default function ExperiencePage() {
 
       <section className="mt-20">
         <Reveal>
-          <SectionHeading eyebrow="// education" title={<T en="Education" id="Pendidikan" />} />
+          <SectionHeading title={<T en="Education" id="Pendidikan" />} />
         </Reveal>
         <Reveal delay={0.08}>
           <div className="card-glow mt-8 rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
@@ -111,7 +111,6 @@ export default function ExperiencePage() {
       <section className="mt-20">
         <Reveal>
           <SectionHeading
-            eyebrow="// certifications"
             title={<T en="Certifications" id="Sertifikasi" />}
           />
         </Reveal>

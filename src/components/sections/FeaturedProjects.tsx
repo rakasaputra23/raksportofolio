@@ -9,7 +9,6 @@ export default function FeaturedProjects() {
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <Reveal>
         <SectionHeading
-          eyebrow="// featured projects"
           title={<T en="Selected work" id="Karya pilihan" />}
           description={
             <T

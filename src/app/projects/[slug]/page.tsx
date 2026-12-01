@@ -10,6 +10,7 @@ import {
   projects,
 } from "@/data/projects";
 import { zip, type Bi } from "@/i18n";
+import TechChip from "@/components/ui/TechChip";
 import T, { B } from "@/components/ui/T";
 import Reveal from "@/components/ui/Reveal";
 import ScreenshotGallery from "@/components/ui/ScreenshotGallery";
@@ -248,15 +249,12 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
                   <dt className="font-mono text-xs text-accent">
                     <T en="Tech stack" id="Teknologi" />
                   </dt>
-                  <dd className="mt-2 flex flex-wrap gap-2">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-line bg-bg/60 px-3 py-1 font-mono text-xs text-fg/85"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <dd className="mt-2">
+                    <ul className="flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <TechChip key={tech} name={tech} />
+                      ))}
+                    </ul>
                   </dd>
                 </div>
               </dl>

@@ -14,7 +14,6 @@ export default function ContactCTA() {
           <div className="absolute left-1/2 top-0 h-56 w-[28rem] -translate-x-1/2 rounded-full bg-primary/30 blur-[100px]" />
 
           <div className="relative">
-            <p className="font-mono text-sm text-accent">{"// contact"}</p>
             <h2 className="mx-auto mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight sm:text-5xl">
               <T
                 en={

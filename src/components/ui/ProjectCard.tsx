@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { localize, type Project } from "@/data/projects";
+import TechChip from "@/components/ui/TechChip";
 import T from "@/components/ui/T";
 import CoverImage from "@/components/ui/CoverImage";
 
@@ -42,12 +43,7 @@ export default function ProjectCard({ project, index }: Props) {
 
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-line bg-bg/60 px-3 py-1 font-mono text-xs text-fg/80"
-            >
-              {tech}
-            </li>
+            <TechChip key={tech} name={tech} />
           ))}
         </ul>
 

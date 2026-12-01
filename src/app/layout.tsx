@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
+import Spotlight from "@/components/ui/Spotlight";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/data/site";
 
@@ -131,6 +132,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="absolute top-1/3 -right-40 h-[360px] w-[360px] rounded-full bg-accent/10 blur-[120px]" />
         </div>
 
+        <Spotlight />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

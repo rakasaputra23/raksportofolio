@@ -39,7 +39,6 @@ export default function AboutPreview() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
         <Reveal>
           <SectionHeading
-            eyebrow="// about"
             title={
               <T
                 en="An IT graduate who cares about the details"

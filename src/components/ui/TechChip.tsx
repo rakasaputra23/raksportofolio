@@ -1,0 +1,10 @@
+import TechIcon from "@/components/ui/TechIcon";
+
+export default function TechChip({ name }: { name: string }) {
+  return (
+    <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-bg/60 py-1.5 pl-2 pr-3 text-xs text-fg/90">
+      <TechIcon name={name} />
+      {name}
+    </li>
+  );
+}

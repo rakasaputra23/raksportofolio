@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import type { Bi } from "@/i18n";
 import T, { B } from "@/components/ui/T";
 import ProfilePhoto from "@/components/ui/ProfilePhoto";
+import TechIcon from "@/components/ui/TechIcon";
 import Reveal from "@/components/ui/Reveal";
 
 const stats: { value: string; label: Bi }[] = [
@@ -130,8 +131,9 @@ export default function Hero() {
             <span
               key={chip.label}
               style={{ animationDelay: chip.delay }}
-              className={`animate-float absolute rounded-full border border-line bg-bg/80 px-3.5 py-1.5 font-mono text-xs text-accent shadow-lg backdrop-blur ${chip.className}`}
+              className={`animate-float absolute inline-flex items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-1.5 font-mono text-xs text-accent shadow-lg backdrop-blur ${chip.className}`}
             >
+              <TechIcon name={chip.label} />
               {chip.label}
             </span>
           ))}
