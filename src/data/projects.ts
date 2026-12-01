@@ -117,7 +117,6 @@ export const projects: Project[] = [
     timeline: "Jul — Dec 2025",
     overview:
       "Kasbon Online is an internal web application at PT INKA Multi Solusi, built in the HR and Risk Management (IT) division. I worked on its SPPD (Surat Perintah Perjalanan Dinas, business trip order) module, which digitizes the whole process: an employee submits a trip with an optional cash advance, the request goes through 5 or 6 approval levels that follow the company's job hierarchy, and the system produces official PDF documents with QR code signatures. Notifications go out by email and a WhatsApp (wa.me) pop-up. The system was in a month-long user acceptance test at the end of the internship, ahead of an official release planned for early 2026.",
-    link: "https://kasbon.ims.id",
     problem:
       "Business trip orders were still filled out on paper and needed wet signatures from officials who are often away from the office, so documents got stuck and employees risked leaving without a valid order. Trip costs were calculated by hand against lumpsum rates that vary by job grade and destination, which invited calculation errors.",
     features: [
@@ -188,7 +187,6 @@ export const projects: Project[] = [
     timeline: "Aug 2026",
     overview:
       "The Customer Complaint System is a freelance project built for PT INKA Multi Solusi with Laravel 13 and Filament, split into a Customer panel and an Admin panel. A customer submits a complaint with product details and supporting attachments; the admin team then investigates, records corrective actions, and routes the case through a structured approval process before the customer confirms the resolution. Every closed complaint produces a PDF report with a QR-coded verification signature.",
-    link: "https://support.ims.id",
     problem:
       "Customer complaints about delivered products were being tracked informally, with no single record of a complaint's investigation, the corrective action taken, or who had signed off on closing it. There was no structured way to make sure every stage — investigation, repair, and multi-department approval — was actually completed and documented before a complaint was marked resolved, and no way for a customer to formally confirm the outcome.",
     features: [
@@ -254,7 +252,6 @@ export const projects: Project[] = [
     timeline: "Jan — Feb 2026",
     overview:
       "A food ordering management system built for PT INKA Multi Solusi (IMS) as a freelance project together with a fellow intern: a decoupled Laravel backend paired with a separate Vite + React frontend built on shadcn/ui. The system handles multiple roles — including vendors — each with their own scoped access and permissions.",
-    link: "https://order.ims.id",
     problem:
       "Food ordering records were still being managed manually in spreadsheets, with no system behind the process — data entry, tracking, and reporting all depended on someone keeping the spreadsheet up to date by hand.",
     features: [

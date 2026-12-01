@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
 };
 
-// Total proyek yang sudah dikerjakan; yang belum punya halaman detail tampil sebagai "On going".
+// Total proyek yang sudah dikerjakan; yang belum punya halaman detail tampil sebagai "Coming soon".
 const TOTAL_PROJECTS = 14;
 
 export default function ProjectsPage() {
@@ -51,10 +51,10 @@ export default function ProjectsPage() {
             <div>
               <p className="flex items-center gap-2 font-heading text-lg font-semibold">
                 <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent" />
-                On going
+                Coming soon
               </p>
               <p className="mt-1 text-xs text-muted">
-                <T en="Details coming soon" id="Detail segera hadir" />
+                <T en="More details later" id="Detail menyusul" />
               </p>
             </div>
           </li>
