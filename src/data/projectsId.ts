@@ -220,4 +220,19 @@ export const projectsId: Record<string, Partial<Project>> = {
     ],
     screenshotCaptions: ["Login", "Dashboard Admin", "Verifikasi Pesanan", "Export Excel"],
   },
+  "monitoring-gudang": {
+    title: "Sistem Monitoring Gudang",
+    category: "IoT · Tugas Kuliah",
+    summary:
+      "Sistem monitoring gudang berbasis ESP32 yang membaca suhu, kelembapan, level gas, dan gerakan, menyimpan data ke Firebase, dan memberi peringatan lewat Telegram.",
+    overview:
+      "Tugas mata kuliah Internet of Things. ESP32 membaca sensor DHT22, MQ-9, dan PIR setiap beberapa detik, lalu mengirim data dan status gudang ke Firebase Realtime Database lewat WiFi. Pesan peringatan dikirim ke bot Telegram.",
+    features: [
+      { title: "Suhu dan kelembapan", description: "Sensor DHT22 memantau kondisi dan menandai suhu atau kelembapan tinggi." },
+      { title: "Level gas", description: "Sensor MQ-9 membaca level gas di area penyimpanan." },
+      { title: "Deteksi gerakan", description: "Sensor PIR melaporkan aktivitas di dalam gudang." },
+      { title: "Peringatan Telegram", description: "Pesan peringatan memuat data sensor dan status terkini." },
+    ],
+    screenshotCaptions: ["Gambaran sistem"],
+  },
 };

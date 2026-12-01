@@ -48,6 +48,7 @@ const brands: Record<string, Brand> = {
   Arduino: siArduino,
   "C++": siCplusplus,
   "Telegram Bot": siTelegram,
+  Telegram: siTelegram,
   "Kali Linux": siKalilinux,
 };
 

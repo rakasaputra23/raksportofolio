@@ -142,8 +142,8 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
             <ScreenshotGallery
               slug={project.slug}
               title={project.title}
-              count={SCREENSHOT_COUNT}
-              sizes={Array.from({ length: SCREENSHOT_COUNT }, (_, i) => screenshotSize(project.slug, i + 1))}
+              count={project.screenshotCount ?? SCREENSHOT_COUNT}
+              sizes={Array.from({ length: project.screenshotCount ?? SCREENSHOT_COUNT }, (_, i) => screenshotSize(project.slug, i + 1))}
               captions={project.screenshotCaptions}
               captionsId={id.screenshotCaptions}
             />

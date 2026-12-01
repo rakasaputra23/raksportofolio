@@ -67,7 +67,7 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
           return (
             <div
               key={String(phone)}
-              className={phone ? "flex flex-wrap justify-center gap-5" : "grid gap-4 sm:grid-cols-2"}
+              className={phone ? "flex flex-wrap justify-center gap-5" : group.length === 1 ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}
             >
               {group.map((it) => {
                 const figure = (
@@ -97,7 +97,7 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
                             alt={`${title} — ${it.caption}`}
                             fill
                             priority={it.n === 1}
-                            sizes={phone ? "240px" : "(min-width: 1024px) 420px, (min-width: 640px) 45vw, 100vw"}
+                            sizes={phone ? "240px" : count === 1 ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 420px, (min-width: 640px) 45vw, 100vw"}
                             className="object-cover object-top"
                             onLoad={() => setLoaded((v) => ({ ...v, [it.n]: true }))}
                             onError={() => setFailed((f) => ({ ...f, [it.n]: true }))}
