@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
-import CopyButton from "@/components/ui/CopyButton";
 import T from "@/components/ui/T";
+import type { IconType } from "react-icons";
+import {
+  FaArrowUpRightFromSquare,
+  FaEnvelope,
+  FaFileLines,
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+  FaLocationDot,
+  FaWhatsapp,
+} from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,8 +22,21 @@ export const metadata: Metadata = {
 
 const githubHandle = site.github.replace("https://github.com/", "@");
 
-const primaryBtn =
-  "rounded-full bg-primary px-6 py-3 text-center text-sm font-medium text-white shadow-[0_0_30px_-8px_rgba(37,99,235,0.85)] transition hover:bg-primary/90";
+const card =
+  "group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/60 sm:p-5";
+
+// Logo datar (flat) dengan warna resmi tiap platform.
+function Logo({ Icon, color, fg = "#fff" }: { Icon: IconType; color: string; fg?: string }) {
+  return (
+    <span
+      aria-hidden
+      className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl"
+      style={{ backgroundColor: color, color: fg }}
+    >
+      <Icon />
+    </span>
+  );
+}
 
 export default function ContactPage() {
   return (
@@ -42,162 +65,91 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-5">
-        {/* Email */}
-        <div>
-          <div className="card-glow flex flex-col gap-5 rounded-3xl border border-line bg-surface/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="font-mono text-xs text-accent">Email</p>
-              <a
-                href={`mailto:${site.email}`}
-                className="mt-2 block break-all font-heading text-xl font-semibold transition hover:text-accent sm:text-2xl"
-              >
-                {site.email}
-              </a>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${site.email}`} className={primaryBtn}>
-                <T en="Send Email" id="Kirim Email" />
-              </a>
-              <CopyButton value={site.email} label={<T en="Copy address" id="Salin alamat" />} />
-            </div>
-          </div>
+      <div className="mt-12 grid gap-3 sm:grid-cols-2">
+        <a href={`mailto:${site.email}`} className={`${card} sm:col-span-2`}>
+          <Logo Icon={FaEnvelope} color="#EA4335" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-xs text-muted">Email</span>
+            <span className="block break-all font-heading text-lg font-semibold sm:text-xl">{site.email}</span>
+          </span>
+          <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+        </a>
+
+        <T
+          en={
+            <a href={site.whatsapp.en} target="_blank" rel="noopener noreferrer" className={card}>
+              <Logo Icon={FaWhatsapp} color="#25D366" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-mono text-xs text-muted">WhatsApp</span>
+                <span className="block font-heading text-lg font-semibold">Chat directly</span>
+              </span>
+              <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+            </a>
+          }
+          id={
+            <a href={site.whatsapp.id} target="_blank" rel="noopener noreferrer" className={card}>
+              <Logo Icon={FaWhatsapp} color="#25D366" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-mono text-xs text-muted">WhatsApp</span>
+                <span className="block font-heading text-lg font-semibold">Chat langsung</span>
+              </span>
+              <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+            </a>
+          }
+        />
+
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={card}>
+          <Logo Icon={FaLinkedinIn} color="#0A66C2" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-xs text-muted">LinkedIn</span>
+            <span className="block font-heading text-lg font-semibold">Mohammad Raka Saputra</span>
+          </span>
+          <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+        </a>
+
+        <a href={site.github} target="_blank" rel="noopener noreferrer" className={card}>
+          <Logo Icon={FaGithub} color="#F0F6FC" fg="#0D1117" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-xs text-muted">GitHub</span>
+            <span className="block font-heading text-lg font-semibold">{githubHandle}</span>
+          </span>
+          <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+        </a>
+
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={card}>
+          <Logo Icon={FaInstagram} color="#E4405F" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-xs text-muted">Instagram</span>
+            <span className="block font-heading text-lg font-semibold">@raksvne</span>
+          </span>
+          <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+        </a>
+
+        <div className={card}>
+          <Logo Icon={FaFileLines} color="#F59E0B" fg="#1A1204" />
+          <Link href={site.cvPage} className="min-w-0 flex-1">
+            <span className="block font-mono text-xs text-muted">Curriculum Vitae</span>
+            <span className="block font-heading text-lg font-semibold transition group-hover:text-accent">
+              <T en="View CV" id="Lihat CV" />
+            </span>
+          </Link>
+          <a
+            href={site.cv}
+            download
+            className="shrink-0 rounded-lg border border-line px-3 py-1.5 text-xs font-medium transition hover:border-accent/60"
+          >
+            <T en="Download" id="Unduh" />
+          </a>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          {/* WhatsApp: nomor tidak ditampilkan, hanya tombol */}
-          <div>
-            <div className="card-glow flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
-              <div>
-                <p className="font-mono text-xs text-accent">WhatsApp</p>
-                <p className="mt-2 font-heading text-xl font-semibold">
-                  <T en="Chat with me directly" id="Chat langsung dengan saya" />
-                </p>
-                <p className="mt-2 text-sm text-muted">
-                  <T
-                    en="Good for quick questions and project inquiries."
-                    id="Cocok untuk pertanyaan singkat dan tawaran proyek."
-                  />
-                </p>
-              </div>
-              <div>
-                <T
-                  en={
-                    <a href={site.whatsapp.en} target="_blank" rel="noopener noreferrer" className={`${primaryBtn} inline-block`}>
-                      Chat on WhatsApp ↗
-                    </a>
-                  }
-                  id={
-                    <a href={site.whatsapp.id} target="_blank" rel="noopener noreferrer" className={`${primaryBtn} inline-block`}>
-                      Chat via WhatsApp ↗
-                    </a>
-                  }
-                />
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
-              <p className="font-mono text-xs text-accent">
-                <T en="Location" id="Lokasi" />
-              </p>
-              <p className="mt-2 font-heading text-xl font-semibold">{site.location}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-3">
-          <div>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8"
-            >
-              <p className="font-mono text-xs text-accent">LinkedIn</p>
-              <p className="mt-2 font-heading text-xl font-semibold">Mohammad Raka Saputra</p>
-              <p className="mt-2 text-sm text-muted">
-                <T en="Connect with me professionally." id="Terhubung dengan saya secara profesional." />
-              </p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
-                <T en="Open profile" id="Buka profil" />
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
-              </span>
-            </a>
-          </div>
-
-          <div>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8"
-            >
-              <p className="font-mono text-xs text-accent">GitHub</p>
-              <p className="mt-2 font-heading text-xl font-semibold">{githubHandle}</p>
-              <p className="mt-2 text-sm text-muted">
-                <T en="Browse my repositories and code." id="Jelajahi repositori dan kode saya." />
-              </p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
-                <T en="Open profile" id="Buka profil" />
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
-              </span>
-            </a>
-          </div>
-
-          <div>
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-glow group block h-full rounded-3xl border border-line bg-surface/60 p-6 sm:p-8"
-            >
-              <p className="font-mono text-xs text-accent">Instagram</p>
-              <p className="mt-2 font-heading text-xl font-semibold">@raksvne</p>
-              <p className="mt-2 text-sm text-muted">
-                <T en="Follow my daily activity." id="Ikuti keseharian saya." />
-              </p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
-                <T en="Open profile" id="Buka profil" />
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <div className="card-glow flex flex-col gap-4 rounded-3xl border border-line bg-surface/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="font-mono text-xs text-accent">Curriculum Vitae</p>
-              <p className="mt-2 text-muted">
-                <T
-                  en="View my CV right here on the site, or download a copy for later."
-                  id="Lihat CV saya langsung di situs ini, atau unduh salinannya untuk nanti."
-                />
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={site.cvPage}
-                className="rounded-full bg-primary px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-primary/90"
-              >
-                <T en="View CV" id="Lihat CV" />
-              </Link>
-              <a
-                href={site.cv}
-                download
-                className="rounded-full border border-line px-6 py-3 text-center text-sm font-medium transition hover:border-accent/50 hover:bg-bg/60"
-              >
-                <T en="Download" id="Unduh" />
-              </a>
-            </div>
-          </div>
+        <div className={`${card} sm:col-span-2`}>
+          <Logo Icon={FaLocationDot} color="#8B5CF6" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-xs text-muted">
+              <T en="Location" id="Lokasi" />
+            </span>
+            <span className="block font-heading text-lg font-semibold">{site.location}</span>
+          </span>
         </div>
       </div>
     </div>
