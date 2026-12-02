@@ -118,7 +118,7 @@ export default function AboutPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href={site.cvPage}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-white shadow-[0_0_30px_-8px_rgba(37,99,235,0.85)] transition hover:-translate-y-0.5 hover:bg-primary/90"
+              className="rounded-full bg-warm px-6 py-3 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 hover:bg-warm/90"
             >
               <T en="View CV" id="Lihat CV" />
             </Link>

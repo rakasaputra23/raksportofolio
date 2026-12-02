@@ -5,6 +5,7 @@
   --surface: #111b2d;
   --primary: #2563eb;
   --accent: #60a5fa;
+  --warm: #f59e0b;
   --fg: #e6edf7;
   --muted: #8fa3c0;
   --line: rgba(96, 165, 250, 0.14);
@@ -15,6 +16,7 @@
   --color-surface: var(--surface);
   --color-primary: var(--primary);
   --color-accent: var(--accent);
+  --color-warm: var(--warm);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -70,7 +72,7 @@ body {
 /* Sorotan kursor: hanya untuk perangkat dengan hover */
 @media (hover: hover) {
   .card-glow:hover {
-    background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(96, 165, 250, 0.14), transparent 70%);
+    background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(96, 165, 250, 0.07), transparent 70%);
   }
 }
 .card-glow {
@@ -87,8 +89,9 @@ h2 {
 /* Hanya perangkat dengan hover, agar efek tidak "menempel" setelah disentuh */
 @media (hover: hover) {
   .card-glow:hover {
-    border-color: rgba(96, 165, 250, 0.45);
-    box-shadow: 0 0 40px -12px rgba(37, 99, 235, 0.55);
+    border-color: rgba(96, 165, 250, 0.4);
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
   }
 }
 
