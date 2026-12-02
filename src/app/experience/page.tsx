@@ -4,6 +4,7 @@ import { certifications, education, experience, highSchool } from "@/data/experi
 import { zip } from "@/i18n";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
+import CertCard from "@/components/ui/CertCard";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -115,16 +116,7 @@ export default function ExperiencePage() {
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {certifications.map((c) => (
-            <div key={c.title.en}>
-              <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6">
-                <h3 className="font-heading text-lg font-semibold">
-                  <B v={c.title} />
-                </h3>
-                <p className="mt-1 text-muted">
-                  <B v={c.issuer} />
-                </p>
-              </div>
-            </div>
+            <CertCard key={c.title.en} c={c} />
           ))}
         </div>
       </section>

@@ -8,6 +8,7 @@ import ProfilePhoto from "@/components/ui/ProfilePhoto";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TechChip from "@/components/ui/TechChip";
 import T, { B } from "@/components/ui/T";
+import CertCard from "@/components/ui/CertCard";
 
 export const metadata: Metadata = {
   title: "About",
@@ -293,22 +294,13 @@ export default function AboutPage() {
             </div>
           </div>
           <div>
-            <div className={card}>
-              <h3 className="font-heading text-lg font-semibold">
-                <T en="Certifications" id="Sertifikasi" />
-              </h3>
-              <ul className="mt-4 space-y-4 text-sm">
-                {certifications.map((c) => (
-                  <li key={c.title.en}>
-                    <p className="text-fg">
-                      <B v={c.title} />
-                    </p>
-                    <p className="text-muted">
-                      <B v={c.issuer} />
-                    </p>
-                  </li>
-                ))}
-              </ul>
+            <h3 className="font-heading text-lg font-semibold">
+              <T en="Certifications" id="Sertifikasi" />
+            </h3>
+            <div className="mt-4 space-y-4">
+              {certifications.map((c) => (
+                <CertCard key={c.title.en} c={c} />
+              ))}
             </div>
           </div>
         </div>

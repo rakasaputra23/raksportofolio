@@ -170,20 +170,54 @@ export const languages: { name: Bi; level: Bi }[] = [
   },
   {
     name: { en: "English", id: "Bahasa Inggris" },
-    level: { en: "EPT score 486", id: "Skor EPT 486" },
+    level: { en: "EPT score 483", id: "Skor EPT 483" },
   },
 ];
 
-export const certifications: { title: Bi; issuer: Bi }[] = [
+export type Certification = {
+  title: Bi;
+  issuer: Bi;
+  /** Short badge shown on the card (e.g. score) */
+  badge?: Bi;
+  summary: Bi;
+  facts: { label: Bi; value: Bi }[];
+};
+
+export const certifications: Certification[] = [
   {
-    title: { en: "Junior Cyber Security", id: "Junior Cyber Security" },
+    title: { en: "Junior Cyber Security", id: "Keamanan Siber Muda (Junior Cyber Security)" },
     issuer: {
-      en: "BNSP (National Professional Certification Agency)",
-      id: "BNSP (Badan Nasional Sertifikasi Profesi)",
+      en: "BNSP · LSP Teknologi Digital",
+      id: "BNSP · LSP Teknologi Digital",
     },
+    badge: { en: "Certificate of Competence", id: "Sertifikat Kompetensi" },
+    summary: {
+      en: "Professional competency certification from Indonesia's National Professional Certification Agency (BNSP) in the Cyber Security field.",
+      id: "Sertifikasi kompetensi profesi dari Badan Nasional Sertifikasi Profesi (BNSP) pada bidang Keamanan Siber.",
+    },
+    facts: [
+      { label: { en: "Certificate No.", id: "No. Sertifikat" }, value: { en: "62021 2529 2 0146464 2025", id: "62021 2529 2 0146464 2025" } },
+      { label: { en: "Reg. No.", id: "No. Reg." }, value: { en: "TIK 1565 31153 2025", id: "TIK 1565 31153 2025" } },
+      { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "18 Jul 2025", id: "18 Jul 2025" } },
+      { label: { en: "Valid", id: "Berlaku" }, value: { en: "3 years (until Jul 2028)", id: "3 tahun (hingga Jul 2028)" } },
+    ],
   },
   {
     title: { en: "English Proficiency Test (EPT)", id: "English Proficiency Test (EPT)" },
-    issuer: { en: "Score 486", id: "Skor 486" },
+    issuer: {
+      en: "Politeknik Negeri Madiun · Language Center",
+      id: "Politeknik Negeri Madiun · Language Center",
+    },
+    badge: { en: "Score 483", id: "Skor 483" },
+    summary: {
+      en: "PNM English Proficiency Test, Certificate of Achievement with a total converted score of 483.",
+      id: "PNM English Proficiency Test, Certificate of Achievement dengan total skor konversi 483.",
+    },
+    facts: [
+      { label: { en: "Certificate No.", id: "No. Sertifikat" }, value: { en: "692/PL33.430/BS/2026", id: "692/PL33.430/BS/2026" } },
+      { label: { en: "Listening / Structure / Reading", id: "Listening / Structure / Reading" }, value: { en: "52 / 36 / 57", id: "52 / 36 / 57" } },
+      { label: { en: "Tested", id: "Tanggal tes" }, value: { en: "24 Jun 2026", id: "24 Jun 2026" } },
+      { label: { en: "Valid until", id: "Berlaku hingga" }, value: { en: "10 Jul 2028", id: "10 Jul 2028" } },
+    ],
   },
 ];
