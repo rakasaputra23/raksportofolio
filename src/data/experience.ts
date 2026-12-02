@@ -19,7 +19,11 @@ export const experience: ExperienceItem[] = [
     type: { en: "Freelance", id: "Freelance" },
     points: {
       en: [
-        "Designed and developed the Customer Complaint System, a web application that replaces informal complaint tracking with a structured, fully documented workflow. Every complaint must pass investigation, corrective action, and multi-department approval before it can be closed.",
+        "Independent developer providing web and mobile application development services, along with IT support, for individuals, small businesses, and organizations.",
+        "Develop web applications and administrative systems using Laravel, PHP, React, and MySQL, and build Android and cross-platform mobile apps with Kotlin, Jetpack Compose, and Flutter.",
+        "Implement features involving database management, API integration, and real-time data processing; assist with server deployment, system configuration, and basic IT support and networking.",
+        "Communicate with clients to understand requirements and deliver practical technical solutions.",
+        "First project: designed and developed the Customer Complaint System, a web application that replaces informal complaint tracking with a structured, fully documented workflow. Every complaint must pass investigation, corrective action, and multi-department approval before it can be closed.",
         "Built complaint submission with mandatory field validation and supporting attachments, so no complaint can be filed incomplete.",
         "Implemented an admin investigation workflow (warranty period, project reference, investigator, findings) where each step requires its own notes and attachments before moving forward.",
         "Created corrective action tracking that records the root cause, action taken, responsible person, and evidence, giving a clear before/after trail.",
@@ -28,7 +32,11 @@ export const experience: ExperienceItem[] = [
         "Generated formal PDF reports for closed complaints, each with a QR code for verifying the document's authenticity.",
       ],
       id: [
-        "Merancang dan membangun Customer Complaint System, aplikasi web yang menggantikan pencatatan komplain informal dengan alur kerja terstruktur dan terdokumentasi penuh. Setiap komplain wajib melewati investigasi, tindakan korektif, dan persetujuan multi-departemen sebelum bisa ditutup.",
+        "Developer mandiri yang menyediakan jasa pengembangan aplikasi web dan mobile, serta dukungan TI, untuk individu, usaha kecil, dan organisasi.",
+        "Mengembangkan aplikasi web dan sistem administrasi dengan Laravel, PHP, React, dan MySQL, serta membangun aplikasi Android dan lintas platform dengan Kotlin, Jetpack Compose, dan Flutter.",
+        "Mengimplementasikan fitur terkait manajemen database, integrasi API, dan pemrosesan data real-time; membantu deployment server, konfigurasi sistem, serta dukungan TI dan jaringan dasar.",
+        "Berkomunikasi dengan klien untuk memahami kebutuhan dan memberikan solusi teknis yang praktis.",
+        "Proyek pertama: merancang dan membangun Customer Complaint System, aplikasi web yang menggantikan pencatatan komplain informal dengan alur kerja terstruktur dan terdokumentasi penuh. Setiap komplain wajib melewati investigasi, tindakan korektif, dan persetujuan multi-departemen sebelum bisa ditutup.",
         "Membuat pengajuan komplain pelanggan dengan validasi kolom wajib dan lampiran pendukung, sehingga tidak ada komplain yang bisa diajukan dalam keadaan tidak lengkap.",
         "Mengimplementasikan alur investigasi admin (masa garansi, referensi proyek, penyelidik, temuan) di mana setiap langkah membutuhkan catatan dan lampiran sendiri sebelum bisa lanjut.",
         "Membuat pelacakan tindakan korektif yang mencatat akar masalah, tindakan yang dilakukan, penanggung jawab, dan bukti, sehingga ada jejak sebelum/sesudah yang jelas.",
@@ -37,7 +45,7 @@ export const experience: ExperienceItem[] = [
         "Menghasilkan laporan PDF resmi untuk komplain yang sudah ditutup, masing-masing dengan kode QR untuk memverifikasi keaslian dokumen.",
       ],
     },
-    tags: ["Laravel", "Filament", "PDF Generation", "Workflow Design"],
+    tags: ["Laravel", "PHP", "React", "MySQL", "Kotlin", "Flutter", "Filament"],
   },
   {
     key: "final-project",
@@ -73,12 +81,12 @@ export const experience: ExperienceItem[] = [
     type: { en: "Internship", id: "Magang" },
     points: {
       en: [
-        "Completed an internship in the Information Technology (IT) department, under the Human Resources and Risk Management division.",
+        "Completed a six-month internship in the Information Technology (IT) department, under the Human Resources and Risk Management division.",
         "Developed Kasbon Online, a web-based application built with Laravel to support and streamline the company's employee cash advance management.",
         "Participated in web development activities, IT technical support, and data management to support the company's operational needs.",
       ],
       id: [
-        "Menyelesaikan magang di departemen Teknologi Informasi (TI), di bawah divisi Human Resources dan Risk Management.",
+        "Menyelesaikan magang enam bulan di departemen Teknologi Informasi (TI), di bawah divisi Human Resources dan Risk Management.",
         "Mengembangkan Kasbon Online, aplikasi berbasis web dengan Laravel untuk mendukung dan menyederhanakan pengelolaan uang muka (kasbon) karyawan perusahaan.",
         "Ikut serta dalam kegiatan pengembangan web, dukungan teknis TI, dan pengelolaan data untuk mendukung kebutuhan operasional perusahaan.",
       ],
@@ -87,7 +95,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     key: "himatif",
-    period: { en: "2024 — 2025", id: "2024 — 2025" },
+    period: { en: "Jan 2024 — Dec 2025", id: "Jan 2024 — Des 2025" },
     role: {
       en: "Coordinator, Human Resources Division (PSDM)",
       id: "Koordinator Divisi Sumber Daya Manusia (PSDM)",
@@ -96,12 +104,12 @@ export const experience: ExperienceItem[] = [
     type: { en: "Organization", id: "Organisasi" },
     points: {
       en: [
-        "Coordinated the human resources division (PSDM) of the student association.",
-        "Served as event chair of the study program orientation (masa pengenalan program studi).",
+        "Led the PSDM division after serving as a division member in the previous term, across two terms in the Information Technology student association.",
+        "Led the organizing committee for the new-student orientation program, coordinating the team and activities.",
       ],
       id: [
-        "Mengoordinasi divisi sumber daya manusia (PSDM) himpunan mahasiswa.",
-        "Menjabat sebagai ketua pelaksana masa pengenalan program studi.",
+        "Memimpin divisi PSDM setelah sebelumnya menjadi anggota divisi di periode sebelumnya, selama dua periode di himpunan mahasiswa Teknologi Informasi.",
+        "Memimpin kepanitiaan masa pengenalan program studi, mengoordinasi tim dan kegiatan.",
       ],
     },
     tags: ["Leadership", "Event Management", "Teamwork"],
@@ -111,7 +119,7 @@ export const experience: ExperienceItem[] = [
 export const education = {
   school: "Politeknik Negeri Madiun",
   program: { en: "D3 Information Technology", id: "D3 Teknologi Informasi" } as Bi,
-  period: "2023 — 2026",
+  period: "Sep 2023 — Aug 2026",
   gpa: "3.28 / 4.00",
   note: {
     en: "Associate degree (Diploma III) in Information Technology, graduated with a GPA of 3.28 out of 4.00.",
