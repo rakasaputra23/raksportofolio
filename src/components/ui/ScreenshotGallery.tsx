@@ -136,6 +136,7 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setActive(null)}
+            data-lenis-prevent
             className="fixed inset-0 z-[100] grid place-items-center bg-bg/90 p-4 backdrop-blur-md"
           >
             <button

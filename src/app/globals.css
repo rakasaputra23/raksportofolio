@@ -236,31 +236,57 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
   }
 }
 
-/* ---- Slide masuk saat scroll: CSS murni, tanpa JS. Tanpa dukungan browser, konten tetap tampil biasa. ---- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .slide-up,
-    .slide-left,
-    .slide-right {
-      --sx: 0px;
-      --sy: 36px;
-      animation: slide-in cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-    @media (min-width: 1024px) {
-      .slide-left { --sx: -64px; --sy: 0px; }
-      .slide-right { --sx: 64px; --sy: 0px; }
-    }
-    @keyframes slide-in {
-      from {
-        opacity: 0;
-        transform: translate3d(var(--sx), var(--sy), 0);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
+/* ---- Slide masuk saat scroll (dipicu Slides.tsx). Tanpa kelas .slides-on, semua tampil biasa. ---- */
+.slides-on .slide-up,
+.slides-on .slide-left,
+.slides-on .slide-right {
+  --sx: 0px;
+  --sy: 56px;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+@media (min-width: 1024px) {
+  .slides-on .slide-left { --sx: -80px; --sy: 0px; }
+  .slides-on .slide-right { --sx: 80px; --sy: 0px; }
+}
+.slides-on .slide-up:not(.in),
+.slides-on .slide-left:not(.in),
+.slides-on .slide-right:not(.in) {
+  opacity: 0;
+  transform: translate3d(var(--sx), var(--sy), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .slides-on .slide-up,
+  .slides-on .slide-left,
+  .slides-on .slide-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
+}
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ---- Pembuka hero: satu gerakan berurutan saat halaman dimuat ---- */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 44px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.hero > div:first-child > * {
+  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero > div:first-child > :nth-child(2) { animation-delay: 0.1s; }
+.hero > div:first-child > :nth-child(3) { animation-delay: 0.2s; }
+.hero > div:first-child > :nth-child(4) { animation-delay: 0.3s; }
+.hero > div:first-child > :nth-child(5) { animation-delay: 0.4s; }
+.hero > div:first-child > :nth-child(n + 6) { animation-delay: 0.5s; }
+.hero > div:last-child {
+  animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
 }
