@@ -242,7 +242,7 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Pembuat dashboard yang mengubah data Excel menjadi widget grafik yang bisa diatur, dengan ekspor XLSX dan CSV.",
     role: "Full-Stack Developer",
     overview:
-      "Executive Dashboard adalah aplikasi web yang saya bangun sendiri untuk mengubah data spreadsheet menjadi dashboard. Pengguna mengimpor file Excel, memilih kolom yang dipakai, lalu menyusun dashboard dari widget grafik tanpa menulis kode. Backend memakai Laravel dan antarmukanya aplikasi React dengan shadcn/ui.",
+      "Executive Dashboard adalah aplikasi web yang saya bangun sendiri untuk mengubah data spreadsheet menjadi dashboard. Pengguna mengimpor file Excel, memilih kolom yang dipakai, lalu menyusun dashboard dari widget grafik tanpa menulis kode. Backend memakai Laravel 13 dan antarmukanya aplikasi React dengan shadcn/ui.",
     features: [
       { title: "Impor Excel", description: "Unggah file Excel dan simpan riwayat impor, dengan setiap baris tersimpan untuk dibaca dashboard." },
       { title: "Widget grafik yang bisa diatur", description: "Widget scorecard, grafik batang, dan grafik lingkaran, masing-masing diatur dari kolom hasil impor." },
@@ -255,12 +255,14 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Menulis ulang dashboard builder menjadi antarmuka React modular dengan alur berbasis jenis grafik dan pemilih kolom kustom.",
       "Mengimplementasikan widget grafik serta ekspor XLSX dan CSV.",
     ],
+    screenshotCaptions: ["Widget dashboard", "Pembuat widget"],
   },
   "dapur-malika": {
     category: "Aplikasi Web · Tugas Kuliah",
     summary:
       "Website company profile usaha katering dengan menu, galeri, formulir kontak, panel admin, dan pemesanan langsung lewat WhatsApp.",
     role: "Full-Stack Developer",
+    timeline: "Mar — Apr 2025",
     overview:
       "Dapur Malika adalah proyek mata kuliah Proyek TI, di mana setiap mahasiswa harus mencari klien nyata sendiri. Saya menemukan sebuah usaha katering dan membangun website company profile-nya sebagai full-stack developer. Pengunjung melihat menu dan galeri lalu memesan langsung lewat WhatsApp, sedangkan pemilik mengelola semuanya dari panel admin.",
     problem:
@@ -277,6 +279,7 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Merancang database serta membangun backend Laravel dan panel admin.",
       "Membangun halaman publik dan alur pemesanan lewat WhatsApp.",
     ],
+    screenshotCaptions: ["Halaman beranda", "Menu admin"],
   },
   "bom-online": {
     category: "Aplikasi Web · Magang",
@@ -298,5 +301,6 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Mengimplementasikan sistem grup pengguna dan izin, dengan DataTables untuk daftar data.",
       "Membuat laporan PDF dengan DOMPDF.",
     ],
+    screenshotCaptions: ["Buat BOM", "Daftar BOM dan persetujuan"],
   },
 };

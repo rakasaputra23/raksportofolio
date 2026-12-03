@@ -306,12 +306,12 @@ export const projects: Project[] = [
     category: "Web Application · Project",
     summary:
       "A dashboard builder where Excel data is imported and turned into configurable chart widgets, with XLSX and CSV export.",
-    stack: ["Laravel", "React", "shadcn/ui", "Tailwind CSS", "Laravel Excel", "SheetJS"],
+    stack: ["Laravel 13", "React", "shadcn/ui", "Tailwind CSS", "Laravel Excel", "SheetJS"],
     featured: false,
     role: "Full-Stack Developer",
     timeline: "2026",
     overview:
-      "Executive Dashboard is a web application I built on my own for turning spreadsheet data into a dashboard. A user imports an Excel file, picks the columns to use, and builds the dashboard from chart widgets without writing any code. The backend runs on Laravel and the interface is a React app built with shadcn/ui.",
+      "Executive Dashboard is a web application I built on my own for turning spreadsheet data into a dashboard. A user imports an Excel file, picks the columns to use, and builds the dashboard from chart widgets without writing any code. The backend runs on Laravel 13 and the interface is a React app built with shadcn/ui.",
     features: [
       { title: "Excel import", description: "Upload an Excel file and keep the import history, with every row stored for the dashboard to read." },
       { title: "Configurable chart widgets", description: "Scorecard, bar chart, and pie chart widgets, each set up from the imported columns." },
@@ -324,7 +324,8 @@ export const projects: Project[] = [
       "Rewrote the dashboard builder as a modular React interface with the chart-type-first flow and custom column selector.",
       "Implemented the chart widgets and the XLSX and CSV export.",
     ],
-    screenshotCount: 0,
+    screenshotCaptions: ["Dashboard widgets", "Widget builder"],
+    screenshotCount: 2,
   },
   {
     slug: "dapur-malika",
@@ -335,7 +336,7 @@ export const projects: Project[] = [
     stack: ["Laravel", "PHP", "MySQL", "Vite", "Blade"],
     featured: false,
     role: "Full-Stack Developer",
-    timeline: "2025",
+    timeline: "Mar — Apr 2025",
     overview:
       "Dapur Malika was my project for the IT Project course, where each student had to find a real client on their own. I found a catering business and built its company profile website as the full-stack developer. Visitors browse the menu and gallery and place an order directly through WhatsApp, while the owner manages everything from an admin panel.",
     problem:
@@ -352,7 +353,8 @@ export const projects: Project[] = [
       "Designed the database and built the Laravel backend and the admin panel.",
       "Built the public pages and the WhatsApp ordering flow.",
     ],
-    screenshotCount: 0,
+    screenshotCaptions: ["Home page", "Admin menu"],
+    screenshotCount: 2,
   },
   {
     slug: "bom-online",
@@ -378,7 +380,8 @@ export const projects: Project[] = [
       "Implemented the user group and permission system with DataTables for the data lists.",
       "Generated the PDF reports with DOMPDF.",
     ],
-    screenshotCount: 0,
+    screenshotCaptions: ["Create BOM", "BOM list and approval"],
+    screenshotCount: 2,
   },
 ];
 
