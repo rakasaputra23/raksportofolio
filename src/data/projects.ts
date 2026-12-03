@@ -300,6 +300,86 @@ export const projects: Project[] = [
     screenshotCaptions: ["Web dashboard", "System overview"],
     screenshotCount: 2,
   },
+  {
+    slug: "executive-dashboard",
+    title: "Executive Dashboard",
+    category: "Web Application · Project",
+    summary:
+      "A dashboard builder where Excel data is imported and turned into configurable chart widgets, with XLSX and CSV export.",
+    stack: ["Laravel", "React", "shadcn/ui", "Tailwind CSS", "Laravel Excel", "SheetJS"],
+    featured: false,
+    role: "Full-Stack Developer",
+    timeline: "2026",
+    overview:
+      "Executive Dashboard is a web application I built on my own for turning spreadsheet data into a dashboard. A user imports an Excel file, picks the columns to use, and builds the dashboard from chart widgets without writing any code. The backend runs on Laravel and the interface is a React app built with shadcn/ui.",
+    features: [
+      { title: "Excel import", description: "Upload an Excel file and keep the import history, with every row stored for the dashboard to read." },
+      { title: "Configurable chart widgets", description: "Scorecard, bar chart, and pie chart widgets, each set up from the imported columns." },
+      { title: "Chart-type-first builder", description: "The builder starts by choosing the chart type, then guides the user through the fields it needs, with an Excel-style column selector." },
+      { title: "Export", description: "Export the data and results to XLSX or CSV." },
+      { title: "Indonesian number formatting", description: "Numbers and currency follow the Indonesian format, so figures read the way local users expect." },
+    ],
+    contributions: [
+      "Built the Laravel backend for authentication, Excel import, and import history.",
+      "Rewrote the dashboard builder as a modular React interface with the chart-type-first flow and custom column selector.",
+      "Implemented the chart widgets and the XLSX and CSV export.",
+    ],
+    screenshotCount: 0,
+  },
+  {
+    slug: "dapur-malika",
+    title: "Dapur Malika",
+    category: "Web Application · Coursework",
+    summary:
+      "A company profile website for a catering business with a menu, gallery, contact form, an admin panel, and direct ordering through WhatsApp.",
+    stack: ["Laravel", "PHP", "MySQL", "Vite", "Blade"],
+    featured: false,
+    role: "Full-Stack Developer",
+    timeline: "2025",
+    overview:
+      "Dapur Malika was my project for the IT Project course, where each student had to find a real client on their own. I found a catering business and built its company profile website as the full-stack developer. Visitors browse the menu and gallery and place an order directly through WhatsApp, while the owner manages everything from an admin panel.",
+    problem:
+      "The catering business had no website of its own, so customers could not see its menu and photos in one place, and orders came in through scattered messages.",
+    features: [
+      { title: "Public pages", description: "Home, menu, gallery, about, and contact pages that present the business." },
+      { title: "Direct ordering through WhatsApp", description: "A customer picks items from the menu and the site opens a pre-written WhatsApp message with the order." },
+      { title: "Menu with categories", description: "Menu items are grouped by category, with a flag for popular dishes." },
+      { title: "Admin panel", description: "Secure login with password reset, a dashboard, profile management, and create, edit, and delete for the menu and the gallery." },
+      { title: "Contact form", description: "Visitors can send a message to the owner from the contact page." },
+    ],
+    contributions: [
+      "Found the client myself and gathered the requirements.",
+      "Designed the database and built the Laravel backend and the admin panel.",
+      "Built the public pages and the WhatsApp ordering flow.",
+    ],
+    screenshotCount: 0,
+  },
+  {
+    slug: "bom-online",
+    title: "BOM Online",
+    category: "Web Application · Internship",
+    summary:
+      "A Bill of Material management system with master data, two-level approval, and PDF reports, built during the first two months of my internship.",
+    stack: ["Laravel", "PHP", "MySQL", "DataTables", "DOMPDF"],
+    featured: false,
+    role: "Developer (Internship)",
+    timeline: "Jul — Aug 2025",
+    overview:
+      "BOM Online was my first project at PT INKA Multi Solusi, built during the first two months of the internship. It is a web application for creating and managing a Bill of Material (BOM): the list of materials a project needs. The project was not put into use before the internship ended, and I carried what I learned into Kasbon Online.",
+    features: [
+      { title: "Bill of Material management", description: "Create a BOM with an automatic document number, a project, a revision, a document type, and a list of materials." },
+      { title: "Master data", description: "Maintain material codes, units of measure, projects, revisions, and document types." },
+      { title: "Two-level approval", description: "A BOM is submitted, then approved or rejected at two levels, each with its own note." },
+      { title: "PDF reports and QR codes", description: "Generate BOM reports as PDF, with a QR code for each user." },
+      { title: "Access control", description: "User groups and permissions decide which pages and actions each user can use, plus password reset by email." },
+    ],
+    contributions: [
+      "Built the Laravel application: master data, BOM creation, and the approval flow.",
+      "Implemented the user group and permission system with DataTables for the data lists.",
+      "Generated the PDF reports with DOMPDF.",
+    ],
+    screenshotCount: 0,
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);

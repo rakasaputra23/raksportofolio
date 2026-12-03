@@ -236,4 +236,67 @@ export const projectsId: Record<string, Partial<Project>> = {
     ],
     screenshotCaptions: ["Dashboard web", "Gambaran sistem"],
   },
+  "executive-dashboard": {
+    category: "Aplikasi Web · Proyek",
+    summary:
+      "Pembuat dashboard yang mengubah data Excel menjadi widget grafik yang bisa diatur, dengan ekspor XLSX dan CSV.",
+    role: "Full-Stack Developer",
+    overview:
+      "Executive Dashboard adalah aplikasi web yang saya bangun sendiri untuk mengubah data spreadsheet menjadi dashboard. Pengguna mengimpor file Excel, memilih kolom yang dipakai, lalu menyusun dashboard dari widget grafik tanpa menulis kode. Backend memakai Laravel dan antarmukanya aplikasi React dengan shadcn/ui.",
+    features: [
+      { title: "Impor Excel", description: "Unggah file Excel dan simpan riwayat impor, dengan setiap baris tersimpan untuk dibaca dashboard." },
+      { title: "Widget grafik yang bisa diatur", description: "Widget scorecard, grafik batang, dan grafik lingkaran, masing-masing diatur dari kolom hasil impor." },
+      { title: "Builder berbasis jenis grafik", description: "Builder dimulai dengan memilih jenis grafik, lalu memandu pengguna mengisi kolom yang dibutuhkan, dengan pemilih kolom ala Excel." },
+      { title: "Ekspor", description: "Ekspor data dan hasilnya ke XLSX atau CSV." },
+      { title: "Format angka Indonesia", description: "Angka dan mata uang mengikuti format Indonesia, sehingga mudah dibaca pengguna lokal." },
+    ],
+    contributions: [
+      "Membangun backend Laravel untuk autentikasi, impor Excel, dan riwayat impor.",
+      "Menulis ulang dashboard builder menjadi antarmuka React modular dengan alur berbasis jenis grafik dan pemilih kolom kustom.",
+      "Mengimplementasikan widget grafik serta ekspor XLSX dan CSV.",
+    ],
+  },
+  "dapur-malika": {
+    category: "Aplikasi Web · Tugas Kuliah",
+    summary:
+      "Website company profile usaha katering dengan menu, galeri, formulir kontak, panel admin, dan pemesanan langsung lewat WhatsApp.",
+    role: "Full-Stack Developer",
+    overview:
+      "Dapur Malika adalah proyek mata kuliah Proyek TI, di mana setiap mahasiswa harus mencari klien nyata sendiri. Saya menemukan sebuah usaha katering dan membangun website company profile-nya sebagai full-stack developer. Pengunjung melihat menu dan galeri lalu memesan langsung lewat WhatsApp, sedangkan pemilik mengelola semuanya dari panel admin.",
+    problem:
+      "Usaha katering ini belum punya website sendiri, sehingga pelanggan tidak bisa melihat menu dan foto dalam satu tempat, dan pesanan masuk lewat pesan yang tersebar.",
+    features: [
+      { title: "Halaman publik", description: "Halaman beranda, menu, galeri, tentang, dan kontak yang memperkenalkan usaha." },
+      { title: "Pemesanan langsung lewat WhatsApp", description: "Pelanggan memilih item dari menu dan situs membuka pesan WhatsApp berisi pesanan yang sudah tersusun." },
+      { title: "Menu dengan kategori", description: "Item menu dikelompokkan per kategori, dengan penanda untuk menu populer." },
+      { title: "Panel admin", description: "Login aman dengan reset kata sandi, dashboard, pengelolaan profil, serta tambah, ubah, dan hapus untuk menu dan galeri." },
+      { title: "Formulir kontak", description: "Pengunjung bisa mengirim pesan ke pemilik dari halaman kontak." },
+    ],
+    contributions: [
+      "Mencari klien sendiri dan mengumpulkan kebutuhan.",
+      "Merancang database serta membangun backend Laravel dan panel admin.",
+      "Membangun halaman publik dan alur pemesanan lewat WhatsApp.",
+    ],
+  },
+  "bom-online": {
+    category: "Aplikasi Web · Magang",
+    summary:
+      "Sistem pengelolaan Bill of Material dengan master data, persetujuan dua level, dan laporan PDF, dibangun pada dua bulan pertama magang saya.",
+    role: "Developer (Magang)",
+    timeline: "Jul — Agu 2025",
+    overview:
+      "BOM Online adalah proyek pertama saya di PT INKA Multi Solusi, dibangun pada dua bulan pertama magang. Aplikasi web ini dipakai untuk membuat dan mengelola Bill of Material (BOM): daftar material yang dibutuhkan sebuah proyek. Proyek ini belum sempat dipakai sampai magang selesai, dan pengalamannya saya bawa ke Kasbon Online.",
+    features: [
+      { title: "Pengelolaan Bill of Material", description: "Membuat BOM dengan nomor dokumen otomatis, proyek, revisi, jenis dokumen, dan daftar material." },
+      { title: "Master data", description: "Mengelola kode material, satuan, proyek, revisi, dan jenis dokumen." },
+      { title: "Persetujuan dua level", description: "BOM diajukan, lalu disetujui atau ditolak di dua level, masing-masing dengan catatan." },
+      { title: "Laporan PDF dan kode QR", description: "Membuat laporan BOM dalam PDF, dengan kode QR untuk tiap pengguna." },
+      { title: "Kontrol akses", description: "Grup pengguna dan izin menentukan halaman dan aksi yang boleh dipakai, serta reset kata sandi lewat email." },
+    ],
+    contributions: [
+      "Membangun aplikasi Laravel: master data, pembuatan BOM, dan alur persetujuan.",
+      "Mengimplementasikan sistem grup pengguna dan izin, dengan DataTables untuk daftar data.",
+      "Membuat laporan PDF dengan DOMPDF.",
+    ],
+  },
 };
