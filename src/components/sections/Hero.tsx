@@ -57,14 +57,17 @@ export default async function Hero() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 inline-flex items-center gap-2.5 text-sm text-fg/90">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          <p className="mt-5 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm text-fg/90">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </span>
-            <T
-              en="Open to full-time roles and freelance projects"
-              id="Terbuka untuk posisi full-time dan proyek freelance"
-            />
+            <span className="font-semibold text-emerald-300">
+              <T en="Open to work" id="Terbuka untuk bekerja" />
+            </span>
+            <span className="text-fg/80">
+              <T en="Full-time roles and freelance projects" id="Posisi full-time dan proyek freelance" />
+            </span>
           </p>
         </div>
 

@@ -8,6 +8,11 @@ export type TechGroup = {
 
 export const techStack: TechGroup[] = [
   {
+    label: "Languages",
+    hint: { en: "Languages I write in", id: "Bahasa pemrograman yang saya pakai" },
+    items: ["PHP", "JavaScript", "TypeScript", "Kotlin", "Java", "Python", "C++"],
+  },
+  {
     label: "Frontend",
     hint: { en: "Interfaces that feel fast and clear", id: "Antarmuka yang terasa cepat dan jelas" },
     items: ["React", "Next.js", "Inertia.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "JavaScript", "Alpine.js", "Recharts"],

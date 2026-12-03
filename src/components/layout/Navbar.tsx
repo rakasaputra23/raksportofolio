@@ -171,16 +171,13 @@ export default function Navbar() {
                         href={link.href}
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
-                        className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base transition ${
+                        className={`flex items-center rounded-2xl px-4 py-3 text-base transition ${
                           active
                             ? "bg-primary/20 text-white ring-1 ring-inset ring-accent/30"
                             : "text-muted hover:bg-bg/60 hover:text-white"
                         }`}
                       >
                         <T en={link.label} id={link.labelId} />
-                        <span aria-hidden className="text-accent">
-                          →
-                        </span>
                       </Link>
                     </li>
                   );
