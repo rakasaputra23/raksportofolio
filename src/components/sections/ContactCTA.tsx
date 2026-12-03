@@ -7,7 +7,7 @@ const outline =
 export default function ContactCTA() {
   return (
     <section className="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
-      <div>
+      <div className="slide-up">
         <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface/70 px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="bg-grid absolute inset-0 opacity-60" />
           <div className="absolute left-1/2 top-0 h-56 w-[28rem] -translate-x-1/2 rounded-full bg-primary/30 blur-[100px]" />

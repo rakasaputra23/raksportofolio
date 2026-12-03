@@ -35,7 +35,7 @@ export default async function GithubActivity() {
         </p>
       ) : (
         <div className="mt-10 space-y-5">
-          <dl className="grid grid-cols-3 gap-3 sm:gap-5">
+          <dl className="slide-up grid grid-cols-3 gap-3 sm:gap-5">
             {[
               { value: data.repos, en: data.includesPrivate ? "Total repositories" : "Public repositories", id: data.includesPrivate ? "Total repositori" : "Repositori publik" },
               { value: data.totalCommits, en: data.includesPrivate ? "Total commits" : "Public commits", id: data.includesPrivate ? "Total commit" : "Commit publik" },

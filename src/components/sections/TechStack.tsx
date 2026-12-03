@@ -47,7 +47,7 @@ export default function TechStack() {
 
       <div className="mt-10 grid gap-5 lg:grid-cols-6">
         {techStack.map((group, i) => (
-          <div key={group.label} className={i < 4 ? "lg:col-span-3" : "lg:col-span-2"}>
+          <div key={group.label} className={`${i % 2 === 0 ? "slide-left" : "slide-right"} ${i < 4 ? "lg:col-span-3" : "lg:col-span-2"}`}>
             <div className="card-glow h-full rounded-3xl border border-line bg-surface/60 p-6">
               <h3 className="font-heading text-lg font-semibold">{group.label}</h3>
               <p className="mt-1 text-sm text-muted">

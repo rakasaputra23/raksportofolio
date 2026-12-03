@@ -36,7 +36,7 @@ export default function AboutPreview() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <div>
+        <div className="slide-left">
           <SectionHeading
             title={
               <T
@@ -64,7 +64,7 @@ export default function AboutPreview() {
 
         <div className="grid grid-cols-2 gap-3">
           {facts.map((fact) => (
-            <div key={fact.label.en}>
+            <div key={fact.label.en} className="slide-up">
               <div className="card-glow rounded-2xl border border-line bg-surface/60 p-5">
                 <p className="font-mono text-xs text-accent">
                   <B v={fact.label} />

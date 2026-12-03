@@ -21,7 +21,7 @@ export default function FeaturedProjects() {
 
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr]">
         {featuredProjects.map((project, i) => (
-          <div key={project.slug} className={i === 0 ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : ""}>
+          <div key={project.slug} className={`${i === 0 ? "slide-left md:col-span-2 lg:col-span-1 lg:row-span-2" : "slide-right"}`}>
             <ProjectCard project={project} index={i} large={i === 0} />
           </div>
         ))}
