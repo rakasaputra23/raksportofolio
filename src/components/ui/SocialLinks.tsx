@@ -2,7 +2,7 @@ import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6
 import { site } from "@/data/site";
 
 const links = [
-  { name: "GitHub", href: site.github, Icon: FaGithub, bg: "#F0F6FC", fg: "#0D1117" },
+  { name: "GitHub", href: site.github, Icon: FaGithub, bg: "var(--gh-bg)", fg: "var(--gh-fg)" },
   { name: "LinkedIn", href: site.linkedin, Icon: FaLinkedinIn, bg: "#0A66C2", fg: "#fff" },
   { name: "Instagram", href: site.instagram, Icon: FaInstagram, bg: "#E4405F", fg: "#fff" },
   { name: "Email", href: `mailto:${site.email}`, Icon: FaEnvelope, bg: "#EA4335", fg: "#fff" },

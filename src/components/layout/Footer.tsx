@@ -17,7 +17,7 @@ export default function Footer() {
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="transition hover:text-white">
+              <Link href={link.href} className="transition hover:text-strong">
                 <T en={link.label} id={link.labelId} />
               </Link>
             </li>

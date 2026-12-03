@@ -125,7 +125,7 @@ export default function ExperiencePage() {
         <div className="mt-16 text-center">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-white"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-strong"
           >
             <T en="See what I built" id="Lihat yang sudah saya bangun" />
             <span aria-hidden className="transition-transform group-hover:translate-x-1">

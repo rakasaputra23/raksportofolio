@@ -108,7 +108,7 @@ export default function ContactPage() {
         </a>
 
         <a href={site.github} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaGithub} color="#F0F6FC" fg="#0D1117" />
+          <Logo Icon={FaGithub} color="var(--gh-bg)" fg="var(--gh-fg)" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">GitHub</span>
             <span className="block font-heading text-lg font-semibold">{githubHandle}</span>

@@ -62,7 +62,7 @@ export default async function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </span>
-            <span className="font-semibold text-emerald-300">
+            <span className="font-semibold text-[var(--ok-text)]">
               <T en="Open to work" id="Terbuka untuk bekerja" />
             </span>
             <span className="text-fg/80">

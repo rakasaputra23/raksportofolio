@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { navLinks, site } from "@/data/site";
 import T from "@/components/ui/T";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -64,7 +65,7 @@ export default function Navbar() {
         data-compact={compact}
         className={`pointer-events-auto relative mx-auto border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           compact
-            ? "top-2.5 w-[calc(100%-1.5rem)] max-w-md rounded-[1.35rem] border-accent/25 bg-surface/85 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8),0_0_30px_-14px_rgba(37,99,235,0.8)] backdrop-blur-xl"
+            ? "top-2.5 w-[calc(100%-1.5rem)] max-w-md rounded-[1.35rem] border-accent/25 bg-surface/85 shadow-[0_14px_40px_-14px_var(--shadow),0_0_30px_-14px_rgba(37,99,235,0.5)] backdrop-blur-xl"
             : `top-0 w-full max-w-[100%] rounded-none border-transparent ${open ? "bg-bg/95" : "bg-transparent"}`
         }`}
       >
@@ -103,8 +104,8 @@ export default function Navbar() {
                         href={link.href}
                         className={`relative block rounded-full px-3 py-2 text-sm transition-colors lg:px-4 ${
                           active
-                            ? "bg-primary/20 text-white ring-1 ring-accent/30"
-                            : "text-muted hover:text-white"
+                            ? "bg-primary/20 text-strong ring-1 ring-accent/30"
+                            : "text-muted hover:text-strong"
                         }`}
                       >
                         <T en={link.label} id={link.labelId} />
@@ -116,6 +117,7 @@ export default function Navbar() {
             )}
 
             <LanguageSwitch />
+            <ThemeToggle />
 
             <button
               ref={toggleRef}
@@ -158,7 +160,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : 0.98 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] origin-top overflow-y-auto rounded-[1.35rem] border border-accent/25 bg-surface p-2 shadow-[0_24px_50px_-16px_rgba(0,0,0,0.85)] ${
+              className={`absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] origin-top overflow-y-auto rounded-[1.35rem] border border-accent/25 bg-surface p-2 shadow-[0_24px_50px_-16px_var(--shadow)] ${
                 compact ? "" : "mx-3 md:hidden"
               }`}
             >
@@ -173,8 +175,8 @@ export default function Navbar() {
                         aria-current={active ? "page" : undefined}
                         className={`flex items-center rounded-2xl px-4 py-3 text-base transition ${
                           active
-                            ? "bg-primary/20 text-white ring-1 ring-inset ring-accent/30"
-                            : "text-muted hover:bg-bg/60 hover:text-white"
+                            ? "bg-primary/20 text-strong ring-1 ring-inset ring-accent/30"
+                            : "text-muted hover:bg-bg/60 hover:text-strong"
                         }`}
                       >
                         <T en={link.label} id={link.labelId} />

@@ -77,6 +77,9 @@ export const viewport: Viewport = {
   themeColor: "#080d19",
 };
 
+// Menentukan tema awal sebelum halaman tampil (tanpa kedip): pilihan tersimpan, atau pengaturan perangkat.
+const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f5f8fd");}}catch(e){}})();`;
+
 // Menentukan bahasa awal sebelum halaman tampil (tanpa kedip): pilihan tersimpan,
 // atau bahasa browser (Indonesia -> ID, lainnya -> EN).
 const langScript = `(function(){try{var s=localStorage.getItem("lang");var l=(s==="id"||s==="en")?s:((navigator.language||"").toLowerCase().indexOf("id")===0?"id":"en");var d=document.documentElement;d.setAttribute("data-lang",l);d.setAttribute("lang",l);}catch(e){}})();`;
@@ -119,6 +122,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-bg text-fg">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
         <Script id="lang-init" strategy="beforeInteractive">
           {langScript}
         </Script>

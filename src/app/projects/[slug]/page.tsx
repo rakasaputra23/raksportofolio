@@ -114,7 +114,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
     <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
       <Link
         href="/projects"
-        className="group inline-flex items-center gap-2 text-sm text-muted transition hover:text-white"
+        className="group inline-flex items-center gap-2 text-sm text-muted transition hover:text-strong"
       >
         <span aria-hidden className="transition-transform group-hover:-translate-x-1">
           ←

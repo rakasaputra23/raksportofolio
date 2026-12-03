@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T from "@/components/ui/T";
 
-const levels = ["bg-white/[0.06]", "bg-primary/40", "bg-primary/70", "bg-primary", "bg-accent"];
+const levels = ["bg-fg/[0.08]", "bg-primary/40", "bg-primary/70", "bg-primary", "bg-accent"];
 const level = (n: number) => (n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4);
 
 const formatDate = (iso: string, locale: string) =>
@@ -106,7 +106,7 @@ export default async function GithubActivity() {
             </ol>
           </div>
 
-          <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex text-sm font-medium text-accent transition hover:text-white">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex text-sm font-medium text-accent transition hover:text-strong">
             <T en="Open my GitHub profile ↗" id="Buka profil GitHub saya ↗" />
           </a>
         </div>
