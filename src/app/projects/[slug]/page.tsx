@@ -265,7 +265,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-warm px-5 py-3 text-sm font-semibold text-[#1a1204] transition hover:bg-warm/90"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full btn-cta px-5 py-3 text-sm font-semibold text-[#1a1204] transition "
                 >
                   <T
                     en={project.linkLabel ?? "Visit Project"}

@@ -39,7 +39,7 @@ export default function ExperiencePreview() {
                 <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
                   {zip(item.points).slice(0, 2).map((point) => (
                     <li key={point.en} className="flex gap-3">
-                      <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                      <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet" />
                       <B v={point} />
                     </li>
                   ))}

@@ -27,13 +27,13 @@ export default function NotFound() {
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="rounded-full bg-warm px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 hover:bg-warm/90"
+            className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 "
           >
             <T en="Back to home" id="Kembali ke beranda" />
           </Link>
           <Link
             href="/projects"
-            className="rounded-full border border-line bg-bg/40 px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent/50"
+            className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
           >
             <T en="See my projects" id="Lihat proyek saya" />
           </Link>

@@ -99,3 +99,10 @@ export default function TechIcon({ name, className = "h-4 w-4" }: { name: string
     </svg>
   );
 }
+
+// Warna khas tiap teknologi, dipakai untuk tint chip dan cincin orbit.
+export function techColor(name: string): string {
+  const brand = brands[name];
+  if (brand) return readable[brand.hex] ?? `#${brand.hex}`;
+  return glyphs.find(([re]) => re.test(name))?.[2] ?? fallbackColor;
+}

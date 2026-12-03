@@ -21,7 +21,7 @@ export default function CvPage() {
           <a
             href={site.cv}
             download="CV-Mohammad-Raka-Saputra.pdf"
-            className="rounded-full bg-warm px-5 py-2.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 hover:bg-warm/90"
+            className="rounded-full btn-cta px-5 py-2.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 "
           >
             <T en="Download PDF" id="Unduh PDF" />
           </a>

@@ -22,7 +22,7 @@ export default function ProjectCard({ project, index, large = false }: Props) {
       <ViewTransition name={`project-${project.slug}`}>
       <div className={`relative ${large ? "h-56 lg:h-auto lg:min-h-80 lg:flex-1" : "h-44"} overflow-hidden border-b border-line bg-gradient-to-br from-primary/25 via-surface to-bg`}>
         <div className="bg-grid absolute inset-0 opacity-70" />
-        <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-accent/20 blur-3xl transition-transform duration-500 group-hover:scale-125" />
+        <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-violet/25 blur-3xl transition-transform duration-500 group-hover:scale-125" />
         <CoverImage
           src={`/images/projects/${project.slug}/1.png`}
           alt={`${project.title} preview`}

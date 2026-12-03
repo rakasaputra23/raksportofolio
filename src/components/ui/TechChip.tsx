@@ -1,8 +1,15 @@
-import TechIcon from "@/components/ui/TechIcon";
+import TechIcon, { techColor } from "@/components/ui/TechIcon";
 
 export default function TechChip({ name }: { name: string }) {
+  const c = techColor(name);
   return (
-    <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-bg/60 py-1.5 pl-2 pr-3 text-xs text-fg/90">
+    <li
+      className="inline-flex items-center gap-2 rounded-xl border py-1.5 pl-2 pr-3 text-xs text-fg/90"
+      style={{
+        borderColor: `color-mix(in srgb, ${c} 38%, transparent)`,
+        background: `color-mix(in srgb, ${c} 10%, transparent)`,
+      }}
+    >
       <TechIcon name={name} />
       {name}
     </li>

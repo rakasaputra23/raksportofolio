@@ -2,7 +2,7 @@ import { site } from "@/data/site";
 import T from "@/components/ui/T";
 
 const outline =
-  "rounded-full border border-line bg-bg/40 px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent/50";
+  "rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5";
 
 export default function ContactCTA() {
   return (
@@ -10,7 +10,7 @@ export default function ContactCTA() {
       <div className="slide-up">
         <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface/70 px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="bg-grid absolute inset-0 opacity-60" />
-          <div className="absolute left-1/2 top-0 h-56 w-[28rem] -translate-x-1/2 rounded-full bg-primary/30 blur-[100px]" />
+          <div className="absolute left-1/2 top-0 h-56 w-[28rem] -translate-x-1/2 rounded-full bg-violet/30 blur-[100px]" />
 
           <div className="relative">
             <h2 className="mx-auto mt-3 max-w-2xl font-heading text-3xl font-bold tracking-tight sm:text-5xl">
@@ -37,7 +37,7 @@ export default function ContactCTA() {
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <a
                 href={`mailto:${site.email}`}
-                className="rounded-full bg-warm px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 hover:bg-warm/90"
+                className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 "
               >
                 <T en="Say Hello" id="Sapa Saya" />
               </a>

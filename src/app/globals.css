@@ -6,6 +6,12 @@
   --primary: #2563eb;
   --accent: #60a5fa;
   --warm: #f59e0b;
+  --violet: #a78bfa;
+  --cyan: #38bdf8;
+  --cta-from: #fbbf24;
+  --cta-to: #f97316;
+  --brand-from: #2563eb;
+  --brand-to: #7c3aed;
   --fg: #e6edf7;
   --muted: #8fa3c0;
   --line: rgba(96, 165, 250, 0.14);
@@ -14,10 +20,12 @@
   --skeleton: #1d2c47;
   --grid: rgba(96, 165, 250, 0.07);
   --glow-a: rgba(37, 99, 235, 0.24);
-  --glow-b: rgba(96, 165, 250, 0.09);
-  --grad-from: #ffffff;
-  --grad-mid: #60a5fa;
-  --ok-text: #6ee7b7;
+  --glow-b: rgba(124, 58, 237, 0.2);
+  --glow-c: rgba(56, 189, 248, 0.1);
+  --grad-from: #60a5fa;
+  --grad-mid: #818cf8;
+  --grad-end: #c084fc;
+  --ok-text: #34d399;
   --gh-bg: #f0f6fc;
   --gh-fg: #0d1117;
 }
@@ -27,6 +35,10 @@ html[data-theme="light"] {
   --bg: #f5f8fd;
   --surface: #ffffff;
   --accent: #1d4ed8;
+  --violet: #6d28d9;
+  --cyan: #0369a1;
+  --cta-from: #f59e0b;
+  --cta-to: #ea580c;
   --fg: #0b1324;
   --muted: #5a6b85;
   --line: #dce5f3;
@@ -35,9 +47,11 @@ html[data-theme="light"] {
   --skeleton: #e6edf8;
   --grid: rgba(37, 99, 235, 0.06);
   --glow-a: rgba(37, 99, 235, 0.1);
-  --glow-b: rgba(96, 165, 250, 0.08);
-  --grad-from: #0b1324;
-  --grad-mid: #2563eb;
+  --glow-b: rgba(124, 58, 237, 0.09);
+  --glow-c: rgba(14, 165, 233, 0.08);
+  --grad-from: #1d4ed8;
+  --grad-mid: #4f46e5;
+  --grad-end: #7c3aed;
   --ok-text: #0e7a4a;
   --gh-bg: #111827;
   --gh-fg: #ffffff;
@@ -50,6 +64,8 @@ html[data-theme="light"] {
   --color-primary: var(--primary);
   --color-accent: var(--accent);
   --color-warm: var(--warm);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
   --color-fg: var(--fg);
   --color-strong: var(--strong);
   --color-muted: var(--muted);
@@ -72,7 +88,7 @@ body {
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.45);
+  background: rgba(124, 58, 237, 0.5);
   color: #fff;
 }
 
@@ -90,11 +106,12 @@ body {
 .bg-glow {
   background:
     radial-gradient(640px 520px at 50% 0%, var(--glow-a), transparent 70%),
-    radial-gradient(420px 420px at 100% 45%, var(--glow-b), transparent 70%);
+    radial-gradient(460px 460px at 100% 35%, var(--glow-b), transparent 70%),
+    radial-gradient(380px 380px at 0% 70%, var(--glow-c), transparent 70%);
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, var(--grad-from) 10%, var(--grad-mid) 55%, #2563eb 100%);
+  background: linear-gradient(120deg, var(--grad-from) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -289,4 +306,21 @@ html.lenis body {
 .hero > div:first-child > :nth-child(n + 6) { animation-delay: 0.5s; }
 .hero > div:last-child {
   animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+/* Peran warna: tombol utama (amber), tombol sekunder (cyan), merek (biru-ungu) */
+.btn-cta {
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  color: #1a1204;
+  box-shadow: 0 10px 28px -12px var(--cta-to);
+}
+.btn-cta:hover { filter: brightness(1.07); }
+.btn-sec {
+  border: 1px solid color-mix(in srgb, var(--cyan) 60%, transparent);
+  color: var(--cyan);
+}
+.btn-sec:hover { background: color-mix(in srgb, var(--cyan) 12%, transparent); }
+.brand-grad {
+  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+  color: #fff;
 }

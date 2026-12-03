@@ -75,13 +75,13 @@ export default async function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/projects"
-              className="rounded-full bg-warm px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 hover:bg-warm/90"
+              className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 "
             >
               <T en="Explore Projects" id="Lihat Proyek" />
             </Link>
             <Link
               href={site.cvPage}
-              className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
+              className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
             >
               <T en="View CV" id="Lihat CV" />
             </Link>
@@ -91,7 +91,7 @@ export default async function Hero() {
                   href={site.whatsapp.en}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
+                  className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
                 >
                   Chat on WhatsApp ↗
                 </a>
@@ -101,7 +101,7 @@ export default async function Hero() {
                   href={site.whatsapp.id}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line bg-surface/40 px-7 py-3.5 text-sm font-medium text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface"
+                  className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
                 >
                   Chat WhatsApp ↗
                 </a>
@@ -128,8 +128,8 @@ export default async function Hero() {
       <div className="mx-auto w-full max-w-sm lg:max-w-none">
         <div className="parallax relative mx-auto my-14 w-[min(15rem,64vw)] sm:w-[19rem]">
           <TechOrbit>
-            <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/60 via-accent/20 to-transparent blur-2xl" />
-            <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
+            <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/60 via-violet/30 to-cyan/10 blur-2xl" />
+            <div className="relative rounded-[2rem] bg-gradient-to-br from-cyan/50 via-violet/40 to-primary/30 p-px">
               <ProfilePhoto />
             </div>
           </TechOrbit>

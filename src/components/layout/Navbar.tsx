@@ -83,8 +83,8 @@ export default function Navbar() {
             <span
               className={`grid place-items-center font-mono text-sm transition-all duration-500 ${
                 compact
-                  ? "h-9 w-9 rounded-xl bg-primary text-white shadow-[0_0_18px_-4px_rgba(37,99,235,0.9)]"
-                  : "h-8 w-8 rounded-lg bg-primary/15 text-accent ring-1 ring-line group-hover:bg-primary/30"
+                  ? "h-9 w-9 rounded-xl brand-grad shadow-[0_0_18px_-4px_rgba(124,58,237,0.9)]"
+                  : "h-8 w-8 rounded-lg brand-grad ring-1 ring-line"
               }`}
             >
               {"</>"}
@@ -104,7 +104,7 @@ export default function Navbar() {
                         href={link.href}
                         className={`relative block rounded-full px-3 py-2 text-sm transition-colors lg:px-4 ${
                           active
-                            ? "bg-primary/20 text-strong ring-1 ring-accent/30"
+                            ? "bg-violet/15 text-strong ring-1 ring-violet/40"
                             : "text-muted hover:text-strong"
                         }`}
                       >
@@ -175,7 +175,7 @@ export default function Navbar() {
                         aria-current={active ? "page" : undefined}
                         className={`flex items-center rounded-2xl px-4 py-3 text-base transition ${
                           active
-                            ? "bg-primary/20 text-strong ring-1 ring-inset ring-accent/30"
+                            ? "bg-violet/15 text-strong ring-1 ring-inset ring-violet/40"
                             : "text-muted hover:bg-bg/60 hover:text-strong"
                         }`}
                       >

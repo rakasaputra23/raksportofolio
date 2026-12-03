@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import TechIcon from "@/components/ui/TechIcon";
+import TechIcon, { techColor } from "@/components/ui/TechIcon";
 
 const techs = [
   "Laravel", "PHP", "React", "Kotlin", "Jetpack Compose",
@@ -61,7 +61,7 @@ export default function TechOrbit({ children }: { children: ReactNode }) {
       {/* Garis cincin berada di balik foto */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-accent/40"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-violet/40"
         style={{ width: `${RADIUS_X * 200}cqw`, height: `${RADIUS_Y * 200}cqw` }}
       />
       <div className="relative z-10">{children}</div>
@@ -73,8 +73,8 @@ export default function TechOrbit({ children }: { children: ReactNode }) {
               itemRefs.current[i] = el;
             }}
             title={name}
-            className="absolute left-1/2 top-1/2 z-20 grid h-9 w-9 place-items-center rounded-full border border-accent/40 bg-bg/90 shadow-md sm:h-11 sm:w-11"
-            style={place(i, 0)}
+            className="absolute left-1/2 top-1/2 z-20 grid h-9 w-9 place-items-center rounded-full border bg-bg/90 shadow-md sm:h-11 sm:w-11"
+            style={{ ...place(i, 0), borderColor: `color-mix(in srgb, ${techColor(name)} 55%, transparent)` }}
           >
             <TechIcon name={name} className="h-5 w-5 sm:h-6 sm:w-6" />
             <span className="sr-only">{name}</span>
