@@ -255,7 +255,7 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Menulis ulang dashboard builder menjadi antarmuka React modular dengan alur berbasis jenis grafik dan pemilih kolom kustom.",
       "Mengimplementasikan widget grafik serta ekspor XLSX dan CSV.",
     ],
-    screenshotCaptions: ["Widget dashboard", "Pembuat widget"],
+    screenshotCaptions: ["Dashboard dengan grafik langsung", "Impor Excel", "Pembuat grafik"],
   },
   "dapur-malika": {
     category: "Aplikasi Web · Tugas Kuliah",
@@ -279,7 +279,7 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Merancang database serta membangun backend Laravel dan panel admin.",
       "Membangun halaman publik dan alur pemesanan lewat WhatsApp.",
     ],
-    screenshotCaptions: ["Halaman beranda", "Menu admin"],
+    screenshotCaptions: ["Halaman beranda", "Halaman tentang", "Tampilan ponsel"],
   },
   "bom-online": {
     category: "Aplikasi Web · Magang",
@@ -301,6 +301,6 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Mengimplementasikan sistem grup pengguna dan izin, dengan DataTables untuk daftar data.",
       "Membuat laporan PDF dengan DOMPDF.",
     ],
-    screenshotCaptions: ["Buat BOM", "Daftar BOM dan persetujuan"],
+    screenshotCaptions: ["Daftar BOM dan status", "Membuat BOM", "Detail BOM dan riwayat persetujuan"],
   },
 };

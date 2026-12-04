@@ -324,8 +324,8 @@ export const projects: Project[] = [
       "Rewrote the dashboard builder as a modular React interface with the chart-type-first flow and custom column selector.",
       "Implemented the chart widgets and the XLSX and CSV export.",
     ],
-    screenshotCaptions: ["Dashboard widgets", "Widget builder"],
-    screenshotCount: 2,
+    screenshotCaptions: ["Dashboard with live charts", "Excel import", "Chart builder"],
+    screenshotCount: 3,
   },
   {
     slug: "dapur-malika",
@@ -353,8 +353,8 @@ export const projects: Project[] = [
       "Designed the database and built the Laravel backend and the admin panel.",
       "Built the public pages and the WhatsApp ordering flow.",
     ],
-    screenshotCaptions: ["Home page", "Admin menu"],
-    screenshotCount: 2,
+    screenshotCaptions: ["Home page", "About page", "Mobile view"],
+    screenshotCount: 3,
   },
   {
     slug: "bom-online",
@@ -380,8 +380,8 @@ export const projects: Project[] = [
       "Implemented the user group and permission system with DataTables for the data lists.",
       "Generated the PDF reports with DOMPDF.",
     ],
-    screenshotCaptions: ["Create BOM", "BOM list and approval"],
-    screenshotCount: 2,
+    screenshotCaptions: ["BOM list and status", "Create a BOM", "BOM detail and approval history"],
+    screenshotCount: 3,
   },
 ];
 
