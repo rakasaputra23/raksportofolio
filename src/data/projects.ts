@@ -383,6 +383,91 @@ export const projects: Project[] = [
     screenshotCaptions: ["BOM list and status", "Create a BOM", "BOM detail and approval history"],
     screenshotCount: 3,
   },
+  {
+    slug: "mawmaw-donut",
+    title: "MawMaw Donut",
+    category: "Web Application · Project",
+    summary:
+      "A donut shop website with a product catalog and a Filament admin panel. My first Laravel project, built to try out Filament.",
+    stack: ["Laravel 12", "Filament 3", "PHP", "Blade", "MySQL"],
+    featured: false,
+    role: "Developer (Personal Project)",
+    timeline: "Apr 2026",
+    link: "https://github.com/rakasaputra23/mawmawdonut",
+    linkLabel: "View on GitHub",
+    overview:
+      "MawMaw Donut is a personal project: a single-page website for a donut shop, with a catalog the owner can manage without touching code. It was my first Laravel web app and my first time using Filament, so I used it to learn how an admin panel fits around a public site. The shop has a Home, About, Product Catalog, and Contact section, and every order button leads to WhatsApp.",
+    features: [
+      { title: "Public one-page site", description: "Hero, About Us, Product Catalog, and Contact sections on one scrolling page, with a WhatsApp button in the navbar and hero." },
+      { title: "Catalog by category", description: "Active products are grouped under their category, each with a photo, price, and short description." },
+      { title: "Filament admin panel", description: "A login-protected panel at /admin to manage categories, products, and admin accounts, with search, filters, and image upload." },
+      { title: "Editable company profile", description: "Shop name, tagline, About text, and contact details live in one config file, so they can be updated in one place." },
+    ],
+    contributions: [
+      "Designed the database for categories, products, and admins, and built the Laravel models and relations.",
+      "Built the Filament resources for categories, products, and admin accounts, plus the dashboard widgets.",
+      "Built the public one-page site in Blade and connected the catalog to the database.",
+    ],
+    screenshotCaptions: ["Home page", "Product catalog by category", "Filament product management"],
+    screenshotCount: 3,
+  },
+  {
+    slug: "sunday-date",
+    title: "Sunday Date",
+    category: "Web Application · Project",
+    summary:
+      "A mobile-first web invitation that asks someone special out and walks them through the day's schedule, step by step.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    featured: false,
+    role: "Developer (Personal Project)",
+    timeline: "Jun 2026",
+    link: "https://github.com/rakasaputra23/sunday-date",
+    linkLabel: "View on GitHub",
+    overview:
+      "Sunday Date is a personal project: an invitation website for someone dear to me, with the plan for the day laid out as a schedule. Instead of a plain message, the invitation opens as a short story you tap through, from the opening, to the question, to the morning and evening plans, and a closing note. All text, dates, and schedule items come from one config file, so the same site can be reused for another invitation.",
+    features: [
+      { title: "Step-by-step invitation", description: "Six animated steps, from the opening and the question to the two schedule parts, a personal note, and the closing, with progress dots." },
+      { title: "Day schedule", description: "The day is split into a morning and an evening part, each shown as a timeline with times, titles, and short descriptions." },
+      { title: "Playful question", description: "The invitation asks a yes or no question, where the 'no' button keeps moving away from the finger or cursor." },
+      { title: "Countdown and QR code", description: "A countdown to the date and a QR code that links to the invitation, with floating-heart animations." },
+      { title: "One config file", description: "Names, date, schedule, and messages all live in one file, so changing the content needs no code changes elsewhere." },
+    ],
+    contributions: [
+      "Designed the invitation flow and the mobile-first interface.",
+      "Built the step components, transitions, and animations in React and Tailwind CSS.",
+      "Moved all content into a typed config file so it can be edited in one place.",
+    ],
+    screenshotCaptions: ["Opening and the morning schedule", "Morning and evening schedule"],
+    screenshotCount: 2,
+  },
+  {
+    slug: "iphoneauvers",
+    title: "iPhone AU Viewer",
+    category: "Web Application · Project",
+    summary:
+      "A web page that looks and behaves like an iPhone, built to read AU (alternate universe) stories as if they were real messages.",
+    stack: ["Next.js", "React", "JavaScript", "CSS"],
+    featured: false,
+    role: "Developer (Personal Project)",
+    timeline: "Oct 2026",
+    link: "https://github.com/rakasaputra23/iphoneauvers",
+    linkLabel: "View on GitHub",
+    overview:
+      "I enjoy reading AU stories, which are usually told as chat messages. This project is my attempt to make them feel real: the page is a working iPhone, with a lock screen, a passcode, a home screen, and a WhatsApp-style chat where the story plays out. The whole story sits in one editable block, so a different story only needs different text.",
+    features: [
+      { title: "Lock screen and passcode", description: "A lock screen with the date, time, weather, and notifications. Swipe up, enter the passcode, and the home screen opens." },
+      { title: "Home screen", description: "Calendar and weather widgets, app icons with badges, and a dock, drawn in the iOS style." },
+      { title: "WhatsApp-style chat", description: "A chat list and a conversation where messages arrive one by one, with typing, read ticks, timestamps, and a keyboard." },
+      { title: "Story in one place", description: "The date, weather, contacts, earlier chat history, and the story script are one editable block, so a new story needs no other code changes." },
+    ],
+    contributions: [
+      "Designed and built the iPhone interface, from the lock screen to the chat, in Next.js with plain JavaScript and CSS.",
+      "Wrote the logic for the passcode, notifications, and the timed message playback.",
+      "Separated the story data from the interface so stories can be swapped easily.",
+    ],
+    screenshotCaptions: ["Lock screen and home screen", "Chat list and conversation"],
+    screenshotCount: 2,
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);

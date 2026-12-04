@@ -303,4 +303,71 @@ export const projectsId: Record<string, Partial<Project>> = {
     ],
     screenshotCaptions: ["Daftar BOM dan status", "Membuat BOM", "Detail BOM dan riwayat persetujuan"],
   },
+  "mawmaw-donut": {
+    category: "Aplikasi Web · Project",
+    summary:
+      "Website toko donat dengan katalog produk dan panel admin Filament. Proyek Laravel pertama saya, dibuat untuk mencoba Filament.",
+    role: "Developer (Proyek Pribadi)",
+    timeline: "Apr 2026",
+    linkLabel: "Lihat di GitHub",
+    overview:
+      "MawMaw Donut adalah proyek pribadi: website satu halaman untuk toko donat, dengan katalog yang bisa dikelola pemilik tanpa menyentuh kode. Ini aplikasi web Laravel pertama saya sekaligus pertama kali memakai Filament, jadi saya memakainya untuk belajar bagaimana panel admin melengkapi situs publik. Toko ini punya bagian Beranda, Tentang Kami, Katalog Produk, dan Kontak, dan setiap tombol pesan mengarah ke WhatsApp.",
+    features: [
+      { title: "Situs publik satu halaman", description: "Bagian hero, Tentang Kami, Katalog Produk, dan Kontak dalam satu halaman, dengan tombol WhatsApp di navbar dan hero." },
+      { title: "Katalog per kategori", description: "Produk aktif dikelompokkan di bawah kategorinya, masing-masing dengan foto, harga, dan deskripsi singkat." },
+      { title: "Panel admin Filament", description: "Panel berlogin di /admin untuk mengelola kategori, produk, dan akun admin, lengkap dengan pencarian, filter, dan unggah gambar." },
+      { title: "Profil usaha yang mudah diubah", description: "Nama toko, tagline, teks Tentang Kami, dan kontak ada di satu berkas konfigurasi, jadi mudah diperbarui." },
+    ],
+    contributions: [
+      "Merancang database kategori, produk, dan admin, serta membangun model dan relasi Laravel.",
+      "Membangun resource Filament untuk kategori, produk, dan akun admin, beserta widget dashboard.",
+      "Membangun situs publik satu halaman dengan Blade dan menghubungkan katalog ke database.",
+    ],
+    screenshotCaptions: ["Halaman beranda", "Katalog produk per kategori", "Pengelolaan produk di Filament"],
+  },
+  "sunday-date": {
+    category: "Aplikasi Web · Project",
+    summary:
+      "Undangan web mobile-first untuk mengajak orang tercinta jalan, lengkap dengan jadwal hari itu, langkah demi langkah.",
+    role: "Developer (Proyek Pribadi)",
+    timeline: "Jun 2026",
+    linkLabel: "Lihat di GitHub",
+    overview:
+      "Sunday Date adalah proyek pribadi: website undangan untuk orang tercinta, dengan rencana hari itu disusun sebagai jadwal. Bukan sekadar pesan biasa, undangan ini dibuka seperti cerita singkat yang diketuk satu per satu, dari pembuka, pertanyaan, rencana pagi dan malam, sampai catatan penutup. Semua teks, tanggal, dan jadwal diambil dari satu berkas konfigurasi, jadi situs yang sama bisa dipakai ulang untuk undangan lain.",
+    features: [
+      { title: "Undangan langkah demi langkah", description: "Enam langkah beranimasi, dari pembuka dan pertanyaan, dua bagian jadwal, catatan pribadi, sampai penutup, dengan indikator progres." },
+      { title: "Jadwal hari itu", description: "Hari dibagi menjadi bagian pagi dan malam, masing-masing berupa linimasa dengan jam, judul, dan deskripsi singkat." },
+      { title: "Pertanyaan jenaka", description: "Undangan mengajukan pertanyaan ya atau tidak, dan tombol 'tidak' terus menghindar dari jari atau kursor." },
+      { title: "Hitung mundur dan kode QR", description: "Hitung mundur menuju hari-H dan kode QR yang mengarah ke undangan, dengan animasi hati yang melayang." },
+      { title: "Satu berkas konfigurasi", description: "Nama, tanggal, jadwal, dan pesan ada di satu berkas, jadi mengubah isi tidak perlu mengubah kode lain." },
+    ],
+    contributions: [
+      "Merancang alur undangan dan antarmuka mobile-first.",
+      "Membangun komponen langkah, transisi, dan animasi dengan React dan Tailwind CSS.",
+      "Memindahkan seluruh konten ke berkas konfigurasi bertipe agar mudah diubah di satu tempat.",
+    ],
+    screenshotCaptions: ["Pembuka dan jadwal pagi", "Jadwal pagi dan malam"],
+  },
+  iphoneauvers: {
+    category: "Aplikasi Web · Project",
+    summary:
+      "Halaman web yang tampil dan bekerja seperti iPhone, dibuat untuk membaca cerita AU (alternate universe) seolah-olah pesan sungguhan.",
+    role: "Developer (Proyek Pribadi)",
+    timeline: "Okt 2026",
+    linkLabel: "Lihat di GitHub",
+    overview:
+      "Saya suka membaca cerita AU, yang biasanya berbentuk percakapan chat. Proyek ini upaya saya membuatnya terasa nyata: halamannya adalah iPhone yang berfungsi, dengan layar kunci, kode sandi, layar utama, dan chat ala WhatsApp tempat ceritanya berjalan. Seluruh cerita ada di satu blok yang bisa diedit, jadi cerita lain cukup dengan mengganti teksnya.",
+    features: [
+      { title: "Layar kunci dan kode sandi", description: "Layar kunci dengan tanggal, jam, cuaca, dan notifikasi. Geser ke atas, masukkan kode sandi, dan layar utama terbuka." },
+      { title: "Layar utama", description: "Widget kalender dan cuaca, ikon aplikasi dengan lencana, dan dock, digambar bergaya iOS." },
+      { title: "Chat ala WhatsApp", description: "Daftar chat dan percakapan tempat pesan muncul satu per satu, lengkap dengan indikator mengetik, centang baca, jam, dan keyboard." },
+      { title: "Cerita di satu tempat", description: "Tanggal, cuaca, kontak, riwayat chat, dan naskah cerita ada di satu blok yang bisa diedit, jadi cerita baru tidak perlu mengubah kode lain." },
+    ],
+    contributions: [
+      "Merancang dan membangun antarmuka iPhone, dari layar kunci sampai chat, dengan Next.js, JavaScript biasa, dan CSS.",
+      "Menulis logika kode sandi, notifikasi, dan pemutaran pesan berjadwal.",
+      "Memisahkan data cerita dari antarmuka agar cerita mudah diganti.",
+    ],
+    screenshotCaptions: ["Layar kunci dan layar utama", "Daftar chat dan percakapan"],
+  },
 };
