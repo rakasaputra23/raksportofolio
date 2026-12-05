@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Slides from "@/components/ui/Slides";
+import RouteSkeleton from "@/components/ui/RouteSkeleton";
 import Spotlight from "@/components/ui/Spotlight";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/data/site";
@@ -153,6 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </linearGradient>
           </defs>
         </svg>
+        <RouteSkeleton />
         <Spotlight />
         <SmoothScroll />
         <Slides />

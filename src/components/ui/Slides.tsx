@@ -11,6 +11,24 @@ export default function Slides() {
   const pathname = usePathname();
 
   useEffect(() => {
+    let cleanup = () => {};
+    // Saat skeleton perpindahan halaman masih tampil, tunggu sampai ia lepas baru mulai bermunculan.
+    const run = () => {
+      cleanup = begin();
+    };
+    if (window.__skeleton) window.addEventListener("route-ready", run, { once: true });
+    else run();
+    return () => {
+      window.removeEventListener("route-ready", run);
+      cleanup();
+    };
+  }, [pathname]);
+
+  return null;
+}
+
+function begin() {
+  {
     const root = document.documentElement;
     const items = Array.from(document.querySelectorAll<HTMLElement>(".slide-up, .slide-left, .slide-right"));
     const h = window.innerHeight;
@@ -26,13 +44,13 @@ export default function Slides() {
 
     root.classList.add("slides-on");
 
-    // Pembukaan halaman: yang terlihat muncul bergiliran (±140 ms per elemen), urut dari atas ke bawah.
+    // Pembukaan halaman: yang terlihat muncul bergiliran (±80 ms per elemen), urut dari atas ke bawah.
     const visible = items
       .filter((el) => el.getBoundingClientRect().top < h * 0.9)
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
     visible.forEach((el, i) => {
       el.style.setProperty("--d", "0ms");
-      timers.push(window.setTimeout(() => el.classList.add("in"), 250 + i * 140));
+      timers.push(window.setTimeout(() => el.classList.add("in"), 60 + i * 80));
     });
     const initial = new Set(visible);
 
@@ -57,7 +75,5 @@ export default function Slides() {
       timers.forEach(clearTimeout);
       io.disconnect();
     };
-  }, [pathname]);
-
-  return null;
+  }
 }
