@@ -39,14 +39,6 @@ const desc = "mt-0.5 block text-sm text-muted";
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-      <svg width="0" height="0" aria-hidden className="absolute">
-        <defs>
-          <linearGradient id="ic-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" style={{ stopColor: "var(--accent)" }} />
-            <stop offset="100%" style={{ stopColor: "var(--cyan)" }} />
-          </linearGradient>
-        </defs>
-      </svg>
       <div>
         <p className="font-mono text-sm text-accent">{"// contact"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">

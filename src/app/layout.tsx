@@ -140,6 +140,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="bg-glow absolute inset-0" />
         </div>
 
+        {/* Sembunyikan elemen animasi sebelum cat pertama agar muncul bertahap tanpa berkedip; tanpa JS tetap tampil. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('slides-on')" }} />
+        <noscript>
+          <style>{".slides-on .slide-up,.slides-on .slide-left,.slides-on .slide-right{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+        <svg width="0" height="0" aria-hidden className="absolute">
+          <defs>
+            <linearGradient id="ic-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" style={{ stopColor: "var(--accent)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--cyan)" }} />
+            </linearGradient>
+          </defs>
+        </svg>
         <Spotlight />
         <SmoothScroll />
         <Slides />

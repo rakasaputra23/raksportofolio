@@ -271,8 +271,10 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
 .slides-on .slide-right:not(.in) {
   opacity: 0;
   transform: translate3d(var(--sx), var(--sy), 0);
-  /* Saat menghilang (gulir ke atas) langsung bergerak tanpa jeda berurutan */
+  /* Saat menghilang (gulir ke atas): gerak lembut tanpa jeda berurutan */
   transition-delay: 0ms;
+  transition-duration: 0.55s, 0.7s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Lenis */
