@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 
-// Palet logo modern: kotak gradasi penuh dengan ikon putih. Semuanya keluarga biru-sian agar tetap senada dengan tema.
+// Logo modern: kotak gelap bergradasi (gaya ikon GitHub) dengan ikon putih; semua logo memakai nada "ink" agar seragam.
 export const tones = {
   brand: "linear-gradient(135deg,#2563eb,#38bdf8)",
   sky: "linear-gradient(135deg,#0ea5e9,#2dd4bf)",
@@ -13,7 +13,7 @@ export const tones = {
 
 export default function IconTile({
   Icon,
-  tone = "brand",
+  tone = "ink",
   className = "h-11 w-11 text-xl",
 }: {
   Icon: IconType;
@@ -23,7 +23,7 @@ export default function IconTile({
   return (
     <span
       aria-hidden
-      style={{ background: tones[tone], boxShadow: "0 8px 20px -8px rgba(37,99,235,.55), inset 0 1px 0 rgba(255,255,255,.28)" }}
+      style={{ background: tones[tone], boxShadow: "0 8px 20px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(148,163,184,.22)" }}
       className={`grid shrink-0 place-items-center rounded-xl text-white ${className}`}
     >
       <Icon />

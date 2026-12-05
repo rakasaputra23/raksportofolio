@@ -62,7 +62,7 @@ export default function ContactPage() {
 
       <div className="mt-12 grid gap-3 sm:grid-cols-2">
         <a href={`mailto:${site.email}`} className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaEnvelope} tone="brand" />
+          <Logo Icon={FaEnvelope} tone="ink" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Email</span>
             <span className="block break-all font-heading text-lg font-semibold sm:text-xl">{site.email}</span>
@@ -73,7 +73,7 @@ export default function ContactPage() {
         <T
           en={
             <a href={site.whatsapp.en} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} tone="sky" />
+              <Logo Icon={FaWhatsapp} tone="ink" />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
                 <span className="block font-heading text-lg font-semibold">Chat with me directly</span>
@@ -84,7 +84,7 @@ export default function ContactPage() {
           }
           id={
             <a href={site.whatsapp.id} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} tone="sky" />
+              <Logo Icon={FaWhatsapp} tone="ink" />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
                 <span className="block font-heading text-lg font-semibold">Chat langsung dengan saya</span>
@@ -96,7 +96,7 @@ export default function ContactPage() {
         />
 
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaLinkedinIn} tone="deep" />
+          <Logo Icon={FaLinkedinIn} tone="ink" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">LinkedIn</span>
             <span className="block font-heading text-lg font-semibold">Mohammad Raka Saputra</span>
@@ -120,7 +120,7 @@ export default function ContactPage() {
         </a>
 
         <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaInstagram} tone="cyan" />
+          <Logo Icon={FaInstagram} tone="ink" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Instagram</span>
             <span className="block font-heading text-lg font-semibold">@raksvne</span>
@@ -132,7 +132,7 @@ export default function ContactPage() {
         </a>
 
         <div className={card}>
-          <Logo Icon={FaFileLines} tone="warm" />
+          <Logo Icon={FaFileLines} tone="ink" />
           <Link href={site.cvPage} className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Curriculum Vitae</span>
             <span className="block font-heading text-lg font-semibold transition group-hover:text-accent">
@@ -152,7 +152,7 @@ export default function ContactPage() {
         </div>
 
         <div className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaLocationDot} tone="ocean" />
+          <Logo Icon={FaLocationDot} tone="ink" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">
               <T en="Location" id="Lokasi" />

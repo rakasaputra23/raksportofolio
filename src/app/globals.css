@@ -116,17 +116,34 @@ body {
   color: transparent;
 }
 
+/* Kartu bergaya shadcn/Magic UI: lapisan gradasi halus, sorot di tepi atas, dan bingkai bercahaya yang mengikuti kursor */
 .card-glow {
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 45%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 12px 32px -20px var(--shadow);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
-/* Sorotan kursor: hanya untuk perangkat dengan hover */
-@media (hover: hover) {
-  .card-glow:hover {
-    background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(96, 165, 250, 0.07), transparent 70%);
-  }
+html[data-theme="light"] .card-glow {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5));
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.06), 0 14px 32px -22px var(--shadow);
 }
-.card-glow {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+/* Bingkai tipis yang menyala di sekitar kursor */
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--accent), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -139,9 +156,14 @@ h2 {
 /* Hanya perangkat dengan hover, agar efek tidak "menempel" setelah disentuh */
 @media (hover: hover) {
   .card-glow:hover {
-    border-color: rgba(96, 165, 250, 0.4);
-    box-shadow: 0 8px 24px -14px var(--shadow);
+    background-image:
+      radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(96, 165, 250, 0.09), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 45%);
+    border-color: rgba(96, 165, 250, 0.3);
     transform: translateY(-2px);
+  }
+  .card-glow:hover::before {
+    opacity: 1;
   }
 }
 
