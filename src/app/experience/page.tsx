@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { certifications, education, experience, highSchool } from "@/data/experience";
+import { certifications, education, experience, highSchool, isCurrent } from "@/data/experience";
 import { zip } from "@/i18n";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
@@ -31,14 +31,20 @@ export default function ExperiencePage() {
         </p>
       </div>
 
-      <ol className="relative mt-14 space-y-8 border-l border-line pl-6 sm:pl-9">
-        {experience.map((item) => (
+      <ol className="relative mt-14 space-y-8 pl-6 sm:pl-9">
+        <span aria-hidden className="absolute -left-px top-0 bottom-0 w-px" style={{ background: "linear-gradient(to bottom, var(--accent) 0, var(--accent) 8rem, var(--line) 20rem)" }} />
+        {experience.map((item) => {
+          const cur = isCurrent(item);
+          return (
           <li key={item.key} className="relative">
-            <span className="absolute -left-[1.95rem] top-8 h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:-left-[2.7rem]" />
+            <span className={`absolute -left-[2.05rem] top-8 rounded-full sm:-left-[2.8rem] ${cur ? "h-3.5 w-3.5 bg-accent ring-4 ring-bg" : "h-3 w-3 border-2 border-muted/50 bg-bg"}`}>
+              {cur && <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />}
+            </span>
             <div>
               <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-xs text-accent">
+                  <p className={`font-mono text-xs ${cur ? "font-semibold text-accent" : "text-muted"}`}>
+                    {cur && <span aria-hidden className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />}
                     <B v={item.period} />
                   </p>
                   <span className="rounded-full border border-line bg-bg/60 px-3 py-1 font-mono text-xs text-muted">
@@ -76,7 +82,8 @@ export default function ExperiencePage() {
               </div>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       <section className="mt-20">
@@ -125,7 +132,7 @@ export default function ExperiencePage() {
         <div className="mt-16 text-center">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-strong"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-strong transition hover:text-accent"
           >
             <T en="See what I built" id="Lihat yang sudah saya bangun" />
             <span aria-hidden className="transition-transform group-hover:translate-x-1">

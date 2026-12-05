@@ -221,3 +221,6 @@ export const certifications: Certification[] = [
     ],
   },
 ];
+
+// Peran yang masih berjalan (periodenya berakhir dengan "Present").
+export const isCurrent = (item: ExperienceItem) => item.period.en.includes("Present");
