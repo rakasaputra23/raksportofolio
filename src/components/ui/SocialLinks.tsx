@@ -8,7 +8,7 @@ const links = [
   { name: "Email", href: `mailto:${site.email}`, Icon: FaEnvelope },
 ];
 
-// Ikon sosial: hanya bentuk ikon bergradasi biru, tanpa kotak latar (nama untuk pembaca layar).
+// Ikon sosial: hanya bentuk ikon berwarna netral (menyatu dengan teks), tanpa kotak latar (nama untuk pembaca layar).
 export default function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <ul className={`flex gap-4 ${className}`}>
@@ -21,7 +21,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
             title={name}
             className="group grid h-12 w-12 place-items-center"
           >
-            <Icon aria-hidden className="contact-ic h-8 w-8" />
+            <Icon aria-hidden className="h-7 w-7 text-fg/70 transition duration-300 group-hover:-translate-y-0.5 group-hover:text-strong" />
           </a>
         </li>
       ))}

@@ -39,7 +39,7 @@ const desc = "mt-0.5 block text-sm text-muted";
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-      <div>
+      <div className="slide-up">
         <p className="font-mono text-sm text-accent">{"// contact"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <T

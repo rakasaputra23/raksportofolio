@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState, ViewTransition } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import T from "@/components/ui/T";
 
@@ -111,14 +111,7 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
                   </figcaption>
                 </figure>
                 );
-                // Gambar pertama menjadi tujuan transisi dari kartu proyek.
-                return it.n === 1 ? (
-                  <ViewTransition key={it.n} name={`project-${slug}`}>
-                    {figure}
-                  </ViewTransition>
-                ) : (
-                  <Fragment key={it.n}>{figure}</Fragment>
-                );
+                return <Fragment key={it.n}>{figure}</Fragment>;
               })}
             </div>
           );

@@ -15,7 +15,7 @@ const TOTAL_PROJECTS = 14;
 export default function ProjectsPage() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <div>
+      <div className="slide-up">
         <p className="font-mono text-sm text-accent">{"// projects"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <span className="text-gradient">
@@ -47,7 +47,7 @@ export default function ProjectsPage() {
             <span className="font-mono text-xs text-muted">
               {String(projects.length + i + 1).padStart(2, "0")}
             </span>
-            <div>
+            <div className="slide-up">
               <p className="flex items-center gap-2 font-heading text-lg font-semibold">
                 <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent" />
                 Coming soon

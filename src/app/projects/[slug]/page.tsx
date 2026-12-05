@@ -46,7 +46,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="slide-up">
       <section>
         <p className="font-mono text-xs text-accent">{eyebrow}</p>
         <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -122,7 +122,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
         <T en="All projects" id="Semua proyek" />
       </Link>
 
-      <div>
+      <div className="slide-up">
         <header className="mt-8 max-w-3xl">
           <p className="font-mono text-sm text-accent">
             <T en={project.category} id={id.category} />
@@ -138,7 +138,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_300px]">
         <div className="space-y-14">
-          <div>
+          <div className="slide-up">
             <ScreenshotGallery
               slug={project.slug}
               title={project.title}
@@ -223,7 +223,7 @@ async function ProjectDetails({ params }: { params: Promise<Params> }) {
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div>
+          <div className="slide-up">
             <div className="rounded-3xl border border-line bg-surface/60 p-6">
               <dl className="space-y-5 text-sm">
                 {project.role && (

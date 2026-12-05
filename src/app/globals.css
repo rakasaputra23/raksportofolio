@@ -245,12 +245,7 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
   }
 }
 
-/* ---- Navbar tetap di atas saat transisi halaman ---- */
-::view-transition-group(site-header) {
-  z-index: 100;
-}
 
-/* ---- Transisi gambar proyek ke halaman detail ---- */
 
 /* ---- Slide masuk saat scroll (dipicu Slides.tsx). Tanpa kelas .slides-on, semua tampil biasa. ---- */
 .slides-on .slide-up,
@@ -355,4 +350,11 @@ html.lenis body {
 .group:hover .contact-ic {
   transform: scale(1.08);
   filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--primary) 70%, transparent));
+}
+
+/* Skeleton berbentuk blok (untuk kerangka halaman), bukan penutup gambar */
+.skeleton-block {
+  position: relative;
+  inset: auto;
+  display: block;
 }

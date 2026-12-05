@@ -1,4 +1,3 @@
-import { ViewTransition } from "react";
 import Link from "next/link";
 import { localize, type Project } from "@/data/projects";
 import TechChip from "@/components/ui/TechChip";
@@ -19,7 +18,6 @@ export default function ProjectCard({ project, index, large = false }: Props) {
       className="card-glow tilt group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/60"
     >
       {/* Cover: screenshot 1 jika ada, jika tidak tampil visual gradient */}
-      <ViewTransition name={`project-${project.slug}`}>
       <div className={`relative ${large ? "h-56 lg:h-auto lg:min-h-80 lg:flex-1" : "h-44"} overflow-hidden border-b border-line bg-gradient-to-br from-primary/25 via-surface to-bg`}>
         <div className="bg-grid absolute inset-0 opacity-70" />
         <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-violet/25 blur-3xl transition-transform duration-500 group-hover:scale-125" />
@@ -36,7 +34,6 @@ export default function ProjectCard({ project, index, large = false }: Props) {
           {project.title}
         </span>
       </div>
-      </ViewTransition>
 
       <div className={`flex flex-col p-6 ${large ? "" : "flex-1"}`}>
         <p className="font-mono text-xs text-accent"><T en={project.category} id={id.category} />

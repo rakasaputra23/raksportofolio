@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-      <div>
+      <div className="slide-up">
         <p className="font-mono text-sm text-accent">{"// experience"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           <span className="text-gradient">
@@ -50,7 +50,7 @@ export default function ExperiencePage() {
             <span className={`absolute -left-[2.05rem] top-8 rounded-full sm:-left-[2.8rem] ${cur ? "h-3.5 w-3.5 bg-accent ring-4 ring-bg" : "h-3 w-3 border-2 border-muted/50 bg-bg"}`}>
               {cur && <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />}
             </span>
-            <div>
+            <div className="slide-up">
               <div className="card-glow rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className={`font-mono text-xs ${cur ? "font-semibold text-accent" : "text-muted"}`}>
@@ -102,10 +102,10 @@ export default function ExperiencePage() {
       </ol>
 
       <section className="mt-20">
-        <div>
+        <div className="slide-up">
           <SectionHeading title={<T en="Education" id="Pendidikan" />} />
         </div>
-        <div>
+        <div className="slide-up">
           <div className="card-glow mt-8 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <IconTile Icon={FaGraduationCap} className="h-12 w-12 text-2xl" />
@@ -124,7 +124,7 @@ export default function ExperiencePage() {
             </p>
           </div>
         </div>
-        <div>
+        <div className="slide-up">
           <div className="card-glow mt-5 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <IconTile Icon={FaSchool} className="h-12 w-12 text-2xl" />
@@ -141,7 +141,7 @@ export default function ExperiencePage() {
       </section>
 
       <section className="mt-20">
-        <div>
+        <div className="slide-up">
           <SectionHeading
             title={<T en="Certifications" id="Sertifikasi" />}
           />
@@ -153,7 +153,7 @@ export default function ExperiencePage() {
         </div>
       </section>
 
-      <div>
+      <div className="slide-up">
         <div className="mt-16 text-center">
           <Link
             href="/projects"

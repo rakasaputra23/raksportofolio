@@ -57,7 +57,6 @@ export default function Navbar() {
   return (
     <header
       className="pointer-events-none sticky top-0 z-50 h-16"
-      style={{ viewTransitionName: "site-header" }}
     >
       <div
         ref={islandRef}

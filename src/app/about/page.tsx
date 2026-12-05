@@ -73,7 +73,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div>
+        <div className="slide-up">
           <p className="font-mono text-sm text-accent">{"// about"}</p>
           <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-5xl">
             <T
@@ -134,7 +134,7 @@ export default function AboutPage() {
 
       {/* How I work */}
       <section className="mt-24">
-        <div>
+        <div className="slide-up">
           <SectionHeading
             title={<T en="How I work, in practice" id="Cara kerja saya, dalam praktik" />}
             description={
@@ -170,13 +170,13 @@ export default function AboutPage() {
 
       {/* Education & organization */}
       <section className="mt-24">
-        <div>
+        <div className="slide-up">
           <SectionHeading
             title={<T en="Education & organization" id="Pendidikan & organisasi" />}
           />
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          <div>
+          <div className="slide-up">
             <div className={card}>
               <p className="font-mono text-xs text-accent">
                 <T en="Education" id="Pendidikan" />
@@ -198,7 +198,7 @@ export default function AboutPage() {
             </div>
           </div>
           {himatif && (
-            <div>
+            <div className="slide-up">
               <div className={card}>
                 <p className="font-mono text-xs text-accent">
                   <T en="Organization" id="Organisasi" /> · <B v={himatif.period} />
@@ -225,7 +225,7 @@ export default function AboutPage() {
 
       {/* Skills */}
       <section className="mt-24">
-        <div>
+        <div className="slide-up">
           <SectionHeading
             title={<T en="Skills & tools" id="Skill & tools" />}
             description={
@@ -254,13 +254,13 @@ export default function AboutPage() {
 
       {/* Training, languages & certifications */}
       <section className="mt-24">
-        <div>
+        <div className="slide-up">
           <SectionHeading
             title={<T en="Training, languages & certifications" id="Pelatihan, bahasa & sertifikasi" />}
           />
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <div>
+          <div className="slide-up">
             <div className={card}>
               <h3 className="font-heading text-lg font-semibold">
                 <T en="Training" id="Pelatihan" />
@@ -274,7 +274,7 @@ export default function AboutPage() {
               </ul>
             </div>
           </div>
-          <div>
+          <div className="slide-up">
             <div className={card}>
               <h3 className="font-heading text-lg font-semibold">
                 <T en="Languages" id="Bahasa" />
@@ -293,7 +293,7 @@ export default function AboutPage() {
               </ul>
             </div>
           </div>
-          <div>
+          <div className="slide-up">
             <h3 className="font-heading text-lg font-semibold">
               <T en="Certifications" id="Sertifikasi" />
             </h3>
