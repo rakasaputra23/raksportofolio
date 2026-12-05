@@ -192,21 +192,6 @@ h2 {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-  .marquee-track {
-    animation: none !important;
-  }
-}
-
 /* ---- Dua bahasa: keduanya dirender, yang tidak aktif disembunyikan ---- */
 [data-l] {
   display: contents;
@@ -247,7 +232,7 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
 }
 
 /* ---- Tilt kartu & parallax hero: hanya mouse dan jika gerak diizinkan ---- */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) {
   .tilt {
     transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
   }
@@ -266,13 +251,6 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
 }
 
 /* ---- Transisi gambar proyek ke halaman detail ---- */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
 
 /* ---- Slide masuk saat scroll (dipicu Slides.tsx). Tanpa kelas .slides-on, semua tampil biasa. ---- */
 .slides-on .slide-up,
@@ -294,15 +272,7 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
   opacity: 0;
   transform: translate3d(var(--sx), var(--sy), 0);
 }
-@media (prefers-reduced-motion: reduce) {
-  .slides-on .slide-up,
-  .slides-on .slide-left,
-  .slides-on .slide-right {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
+
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -370,6 +340,4 @@ html.lenis body {
 }
 .load-bar { animation: load-bar 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 .load-mark { animation: load-pulse 1.8s ease-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .load-bar, .load-mark { animation: none; }
-}
+

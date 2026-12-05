@@ -31,7 +31,7 @@ export default function TechOrbit({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root) return;
 
     let frame = 0;
     let last = 0;

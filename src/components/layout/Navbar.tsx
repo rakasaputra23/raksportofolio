@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, site } from "@/data/site";
 import T from "@/components/ui/T";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
@@ -28,7 +28,6 @@ export default function Navbar() {
   const [lastPath, setLastPath] = useState(pathname);
   const islandRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const reduceMotion = useReducedMotion();
 
   // Tutup menu saat halaman berganti (termasuk tombol back).
   if (lastPath !== pathname) {
@@ -156,9 +155,9 @@ export default function Navbar() {
           {open && (
             <motion.div
               id="site-menu"
-              initial={{ opacity: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : 0.98 }}
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : 0.98 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               className={`absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] origin-top overflow-y-auto rounded-[1.35rem] border border-accent/25 bg-surface p-2 shadow-[0_24px_50px_-16px_var(--shadow)] ${
                 compact ? "" : "mx-3 md:hidden"
