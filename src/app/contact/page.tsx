@@ -135,7 +135,7 @@ export default function ContactPage() {
           </Link>
           <a
             href={site.cv}
-            download
+            download="Resume Mohammad Raka Saputra.pdf"
             className="shrink-0 rounded-lg border border-line px-3 py-1.5 text-xs font-medium transition hover:border-accent/60"
           >
             <T en="Download" id="Unduh" />
