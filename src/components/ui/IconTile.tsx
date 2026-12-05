@@ -1,11 +1,30 @@
 import type { IconType } from "react-icons";
 
-// Logo seragam: kotak berwarna tema (biru), dipakai di kartu agar ikon terasa satu keluarga.
-export default function IconTile({ Icon, className = "h-11 w-11 text-xl" }: { Icon: IconType; className?: string }) {
+// Palet logo modern: kotak gradasi penuh dengan ikon putih. Semuanya keluarga biru-sian agar tetap senada dengan tema.
+export const tones = {
+  brand: "linear-gradient(135deg,#2563eb,#38bdf8)",
+  sky: "linear-gradient(135deg,#0ea5e9,#2dd4bf)",
+  deep: "linear-gradient(135deg,#1d4ed8,#3b82f6)",
+  cyan: "linear-gradient(135deg,#3b82f6,#22d3ee)",
+  ink: "linear-gradient(135deg,#0f172a,#334155)",
+  warm: "linear-gradient(135deg,#f59e0b,#f97316)",
+  ocean: "linear-gradient(135deg,#0369a1,#38bdf8)",
+} as const;
+
+export default function IconTile({
+  Icon,
+  tone = "brand",
+  className = "h-11 w-11 text-xl",
+}: {
+  Icon: IconType;
+  tone?: keyof typeof tones;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center rounded-xl border border-accent/25 bg-gradient-to-br from-accent/20 to-primary/10 text-accent ${className}`}
+      style={{ background: tones[tone], boxShadow: "0 8px 20px -8px rgba(37,99,235,.55), inset 0 1px 0 rgba(255,255,255,.28)" }}
+      className={`grid shrink-0 place-items-center rounded-xl text-white ${className}`}
     >
       <Icon />
     </span>

@@ -1,25 +1,28 @@
+import type { IconType } from "react-icons";
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { site } from "@/data/site";
+import { tones } from "@/components/ui/IconTile";
 
-const links = [
-  { name: "GitHub", href: site.github, Icon: FaGithub },
-  { name: "LinkedIn", href: site.linkedin, Icon: FaLinkedinIn },
-  { name: "Instagram", href: site.instagram, Icon: FaInstagram },
-  { name: "Email", href: `mailto:${site.email}`, Icon: FaEnvelope },
+const links: { name: string; href: string; Icon: IconType; tone: keyof typeof tones }[] = [
+  { name: "GitHub", href: site.github, Icon: FaGithub, tone: "ink" },
+  { name: "LinkedIn", href: site.linkedin, Icon: FaLinkedinIn, tone: "deep" },
+  { name: "Instagram", href: site.instagram, Icon: FaInstagram, tone: "cyan" },
+  { name: "Email", href: `mailto:${site.email}`, Icon: FaEnvelope, tone: "brand" },
 ];
 
-// Tombol ikon ke profil sosial dengan warna tema (bukan warna merek) (nama untuk pembaca layar).
+// Tombol ikon ke profil sosial gradasi modern dalam keluarga warna tema (nama untuk pembaca layar).
 export default function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <ul className={`flex gap-3 ${className}`}>
-      {links.map(({ name, href, Icon }) => (
+      {links.map(({ name, href, Icon, tone }) => (
         <li key={name}>
           <a
             href={href}
             {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             aria-label={name}
             title={name}
-                       className="grid h-12 w-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-xl text-accent transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white"
+                       style={{ background: tones[tone], boxShadow: "0 10px 24px -10px rgba(37,99,235,.6), inset 0 1px 0 rgba(255,255,255,.28)" }}
+            className="grid h-12 w-12 place-items-center rounded-2xl text-xl text-white transition hover:-translate-y-0.5 hover:brightness-110"
           >
             <Icon aria-hidden />
           </a>

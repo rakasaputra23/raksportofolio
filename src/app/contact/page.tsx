@@ -1,4 +1,4 @@
-import IconTile from "@/components/ui/IconTile";
+import IconTile, { tones } from "@/components/ui/IconTile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
@@ -26,10 +26,12 @@ const githubHandle = site.github.replace("https://github.com/", "@");
 const card =
   "group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-accent/60 sm:p-5";
 
-// Logo datar dengan warna tema yang sama di semua kartu (bukan warna merek).
-function Logo({ Icon }: { Icon: IconType }) {
-  return <IconTile Icon={Icon} className="h-12 w-12 text-2xl" />;
+// Logo modern: kotak gradasi dengan ikon putih, nadanya senada tema.
+function Logo({ Icon, tone }: { Icon: IconType; tone: keyof typeof tones }) {
+  return <IconTile Icon={Icon} tone={tone} className="h-12 w-12 text-2xl" />;
 }
+
+const desc = "mt-0.5 block text-sm text-muted";
 
 export default function ContactPage() {
   return (
@@ -60,7 +62,7 @@ export default function ContactPage() {
 
       <div className="mt-12 grid gap-3 sm:grid-cols-2">
         <a href={`mailto:${site.email}`} className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaEnvelope} />
+          <Logo Icon={FaEnvelope} tone="brand" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Email</span>
             <span className="block break-all font-heading text-lg font-semibold sm:text-xl">{site.email}</span>
@@ -71,20 +73,22 @@ export default function ContactPage() {
         <T
           en={
             <a href={site.whatsapp.en} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} />
+              <Logo Icon={FaWhatsapp} tone="sky" />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
-                <span className="block font-heading text-lg font-semibold">Chat directly</span>
+                <span className="block font-heading text-lg font-semibold">Chat with me directly</span>
+                <span className={desc}>Good for quick questions and project inquiries.</span>
               </span>
               <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
             </a>
           }
           id={
             <a href={site.whatsapp.id} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} />
+              <Logo Icon={FaWhatsapp} tone="sky" />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
-                <span className="block font-heading text-lg font-semibold">Chat langsung</span>
+                <span className="block font-heading text-lg font-semibold">Chat langsung dengan saya</span>
+                <span className={desc}>Cocok untuk pertanyaan singkat dan tawaran proyek.</span>
               </span>
               <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
             </a>
@@ -92,38 +96,50 @@ export default function ContactPage() {
         />
 
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaLinkedinIn} />
+          <Logo Icon={FaLinkedinIn} tone="deep" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">LinkedIn</span>
             <span className="block font-heading text-lg font-semibold">Mohammad Raka Saputra</span>
+            <span className={desc}>
+              <T en="Connect with me professionally." id="Terhubung dengan saya secara profesional." />
+            </span>
           </span>
           <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
         </a>
 
         <a href={site.github} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaGithub} />
+          <Logo Icon={FaGithub} tone="ink" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">GitHub</span>
             <span className="block font-heading text-lg font-semibold">{githubHandle}</span>
+            <span className={desc}>
+              <T en="Browse my repositories and code." id="Jelajahi repositori dan kode saya." />
+            </span>
           </span>
           <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
         </a>
 
         <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaInstagram} />
+          <Logo Icon={FaInstagram} tone="cyan" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Instagram</span>
             <span className="block font-heading text-lg font-semibold">@raksvne</span>
+            <span className={desc}>
+              <T en="Follow my daily activity." id="Ikuti keseharian saya." />
+            </span>
           </span>
           <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
         </a>
 
         <div className={card}>
-          <Logo Icon={FaFileLines} />
+          <Logo Icon={FaFileLines} tone="warm" />
           <Link href={site.cvPage} className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Curriculum Vitae</span>
             <span className="block font-heading text-lg font-semibold transition group-hover:text-accent">
               <T en="View CV" id="Lihat CV" />
+            </span>
+            <span className={desc}>
+              <T en="View my CV right here on the site, or download a copy for later." id="Lihat CV saya langsung di situs ini, atau unduh salinannya untuk nanti." />
             </span>
           </Link>
           <a
@@ -136,7 +152,7 @@ export default function ContactPage() {
         </div>
 
         <div className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaLocationDot} />
+          <Logo Icon={FaLocationDot} tone="ocean" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">
               <T en="Location" id="Lokasi" />
