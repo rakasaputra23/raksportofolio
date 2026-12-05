@@ -83,7 +83,7 @@ export default function Navbar() {
             <span
               className={`grid place-items-center font-mono text-sm transition-all duration-500 ${
                 compact
-                  ? "h-9 w-9 rounded-xl brand-grad shadow-[0_0_18px_-4px_rgba(124,58,237,0.9)]"
+                  ? "h-9 w-9 rounded-xl brand-grad shadow-[0_0_18px_-4px_rgba(59,130,246,0.9)]"
                   : "h-8 w-8 rounded-lg brand-grad ring-1 ring-line"
               }`}
             >
