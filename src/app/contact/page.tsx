@@ -1,3 +1,4 @@
+import IconTile from "@/components/ui/IconTile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
@@ -25,17 +26,9 @@ const githubHandle = site.github.replace("https://github.com/", "@");
 const card =
   "group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-accent/60 sm:p-5";
 
-// Logo datar (flat) dengan warna resmi tiap platform.
-function Logo({ Icon, color, fg = "#fff" }: { Icon: IconType; color: string; fg?: string }) {
-  return (
-    <span
-      aria-hidden
-      className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl"
-      style={{ backgroundColor: color, color: fg }}
-    >
-      <Icon />
-    </span>
-  );
+// Logo datar dengan warna tema yang sama di semua kartu (bukan warna merek).
+function Logo({ Icon }: { Icon: IconType }) {
+  return <IconTile Icon={Icon} className="h-12 w-12 text-2xl" />;
 }
 
 export default function ContactPage() {
@@ -67,7 +60,7 @@ export default function ContactPage() {
 
       <div className="mt-12 grid gap-3 sm:grid-cols-2">
         <a href={`mailto:${site.email}`} className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaEnvelope} color="#EA4335" />
+          <Logo Icon={FaEnvelope} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Email</span>
             <span className="block break-all font-heading text-lg font-semibold sm:text-xl">{site.email}</span>
@@ -78,7 +71,7 @@ export default function ContactPage() {
         <T
           en={
             <a href={site.whatsapp.en} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} color="#25D366" />
+              <Logo Icon={FaWhatsapp} />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
                 <span className="block font-heading text-lg font-semibold">Chat directly</span>
@@ -88,7 +81,7 @@ export default function ContactPage() {
           }
           id={
             <a href={site.whatsapp.id} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} color="#25D366" />
+              <Logo Icon={FaWhatsapp} />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
                 <span className="block font-heading text-lg font-semibold">Chat langsung</span>
@@ -99,7 +92,7 @@ export default function ContactPage() {
         />
 
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaLinkedinIn} color="#0A66C2" />
+          <Logo Icon={FaLinkedinIn} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">LinkedIn</span>
             <span className="block font-heading text-lg font-semibold">Mohammad Raka Saputra</span>
@@ -108,7 +101,7 @@ export default function ContactPage() {
         </a>
 
         <a href={site.github} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaGithub} color="var(--gh-bg)" fg="var(--gh-fg)" />
+          <Logo Icon={FaGithub} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">GitHub</span>
             <span className="block font-heading text-lg font-semibold">{githubHandle}</span>
@@ -117,7 +110,7 @@ export default function ContactPage() {
         </a>
 
         <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaInstagram} color="#E4405F" />
+          <Logo Icon={FaInstagram} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Instagram</span>
             <span className="block font-heading text-lg font-semibold">@raksvne</span>
@@ -126,7 +119,7 @@ export default function ContactPage() {
         </a>
 
         <div className={card}>
-          <Logo Icon={FaFileLines} color="#F59E0B" fg="#1A1204" />
+          <Logo Icon={FaFileLines} />
           <Link href={site.cvPage} className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Curriculum Vitae</span>
             <span className="block font-heading text-lg font-semibold transition group-hover:text-accent">
@@ -143,7 +136,7 @@ export default function ContactPage() {
         </div>
 
         <div className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaLocationDot} color="#3B82F6" />
+          <Logo Icon={FaLocationDot} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">
               <T en="Location" id="Lokasi" />

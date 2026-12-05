@@ -5,6 +5,16 @@ import { zip } from "@/i18n";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
 import CertCard from "@/components/ui/CertCard";
+import { FaBuilding, FaGraduationCap, FaLaptopCode, FaPeopleGroup, FaSchool, FaBusSimple } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import IconTile from "@/components/ui/IconTile";
+
+const roleIcon: Record<string, IconType> = {
+  freelance: FaLaptopCode,
+  "final-project": FaBusSimple,
+  "inka-intern": FaBuilding,
+  himatif: FaPeopleGroup,
+};
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -51,12 +61,17 @@ export default function ExperiencePage() {
                     <B v={item.type} />
                   </span>
                 </div>
-                <h2 className="mt-4 font-heading text-2xl font-semibold tracking-tight">
+                <div className="mt-4 flex items-start gap-4">
+                  <IconTile Icon={roleIcon[item.key] ?? FaLaptopCode} />
+                  <div className="min-w-0">
+                <h2 className="mt-0 font-heading text-2xl font-semibold tracking-tight">
                   <B v={item.role} />
                 </h2>
                 <p className="text-muted">
                   <B v={item.org} />
                 </p>
+                  </div>
+                </div>
 
                 <ul className="mt-5 space-y-3 leading-relaxed text-muted">
                   {zip(item.points).map((point) => (
@@ -92,10 +107,15 @@ export default function ExperiencePage() {
         </div>
         <div>
           <div className="card-glow mt-8 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
-            <h3 className="font-heading text-xl font-semibold">
-              <B v={education.program} />
-            </h3>
-            <p className="text-muted">{education.school}</p>
+            <div className="flex items-start gap-4">
+              <IconTile Icon={FaGraduationCap} className="h-12 w-12 text-2xl" />
+              <div>
+                <h3 className="font-heading text-xl font-semibold">
+                  <B v={education.program} />
+                </h3>
+                <p className="text-muted">{education.school}</p>
+              </div>
+            </div>
             <p className="mt-1 font-mono text-xs text-accent">
               {education.period} · <T en="GPA" id="IPK" /> {education.gpa}
             </p>
@@ -106,10 +126,15 @@ export default function ExperiencePage() {
         </div>
         <div>
           <div className="card-glow mt-5 rounded-3xl border border-line bg-surface/60 p-6 sm:p-8">
-            <h3 className="font-heading text-xl font-semibold">{highSchool.school}</h3>
-            <p className="text-muted">
-              <B v={highSchool.program} />
-            </p>
+            <div className="flex items-start gap-4">
+              <IconTile Icon={FaSchool} className="h-12 w-12 text-2xl" />
+              <div>
+                <h3 className="font-heading text-xl font-semibold">{highSchool.school}</h3>
+                <p className="text-muted">
+                  <B v={highSchool.program} />
+                </p>
+              </div>
+            </div>
             <p className="mt-1 font-mono text-xs text-accent">{highSchool.period}</p>
           </div>
         </div>

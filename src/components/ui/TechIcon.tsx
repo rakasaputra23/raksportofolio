@@ -52,16 +52,6 @@ const brands: Record<string, Brand> = {
   "Kali Linux": siKalilinux,
 };
 
-// Warna merek yang terlalu gelap untuk latar gelap diganti agar tetap terbaca.
-const readable: Record<string, string> = {
-  "000000": "#ffffff",
-  "181717": "#ffffff",
-  "4479A1": "#6fb3dd",
-  "150458": "#a99cf0",
-  "013243": "#6fa8dc",
-  "02569B": "#47c5fb",
-};
-
 // Ikon garis untuk keahlian yang tidak punya logo merek.
 const glyphs: [RegExp, string, string][] = [
   [/sensor/i, "M12 12h.01M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.5 5.5a9 9 0 000 13M18.5 5.5a9 9 0 010 13", "#34d399"],
@@ -79,30 +69,26 @@ const glyphs: [RegExp, string, string][] = [
   [/api/i, "M8 4C4 4 7 12 3 12c4 0 1 8 5 8M16 4c4 0 1 8 5 8-4 0-1 8-5 8", "#2dd4bf"],
 ];
 const fallback = "M8 7l-5 5 5 5M16 7l5 5-5 5";
-const fallbackColor = "#60a5fa";
 
 export default function TechIcon({ name, className = "h-4 w-4" }: { name: string; className?: string }) {
   const brand = brands[name];
   if (brand) {
     return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${className}`} fill={readable[brand.hex] ?? `#${brand.hex}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${className}`} fill="currentColor" style={{ color: "var(--accent)" }}>
         <path d={brand.path} />
       </svg>
     );
   }
-  const g = glyphs.find(([re]) => re.test(name));
-  const d = g?.[1] ?? fallback;
-  const color = g?.[2] ?? fallbackColor;
+  const d = glyphs.find(([re]) => re.test(name))?.[1] ?? fallback;
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${className}`} style={{ color }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${className}`} style={{ color: "var(--accent)" }} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d={d} />
     </svg>
   );
 }
 
-// Warna khas tiap teknologi, dipakai untuk tint chip dan cincin orbit.
+// Semua logo teknologi memakai satu warna tema (aksen), bukan warna merek.
 export function techColor(name: string): string {
-  const brand = brands[name];
-  if (brand) return readable[brand.hex] ?? `#${brand.hex}`;
-  return glyphs.find(([re]) => re.test(name))?.[2] ?? fallbackColor;
+  void name;
+  return "var(--accent)";
 }

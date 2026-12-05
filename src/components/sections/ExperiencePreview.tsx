@@ -2,6 +2,16 @@ import { experience, isCurrent } from "@/data/experience";
 import { zip } from "@/i18n";
 import SectionHeading from "@/components/ui/SectionHeading";
 import T, { B } from "@/components/ui/T";
+import { FaBuilding, FaLaptopCode, FaPeopleGroup, FaBusSimple } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import IconTile from "@/components/ui/IconTile";
+
+const roleIcon: Record<string, IconType> = {
+  freelance: FaLaptopCode,
+  "final-project": FaBusSimple,
+  "inka-intern": FaBuilding,
+  himatif: FaPeopleGroup,
+};
 
 export default function ExperiencePreview() {
   return (
@@ -36,12 +46,17 @@ export default function ExperiencePreview() {
                     <B v={item.type} />
                   </span>
                 </div>
-                <h3 className="mt-3 font-heading text-xl font-semibold">
+                <div className="mt-4 flex items-start gap-4">
+                  <IconTile Icon={roleIcon[item.key] ?? FaLaptopCode} />
+                  <div className="min-w-0">
+                <h3 className="mt-0 font-heading text-xl font-semibold">
                   <B v={item.role} />
                 </h3>
                 <p className="text-muted">
                   <B v={item.org} />
                 </p>
+                  </div>
+                </div>
                 <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
                   {zip(item.points).slice(0, 2).map((point) => (
                     <li key={point.en} className="flex gap-3">
