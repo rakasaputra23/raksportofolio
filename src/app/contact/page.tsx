@@ -143,7 +143,7 @@ export default function ContactPage() {
         </div>
 
         <div className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaLocationDot} color="#8B5CF6" />
+          <Logo Icon={FaLocationDot} color="#3B82F6" />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">
               <T en="Location" id="Lokasi" />

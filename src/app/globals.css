@@ -6,12 +6,12 @@
   --primary: #2563eb;
   --accent: #60a5fa;
   --warm: #f59e0b;
-  --violet: #a78bfa;
+  --violet: #3b82f6;
   --cyan: #38bdf8;
   --cta-from: #fbbf24;
   --cta-to: #f97316;
   --brand-from: #2563eb;
-  --brand-to: #7c3aed;
+  --brand-to: #1e40af;
   --fg: #e6edf7;
   --muted: #8fa3c0;
   --line: rgba(96, 165, 250, 0.14);
@@ -20,11 +20,11 @@
   --skeleton: #1d2c47;
   --grid: rgba(96, 165, 250, 0.07);
   --glow-a: rgba(37, 99, 235, 0.24);
-  --glow-b: rgba(124, 58, 237, 0.2);
+  --glow-b: rgba(96, 165, 250, 0.12);
   --glow-c: rgba(56, 189, 248, 0.1);
-  --grad-from: #60a5fa;
-  --grad-mid: #818cf8;
-  --grad-end: #c084fc;
+  --grad-from: #ffffff;
+  --grad-mid: #93c5fd;
+  --grad-end: #3b82f6;
   --ok-text: #34d399;
   --gh-bg: #f0f6fc;
   --gh-fg: #0d1117;
@@ -35,7 +35,7 @@ html[data-theme="light"] {
   --bg: #f5f8fd;
   --surface: #ffffff;
   --accent: #1d4ed8;
-  --violet: #6d28d9;
+  --violet: #1d4ed8;
   --cyan: #0369a1;
   --cta-from: #f59e0b;
   --cta-to: #ea580c;
@@ -47,11 +47,11 @@ html[data-theme="light"] {
   --skeleton: #e6edf8;
   --grid: rgba(37, 99, 235, 0.06);
   --glow-a: rgba(37, 99, 235, 0.1);
-  --glow-b: rgba(124, 58, 237, 0.09);
+  --glow-b: rgba(96, 165, 250, 0.08);
   --glow-c: rgba(14, 165, 233, 0.08);
-  --grad-from: #1d4ed8;
-  --grad-mid: #4f46e5;
-  --grad-end: #7c3aed;
+  --grad-from: #0b1324;
+  --grad-mid: #1d4ed8;
+  --grad-end: #2563eb;
   --ok-text: #0e7a4a;
   --gh-bg: #111827;
   --gh-fg: #ffffff;
@@ -110,9 +110,12 @@ body {
     radial-gradient(380px 380px at 0% 70%, var(--glow-c), transparent 70%);
 }
 
-/* Judul dibuat bersih: satu warna tegas, bukan gradient. Warna aksen disimpan untuk tombol dan info penting. */
+/* Judul: gradasi biru saja (tanpa ungu), seperti tampilan awal. */
 .text-gradient {
-  color: var(--strong);
+  background: linear-gradient(120deg, var(--grad-from) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .card-glow {
