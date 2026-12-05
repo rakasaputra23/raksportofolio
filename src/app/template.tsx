@@ -10,7 +10,7 @@ let booted = false;
 export default function Template({ children }: { children: React.ReactNode }) {
   // Tirai hanya untuk perpindahan halaman, bukan pemuatan pertama (di server selalu false).
   const [curtain, setCurtain] = useState(() => typeof window !== "undefined" && booted);
-  const [delay] = useState(() => (typeof window !== "undefined" && booted ? 0.35 : 0));
+  const [delay] = useState(() => (typeof window !== "undefined" && booted ? 0.4 : 0));
 
   useEffect(() => {
     booted = true;
@@ -24,7 +24,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
           className="pointer-events-none fixed inset-0 z-[90] grid place-items-center bg-bg"
           initial={{ opacity: 1 }}
           animate={{ opacity: 0 }}
-          transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           onAnimationComplete={() => setCurtain(false)}
         >
           <div className="flex flex-col items-center">

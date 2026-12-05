@@ -30,11 +30,11 @@ export default function Slides() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          // Masuk layar: tampil. Keluar layar: disiapkan lagi supaya animasinya terulang saat digulir kembali (atas maupun bawah).
+          // Melewati garis 86% tinggi layar: ke bawah = meluncur masuk, ke atas = berbalik menghilang (kebalikan animasi masuk).
           e.target.classList.toggle("in", e.isIntersecting);
         }
       },
-      { rootMargin: "-6% 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -14% 0px", threshold: 0 },
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();

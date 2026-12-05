@@ -1,4 +1,3 @@
-import IconTile, { tones } from "@/components/ui/IconTile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
@@ -26,9 +25,13 @@ const githubHandle = site.github.replace("https://github.com/", "@");
 const card =
   "group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-accent/60 sm:p-5";
 
-// Logo modern: kotak gradasi dengan ikon putih, nadanya senada tema.
-function Logo({ Icon, tone }: { Icon: IconType; tone: keyof typeof tones }) {
-  return <IconTile Icon={Icon} tone={tone} className="h-12 w-12 text-2xl" />;
+// Logo modern: hanya bentuk ikon dengan gradasi biru, tanpa kotak latar.
+function Logo({ Icon }: { Icon: IconType; tone?: string }) {
+  return (
+    <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center">
+      <Icon className="contact-ic h-9 w-9" />
+    </span>
+  );
 }
 
 const desc = "mt-0.5 block text-sm text-muted";
@@ -36,6 +39,14 @@ const desc = "mt-0.5 block text-sm text-muted";
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
+      <svg width="0" height="0" aria-hidden className="absolute">
+        <defs>
+          <linearGradient id="ic-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" style={{ stopColor: "var(--accent)" }} />
+            <stop offset="100%" style={{ stopColor: "var(--cyan)" }} />
+          </linearGradient>
+        </defs>
+      </svg>
       <div>
         <p className="font-mono text-sm text-accent">{"// contact"}</p>
         <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-6xl">
@@ -62,7 +73,7 @@ export default function ContactPage() {
 
       <div className="mt-12 grid gap-3 sm:grid-cols-2">
         <a href={`mailto:${site.email}`} className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaEnvelope} tone="ink" />
+          <Logo Icon={FaEnvelope} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Email</span>
             <span className="block break-all font-heading text-lg font-semibold sm:text-xl">{site.email}</span>
@@ -73,7 +84,7 @@ export default function ContactPage() {
         <T
           en={
             <a href={site.whatsapp.en} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} tone="ink" />
+              <Logo Icon={FaWhatsapp} />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
                 <span className="block font-heading text-lg font-semibold">Chat with me directly</span>
@@ -84,7 +95,7 @@ export default function ContactPage() {
           }
           id={
             <a href={site.whatsapp.id} target="_blank" rel="noopener noreferrer" className={card}>
-              <Logo Icon={FaWhatsapp} tone="ink" />
+              <Logo Icon={FaWhatsapp} />
               <span className="min-w-0 flex-1">
                 <span className="block font-mono text-xs text-muted">WhatsApp</span>
                 <span className="block font-heading text-lg font-semibold">Chat langsung dengan saya</span>
@@ -96,7 +107,7 @@ export default function ContactPage() {
         />
 
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaLinkedinIn} tone="ink" />
+          <Logo Icon={FaLinkedinIn} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">LinkedIn</span>
             <span className="block font-heading text-lg font-semibold">Mohammad Raka Saputra</span>
@@ -108,7 +119,7 @@ export default function ContactPage() {
         </a>
 
         <a href={site.github} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaGithub} tone="ink" />
+          <Logo Icon={FaGithub} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">GitHub</span>
             <span className="block font-heading text-lg font-semibold">{githubHandle}</span>
@@ -120,7 +131,7 @@ export default function ContactPage() {
         </a>
 
         <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={card}>
-          <Logo Icon={FaInstagram} tone="ink" />
+          <Logo Icon={FaInstagram} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Instagram</span>
             <span className="block font-heading text-lg font-semibold">@raksvne</span>
@@ -132,7 +143,7 @@ export default function ContactPage() {
         </a>
 
         <div className={card}>
-          <Logo Icon={FaFileLines} tone="ink" />
+          <Logo Icon={FaFileLines} />
           <Link href={site.cvPage} className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">Curriculum Vitae</span>
             <span className="block font-heading text-lg font-semibold transition group-hover:text-accent">
@@ -152,7 +163,7 @@ export default function ContactPage() {
         </div>
 
         <div className={`${card} sm:col-span-2`}>
-          <Logo Icon={FaLocationDot} tone="ink" />
+          <Logo Icon={FaLocationDot} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">
               <T en="Location" id="Lokasi" />
