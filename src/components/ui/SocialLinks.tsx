@@ -24,7 +24,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
             aria-label={name}
             className="group grid h-12 w-12 place-items-center"
           >
-            <Icon aria-hidden className="h-7 w-7 text-fg/70 transition duration-300 group-hover:-translate-y-0.5 group-hover:text-strong" />
+            <Icon aria-hidden className="h-7 w-7 social-ic text-fg/70" />
           </a>
           </TooltipTrigger>
           <TooltipContent>{name}</TooltipContent>

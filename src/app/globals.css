@@ -410,6 +410,25 @@ html.lenis body {
 }
 .card-glow:active { transform: scale(0.99); }
 
+/* Navigasi: bentuk tetap, warna terisi biru saat disorot/disentuh */
+.nav-fill {
+  background: linear-gradient(var(--primary), var(--primary)) no-repeat left center / 0% 100%;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+.nav-fill:hover, .nav-fill:active { background-size: 100% 100%; color: #fff; }
+.foot-link { transition: color 0.25s ease; }
+.foot-link:hover, .foot-link:active { color: var(--primary); }
+
+/* Ikon sosial polos: berubah ke biru saat disorot/disentuh */
+.social-ic { transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease; }
+.group:hover .social-ic, .group:active .social-ic {
+  color: var(--primary);
+  transform: translateY(-2px) scale(1.1);
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--primary) 55%, transparent));
+}
+.group:active .contact-ic { transform: scale(1.12); }
+.group:hover .contact-ic, .group:active .contact-ic { filter: hue-rotate(-18deg) brightness(1.3) drop-shadow(0 8px 18px color-mix(in srgb, var(--cyan) 70%, transparent)); }
+
 /* Tombol tautan (mis. "All projects →"): pill, terisi biru saat disorot/disentuh */
 .link-btn, .link-btn-s {
   border: 1px solid color-mix(in srgb, var(--strong) 28%, transparent);

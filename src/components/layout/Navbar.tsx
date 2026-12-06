@@ -103,7 +103,7 @@ export default function Navbar() {
                         className={`relative block rounded-full px-3 py-2 text-sm transition-colors lg:px-4 ${
                           active
                             ? "bg-violet/15 text-strong ring-1 ring-violet/40"
-                            : "text-muted hover:text-strong"
+                            : "nav-fill text-muted"
                         }`}
                       >
                         <T en={link.label} id={link.labelId} />
@@ -174,7 +174,7 @@ export default function Navbar() {
                         className={`flex items-center rounded-2xl px-4 py-3 text-base transition ${
                           active
                             ? "bg-violet/15 text-strong ring-1 ring-inset ring-violet/40"
-                            : "text-muted hover:bg-bg/60 hover:text-strong"
+                            : "nav-fill text-muted"
                         }`}
                       >
                         <T en={link.label} id={link.labelId} />
