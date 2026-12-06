@@ -53,7 +53,7 @@ export default function AboutPreview() {
           </p>
           <Link
             href="/about"
-            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-strong"
+            className="link-btn group mt-8 inline-flex items-center gap-2 text-sm font-medium"
           >
             <T en="More about me" id="Selengkapnya tentang saya" />
             <span aria-hidden className="transition-transform group-hover:translate-x-1">

@@ -17,7 +17,7 @@ export default function SectionHeading({ title, description, action }: Props) {
       {action && (
         <Link
           href={action.href}
-          className="group inline-flex items-center gap-2 text-sm font-medium text-strong transition hover:text-accent"
+          className="link-btn group inline-flex w-fit items-center gap-2 text-sm font-medium"
         >
           {action.label}
           <span aria-hidden className="transition-transform group-hover:translate-x-1">

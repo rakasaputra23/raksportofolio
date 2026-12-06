@@ -156,7 +156,7 @@ export default function AboutPage() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
                   <B v={p.text} />
                 </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
+                <span className="link-btn-s mt-5 inline-flex items-center gap-2 text-sm font-medium">
                   <T en="Read the case study" id="Baca studi kasusnya" />
                   <span aria-hidden className="transition-transform group-hover:translate-x-1">
                     →
