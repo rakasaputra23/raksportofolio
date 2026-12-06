@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import LottieIcon from "@/components/ui/LottieIcon";
+import check from "@/lottie/check.json";
 import T from "@/components/ui/T";
 
 type Props = {
@@ -36,7 +38,14 @@ export default function CopyButton({ value, label = "Copy" }: Props) {
       aria-live="polite"
       className="rounded-full border border-line bg-bg/60 px-4 py-2 font-mono text-xs text-fg/85 transition hover:border-accent/50 hover:text-accent"
     >
-      {copied ? <T en="Copied ✓" id="Tersalin ✓" /> : label}
+      {copied ? (
+        <span className="inline-flex items-center gap-1.5">
+          <LottieIcon data={check} loop={false} className="-my-1 h-6 w-6" />
+          <T en="Copied" id="Tersalin" />
+        </span>
+      ) : (
+        label
+      )}
     </button>
   );
 }

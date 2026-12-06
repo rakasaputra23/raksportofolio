@@ -3,6 +3,8 @@ import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
 import NotFoundPath from "@/components/ui/NotFoundPath";
 import T from "@/components/ui/T";
+import LottieIcon from "@/components/ui/LottieIcon";
+import notfound from "@/lottie/notfound.json";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -19,6 +21,7 @@ const links = [
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-5 py-20 text-center sm:px-8">
+      <LottieIcon data={notfound} className="h-32 w-32 sm:h-40 sm:w-40" />
       <p className="font-mono text-sm text-accent">{"// error 404"}</p>
       <h1 className="mt-3 font-heading text-8xl font-bold tracking-tight sm:text-[10rem] sm:leading-none">
         <span className="text-gradient">404</span>

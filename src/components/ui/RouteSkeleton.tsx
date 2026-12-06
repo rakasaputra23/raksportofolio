@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import PageSkeleton from "@/components/ui/PageSkeleton";
+import LottieIcon from "@/components/ui/LottieIcon";
+import loader from "@/lottie/loader.json";
 
 const MIN_MS = 450; // skeleton tampil sebentar saja, lalu halaman masuk
 
@@ -70,6 +72,7 @@ export default function RouteSkeleton() {
           transition={{ duration: 0.22, ease: "easeOut" }}
         >
           <PageSkeleton />
+          <LottieIcon data={loader} className="fixed bottom-8 left-1/2 h-16 w-16 -translate-x-1/2" />
         </motion.div>
       )}
     </AnimatePresence>

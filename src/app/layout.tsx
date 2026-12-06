@@ -139,6 +139,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="bg-grid absolute inset-0" />
           <div className="bg-glow absolute inset-0" />
+          <div className="aurora aurora-a" />
+          <div className="aurora aurora-b" />
         </div>
 
         {/* Sembunyikan elemen animasi sebelum cat pertama agar muncul bertahap tanpa berkedip; tanpa JS tetap tampil. */}
