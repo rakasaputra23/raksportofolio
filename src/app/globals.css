@@ -436,14 +436,14 @@ html.lenis body {
   border-radius: 9999px;
   padding: 0.5rem 1.1rem;
   color: var(--strong);
-  background: linear-gradient(var(--primary), var(--primary)) no-repeat left center / 0% 100%;
-  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 .link-btn:hover, .link-btn:active, .group:hover .link-btn-s, .group:active .link-btn-s {
-  background-size: 100% 100%;
-  border-color: var(--primary);
-  color: #fff;
+  color: var(--accent);
+  border-color: var(--accent);
 }
+.link-txt { color: var(--accent); transition: color 0.25s ease; }
+.link-txt:hover, .link-txt:active { color: var(--strong); text-decoration: underline; text-underline-offset: 4px; }
 .link-btn:active { transform: scale(0.97); }
 
 /* Tombol utama: berubah ke biru saat disorot (jelas terlihat) */

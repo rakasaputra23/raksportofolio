@@ -106,7 +106,7 @@ export default async function GithubActivity() {
             </ol>
           </div>
 
-          <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex text-sm font-medium text-accent transition hover:text-strong">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-txt inline-flex text-sm font-medium">
             <T en="Open my GitHub profile ↗" id="Buka profil GitHub saya ↗" />
           </a>
         </div>
