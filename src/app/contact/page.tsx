@@ -29,7 +29,7 @@ const card =
 function Logo({ Icon }: { Icon: IconType; tone?: string }) {
   return (
     <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center">
-      <Icon className="contact-ic h-9 w-9" />
+      <Icon className="social-ic h-9 w-9 text-fg/70" />
     </span>
   );
 }
@@ -154,15 +154,24 @@ export default function ContactPage() {
           </a>
         </div>
 
-        <div className={`${card} sm:col-span-2`}>
+        <a
+          href="https://goo.gl/maps/PcCyUz7DpmuEsYi77"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${card} sm:col-span-2`}
+        >
           <Logo Icon={FaLocationDot} />
           <span className="min-w-0 flex-1">
             <span className="block font-mono text-xs text-muted">
               <T en="Location" id="Lokasi" />
             </span>
             <span className="block font-heading text-lg font-semibold">{site.location}</span>
+            <span className={desc}>
+              <T en="Open the map in Google Maps" id="Buka peta di Google Maps" />
+            </span>
           </span>
-        </div>
+          <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
+        </a>
       </div>
     </div>
   );
