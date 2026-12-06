@@ -126,7 +126,7 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               className={`grid h-10 w-10 place-items-center ring-1 transition-all duration-300 ${
                 compact ? "rounded-full bg-bg/60 ring-accent/25" : "rounded-lg ring-line md:hidden"
-              } ${open ? "ring-accent/60" : "hover:bg-surface"}`}
+              } ${open ? "ring-accent/60" : "nav-fill"}`}
             >
               <span className="relative block h-3 w-[1.1rem]">
                 <span

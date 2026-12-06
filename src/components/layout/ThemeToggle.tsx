@@ -35,7 +35,7 @@ export default function ThemeToggle() {
       onClick={() => applyTheme(next)}
       aria-label={label}
       title={label}
-      className="grid h-9 w-9 place-items-center rounded-full border border-line text-sm text-fg transition hover:border-accent/60 hover:text-accent"
+      className="grid h-9 w-9 place-items-center rounded-full border border-line text-sm text-fg nav-fill transition hover:border-[var(--primary)]"
     >
       {theme === "dark" ? <FaSun aria-hidden /> : <FaMoon aria-hidden />}
     </button>

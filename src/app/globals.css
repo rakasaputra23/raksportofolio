@@ -208,8 +208,9 @@ html[data-lang="id"] [data-l="en"] {
   color: var(--muted);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.lang-btn:hover {
+.lang-btn:hover, .lang-btn:active {
   color: var(--strong);
+  background-color: color-mix(in srgb, var(--primary) 35%, transparent);
 }
 html:not([data-lang="id"]) .lang-btn[data-lang-btn="en"],
 html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
