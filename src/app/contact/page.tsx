@@ -178,7 +178,7 @@ export default function ContactPage() {
       <div className="slide-up mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
         <iframe
           title="Map"
-          src="https://maps.google.com/maps?q=-7.4728616,112.7286893&z=15&output=embed"
+          src="https://maps.google.com/maps?ll=-7.4728616,112.7286893&z=15&output=embed"
           className="h-72 w-full border-0 sm:h-96"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
