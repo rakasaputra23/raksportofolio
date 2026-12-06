@@ -173,6 +173,73 @@ export default function ContactPage() {
           <FaArrowUpRightFromSquare aria-hidden className="shrink-0 text-muted transition group-hover:text-accent" />
         </a>
       </div>
+
+      {/* Peta lokasi */}
+      <div className="slide-up mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
+        <iframe
+          title="Map"
+          src="https://maps.google.com/maps?q=-7.4728616,112.7286893&z=15&output=embed"
+          className="h-72 w-full border-0 sm:h-96"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+
+      {/* Informasi tambahan */}
+      <div className="mt-14 grid gap-4 sm:grid-cols-3">
+        {[
+          {
+            t: { en: "What I can help with", id: "Yang bisa saya bantu" },
+            d: {
+              en: "Web apps with Laravel and React, Android apps with Kotlin, system design, databases, and basic networking and infrastructure.",
+              id: "Aplikasi web dengan Laravel dan React, aplikasi Android dengan Kotlin, perancangan sistem, basis data, serta jaringan dan infrastruktur dasar.",
+            },
+          },
+          {
+            t: { en: "Availability", id: "Ketersediaan" },
+            d: {
+              en: "Open to full-time roles, internships, and freelance projects. Remote or on-site in East Java.",
+              id: "Terbuka untuk pekerjaan penuh waktu, magang, dan proyek freelance. Remote atau langsung di Jawa Timur.",
+            },
+          },
+          {
+            t: { en: "Response time", id: "Waktu balasan" },
+            d: {
+              en: "I usually reply within 1 to 2 days. For urgent matters, WhatsApp is the fastest.",
+              id: "Biasanya saya membalas dalam 1 sampai 2 hari. Untuk hal mendesak, WhatsApp paling cepat.",
+            },
+          },
+        ].map((b) => (
+          <div key={b.t.en} className="card-glow slide-up rounded-2xl border border-line bg-surface/60 p-5">
+            <h3 className="font-heading text-base font-semibold">
+              <T en={b.t.en} id={b.t.id} />
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              <T en={b.d.en} id={b.d.id} />
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="slide-up mt-8 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
+        <h3 className="font-heading text-base font-semibold">
+          <T en="Tips for a faster reply" id="Tips agar balasan lebih cepat" />
+        </h3>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted">
+          <li>
+            <T en="Briefly describe your project or role and your timeline." id="Jelaskan singkat proyek atau posisinya dan jadwalnya." />
+          </li>
+          <li>
+            <T en="Mention your budget range or the type of collaboration." id="Sebutkan kisaran anggaran atau bentuk kerja samanya." />
+          </li>
+          <li>
+            <T en="Include links or references if you have them." id="Sertakan tautan atau referensi jika ada." />
+          </li>
+        </ul>
+        <p className="mt-4 text-sm text-muted">
+          <T en="Languages: Indonesian and English." id="Bahasa: Indonesia dan Inggris." />
+        </p>
+      </div>
     </div>
   );
 }
