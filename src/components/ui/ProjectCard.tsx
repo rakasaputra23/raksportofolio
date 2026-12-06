@@ -48,7 +48,7 @@ export default function ProjectCard({ project, index, large = false }: Props) {
           ))}
         </ul>
 
-        <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
+        <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 px-4 py-2 text-sm font-medium text-accent transition-all duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white group-hover:shadow-[0_10px_24px_-10px_var(--primary)]">
           <T en="View project" id="Lihat proyek" />
           <span aria-hidden className="transition-transform group-hover:translate-x-1">
             →

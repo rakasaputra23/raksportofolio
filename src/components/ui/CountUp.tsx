@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from "react";
 // Menghitung naik dari 0 ke angka saat terlihat. Nilai non-angka ditampilkan apa adanya.
 export default function CountUp({ value, duration = 1200 }: { value: string; duration?: number }) {
   const m = value.match(/^(\d+)(.*)$/);
+  const isNum = !!m;
   const target = m ? parseInt(m[1], 10) : 0;
   const suffix = m ? m[2] : "";
-  const [n, setN] = useState(m ? target : 0);
+  const [n, setN] = useState(target);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!m) return;
+    if (!isNum) return;
     const el = ref.current;
     if (!el) return;
     let raf = 0;
@@ -24,7 +25,6 @@ export default function CountUp({ value, duration = 1200 }: { value: string; dur
           setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
           if (p < 1) raf = requestAnimationFrame(tick);
         };
-        setN(0);
         raf = requestAnimationFrame(tick);
       },
       { threshold: 0.4 }
@@ -34,9 +34,9 @@ export default function CountUp({ value, duration = 1200 }: { value: string; dur
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [m, target, duration]);
+  }, [isNum, target, duration]);
 
-  if (!m) return <>{value}</>;
+  if (!isNum) return <>{value}</>;
   return (
     <span ref={ref}>
       {n}
