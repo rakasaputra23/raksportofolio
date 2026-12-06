@@ -2,7 +2,7 @@ import { site } from "@/data/site";
 import T from "@/components/ui/T";
 
 const outline =
-  "rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5";
+  "rounded-full btn-sec px-7 py-3.5 text-sm font-medium";
 
 export default function ContactCTA() {
   return (
@@ -37,7 +37,7 @@ export default function ContactCTA() {
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <a
                 href={`mailto:${site.email}`}
-                className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 "
+                className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] "
               >
                 <T en="Say Hello" id="Sapa Saya" />
               </a>

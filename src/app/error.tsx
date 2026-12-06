@@ -17,10 +17,10 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         />
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <button onClick={reset} className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5">
+        <button onClick={reset} className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204]">
           <T en="Try again" id="Coba lagi" />
         </button>
-        <Link href="/" className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5">
+        <Link href="/" className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium">
           <T en="Back to home" id="Kembali ke beranda" />
         </Link>
       </div>

@@ -7,6 +7,7 @@ import TechOrbit from "@/components/ui/TechOrbit";
 import { techCount } from "@/data/techStack";
 import { getGithubActivity } from "@/lib/github";
 import SocialLinks from "@/components/ui/SocialLinks";
+import CountUp from "@/components/ui/CountUp";
 
 const stats: { value: string; label: Bi }[] = [
   { value: "1+", label: { en: "Year as software developer", id: "Tahun sebagai software developer" } },
@@ -75,13 +76,13 @@ export default async function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/projects"
-              className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] transition hover:-translate-y-0.5 "
+              className="rounded-full btn-cta px-7 py-3.5 text-sm font-semibold text-[#1a1204] "
             >
               <T en="Explore Projects" id="Lihat Proyek" />
             </Link>
             <Link
               href={site.cvPage}
-              className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
+              className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium"
             >
               <T en="View CV" id="Lihat CV" />
             </Link>
@@ -91,7 +92,7 @@ export default async function Hero() {
                   href={site.whatsapp.en}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
+                  className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium"
                 >
                   Chat on WhatsApp ↗
                 </a>
@@ -101,7 +102,7 @@ export default async function Hero() {
                   href={site.whatsapp.id}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium transition hover:-translate-y-0.5"
+                  className="rounded-full btn-sec px-7 py-3.5 text-sm font-medium"
                 >
                   Chat WhatsApp ↗
                 </a>
@@ -115,7 +116,7 @@ export default async function Hero() {
           <dl className="mt-12 grid max-w-xl grid-cols-3 gap-x-4 gap-y-6 border-t border-line pt-6">
             {allStats.map((stat) => (
               <div key={stat.label.en}>
-                <dt className="font-heading text-3xl font-bold tracking-tight text-fg">{stat.value}</dt>
+                <dt className="font-heading text-3xl font-bold tracking-tight text-fg"><CountUp value={stat.value} /></dt>
                 <dd className="mt-1 text-xs leading-snug text-muted">
                   <B v={stat.label} />
                 </dd>

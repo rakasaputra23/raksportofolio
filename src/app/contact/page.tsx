@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const githubHandle = site.github.replace("https://github.com/", "@");
 
 const card =
-  "group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-accent/60 sm:p-5";
+  "group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 hover:border-accent/60 sm:p-5";
 
 // Logo modern: hanya bentuk ikon dengan gradasi biru, tanpa kotak latar.
 function Logo({ Icon }: { Icon: IconType; tone?: string }) {
