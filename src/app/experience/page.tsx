@@ -117,7 +117,7 @@ export default function ExperiencePage() {
               </div>
             </div>
             <p className="mt-1 font-mono text-xs text-accent">
-              {education.period} · <T en="GPA" id="IPK" /> {education.gpa}
+              {education.period}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               <B v={education.note} />

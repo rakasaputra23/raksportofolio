@@ -8,8 +8,8 @@ const facts: { label: Bi; value: Bi; sub: Bi }[] = [
     label: { en: "Education", id: "Pendidikan" },
     value: { en: "D3 Information Technology", id: "D3 Teknologi Informasi" },
     sub: {
-      en: "Politeknik Negeri Madiun · 2023 — 2026 · GPA 3.28",
-      id: "Politeknik Negeri Madiun · 2023 — 2026 · IPK 3,28",
+      en: "Politeknik Negeri Madiun · 2023 — 2026",
+      id: "Politeknik Negeri Madiun · 2023 — 2026",
     },
   },
   {

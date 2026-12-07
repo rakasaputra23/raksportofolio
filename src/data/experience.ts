@@ -120,10 +120,9 @@ export const education = {
   school: "Politeknik Negeri Madiun",
   program: { en: "D3 Information Technology", id: "D3 Teknologi Informasi" } as Bi,
   period: "Sep 2023 — Aug 2026",
-  gpa: "3.28 / 4.00",
   note: {
-    en: "Associate degree (Diploma III) in Information Technology, graduated with a GPA of 3.28 out of 4.00.",
-    id: "Diploma III (Associate Degree) Teknologi Informasi, lulus dengan IPK 3,28 dari 4,00.",
+    en: "Associate degree (Diploma III) in Information Technology.",
+    id: "Diploma III (Associate Degree) Teknologi Informasi.",
   } as Bi,
 };
 
