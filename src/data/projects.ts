@@ -301,6 +301,37 @@ export const projects: Project[] = [
     screenshotCount: 2,
   },
   {
+    slug: "hotspot-server",
+    title: "WiFi Hotspot Server",
+    category: "Networking · Coursework",
+    summary:
+      "A voucher-based WiFi hotspot built on a MikroTik router and managed through phpNuxBill, from network setup to speed-tested customer packages.",
+    stack: ["MikroTik", "Winbox", "phpNuxBill", "PHP", "MySQL", "XAMPP", "DHCP", "NAT"],
+    featured: false,
+    role: "Student (Computer Networks 2 final exam)",
+    timeline: "Dec 2024",
+    overview:
+      "The final exam project for the Computer Networks 2 class. I set up a MikroTik router as a hotspot that asks for a username and password, and used phpNuxBill, an open-source billing system, to manage customers, bandwidth plans, and vouchers. phpNuxBill and its database template are not my own work; the project is how I configured and connected the whole system.",
+    features: [
+      { title: "MikroTik hotspot", description: "Internet comes in through ether1 by DHCP client, the laptop connects on ether2, and wlan1 runs as an access point with its own SSID and a hotspot login page." },
+      { title: "Network setup", description: "Separate IP addresses for each interface, NAT with masquerade so local devices can reach the internet, a DHCP address pool, and DNS servers for clients." },
+      { title: "Billing server", description: "phpNuxBill runs on XAMPP (Apache and MySQL) with its own database, and the MikroTik router is registered in it so both work together." },
+      { title: "Plans and customers", description: "A customer account, a bandwidth plan, and a hotspot package with price, validity, and shared users, then a recharge to activate the voucher." },
+      { title: "Speed test", description: "The WiFi is tested after login to check that download and upload match the chosen package." },
+    ],
+    contributions: [
+      "Configured the MikroTik router with Winbox: DHCP client, wireless access point, IP addresses, NAT, and the hotspot setup.",
+      "Installed phpNuxBill on XAMPP, created the MySQL database, and connected the router to it.",
+      "Created the customer, bandwidth plan, and hotspot package, recharged the account, and tested the login and speed.",
+    ],
+    learnings: [
+      "How a hotspot login, NAT, DHCP, and DNS fit together on one router.",
+      "How a billing system controls access on a MikroTik router through the router API.",
+    ],
+    screenshotCaptions: ["phpNuxBill dashboard", "Hotspot plan setup", "MikroTik hotspot login page", "Speed test result"],
+    screenshotCount: 4,
+  },
+  {
     slug: "executive-dashboard",
     title: "Executive Dashboard",
     category: "Web Application · Project",

@@ -370,4 +370,30 @@ export const projectsId: Record<string, Partial<Project>> = {
     ],
     screenshotCaptions: ["Layar kunci dan layar utama", "Daftar chat dan percakapan"],
   },
+  "hotspot-server": {
+    category: "Jaringan · Tugas Kuliah",
+    summary:
+      "Hotspot WiFi berbasis voucher di router MikroTik yang dikelola lewat phpNuxBill, dari konfigurasi jaringan sampai paket pelanggan yang diuji kecepatannya.",
+    role: "Mahasiswa (UAS Jaringan Komputer 2)",
+    timeline: "Des 2024",
+    overview:
+      "Proyek UAS mata kuliah Jaringan Komputer 2. Saya mengatur router MikroTik sebagai hotspot yang meminta username dan password, dan memakai phpNuxBill, sistem billing open-source, untuk mengelola pelanggan, paket bandwidth, dan voucher. phpNuxBill dan template databasenya bukan buatan saya; proyek ini adalah cara saya mengonfigurasi dan menghubungkan seluruh sistem.",
+    features: [
+      { title: "Hotspot MikroTik", description: "Internet masuk lewat ether1 dengan DHCP client, laptop terhubung di ether2, dan wlan1 berjalan sebagai access point dengan SSID sendiri dan halaman login hotspot." },
+      { title: "Pengaturan jaringan", description: "Alamat IP terpisah untuk tiap interface, NAT dengan masquerade agar perangkat lokal bisa ke internet, address pool DHCP, dan server DNS untuk klien." },
+      { title: "Server billing", description: "phpNuxBill berjalan di XAMPP (Apache dan MySQL) dengan databasenya sendiri, dan router MikroTik didaftarkan di dalamnya agar keduanya bekerja sama." },
+      { title: "Paket dan pelanggan", description: "Akun pelanggan, paket bandwidth, dan paket hotspot dengan harga, masa berlaku, dan jumlah pengguna bersama, lalu recharge untuk mengaktifkan voucher." },
+      { title: "Uji kecepatan", description: "WiFi diuji setelah login untuk memastikan kecepatan unduh dan unggah sesuai paket yang dipilih." },
+    ],
+    contributions: [
+      "Mengonfigurasi router MikroTik dengan Winbox: DHCP client, access point nirkabel, alamat IP, NAT, dan pengaturan hotspot.",
+      "Memasang phpNuxBill di XAMPP, membuat database MySQL, dan menghubungkan router ke dalamnya.",
+      "Membuat pelanggan, paket bandwidth, dan paket hotspot, melakukan recharge akun, lalu menguji login dan kecepatan.",
+    ],
+    learnings: [
+      "Bagaimana login hotspot, NAT, DHCP, dan DNS bekerja bersama di satu router.",
+      "Bagaimana sistem billing mengatur akses di router MikroTik lewat API router.",
+    ],
+    screenshotCaptions: ["Dashboard phpNuxBill", "Pengaturan paket hotspot", "Halaman login hotspot MikroTik", "Hasil uji kecepatan"],
+  },
 };

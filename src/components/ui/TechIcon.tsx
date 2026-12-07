@@ -68,6 +68,7 @@ const glyphs: [RegExp, string, string][] = [
   [/matplotlib|seaborn|altair|recharts/i, "M4 4v16h16M8 16v-5M13 16V7M18 16v-8", "#60a5fa"],
   [/qr/i, "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z", "#f472b6"],
   [/dvwa/i, "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01", "#f87171"],
+  [/mikrotik|winbox|dhcp|^nat$|hotspot|phpnuxbill/i, "M12 3v6M5 21v-4h14v4M12 9v8M9 3h6v6H9z", "#38bdf8"],
   [/network/i, "M12 3v6M5 21v-4h14v4M12 9v8M9 3h6v6H9z", "#38bdf8"],
   [/security|verification/i, "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4", "#34d399"],
   [/support/i, "M4 14v-2a8 8 0 0116 0v2M4 14h4v6H5a1 1 0 01-1-1zM20 14h-4v6h3a1 1 0 001-1z", "#fbbf24"],
