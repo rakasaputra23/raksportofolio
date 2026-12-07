@@ -364,6 +364,40 @@ export const projects: Project[] = [
     screenshotCount: 4,
   },
   {
+    slug: "house-price-prediction",
+    title: "House Price Prediction",
+    category: "Machine Learning · Coursework",
+    summary:
+      "A Streamlit web app that predicts house prices in Tebet, South Jakarta from building size, land size, rooms, and garage, using linear regression on about a thousand listings.",
+    stack: ["Python", "Streamlit", "scikit-learn", "pandas", "NumPy", "Matplotlib", "Seaborn"],
+    featured: false,
+    role: "Group member (Intelligent Systems final exam)",
+    timeline: "Dec 2024",
+    overview:
+      "The final exam project for the Intelligent Systems class, built by group 4. We took a dataset of 1,010 house listings in Tebet, South Jakarta, cleaned it, studied it, trained a linear regression model, and put everything into a multi-page Streamlit app where anyone can enter a house's features and get an estimated price.",
+    features: [
+      { title: "Price prediction", description: "Sliders for building area, land area, bedrooms, bathrooms, and garages, and a button that shows the estimated price in millions of rupiah." },
+      { title: "Data analysis", description: "A view of the dataset after cleaning, with prices converted to millions and each house labeled cheap, medium, or expensive by quartile." },
+      { title: "Model evaluation", description: "MAE, MSE, and R2 score on both training and test data, so the quality of the model is visible in the app." },
+      { title: "Insights", description: "A price distribution chart and a correlation heatmap that show how each feature relates to the price." },
+      { title: "Explanation page", description: "A home page that explains the goal, the dataset, the preprocessing, and the method in plain language." },
+    ],
+    contributions: [
+      "Prepared the dataset: renamed columns, dropped unused ones, and converted prices to millions.",
+      "Trained and saved a linear regression model with an 80/20 train and test split.",
+      "Built the Streamlit app with navigation, prediction sliders, charts, and evaluation pages.",
+    ],
+    challenges: [
+      "House prices are heavily skewed, with a few very expensive listings, so a simple linear model fits typical houses better than luxury ones.",
+    ],
+    learnings: [
+      "The full machine learning flow, from raw data to a model people can use in a browser.",
+      "How to read evaluation metrics and what they say about a model's limits.",
+    ],
+    screenshotCaptions: ["Price prediction", "Price distribution", "Dataset view", "Model evaluation"],
+    screenshotCount: 4,
+  },
+  {
     slug: "executive-dashboard",
     title: "Executive Dashboard",
     category: "Web Application · Project",

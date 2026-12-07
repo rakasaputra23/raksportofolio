@@ -423,4 +423,33 @@ export const projectsId: Record<string, Partial<Project>> = {
     ],
     screenshotCaptions: ["Instalasi Proxmox VE", "Mesin virtual di VirtualBox", "Konsol web Proxmox", "Cluster dua node"],
   },
+  "house-price-prediction": {
+    category: "Machine Learning · Tugas Kuliah",
+    summary:
+      "Aplikasi web Streamlit yang memprediksi harga rumah di Tebet, Jakarta Selatan dari luas bangunan, luas tanah, kamar, dan garasi, memakai regresi linear pada sekitar seribu data.",
+    role: "Anggota kelompok (UAS Sistem Cerdas)",
+    timeline: "Des 2024",
+    overview:
+      "Proyek UAS mata kuliah Sistem Cerdas yang dikerjakan kelompok 4. Kami memakai dataset 1.010 data rumah di Tebet, Jakarta Selatan, membersihkan dan mempelajarinya, melatih model regresi linear, lalu menyatukan semuanya dalam aplikasi Streamlit multi-halaman tempat siapa saja bisa memasukkan fitur rumah dan mendapat perkiraan harga.",
+    features: [
+      { title: "Prediksi harga", description: "Slider untuk luas bangunan, luas tanah, kamar tidur, kamar mandi, dan garasi, serta tombol yang menampilkan perkiraan harga dalam jutaan rupiah." },
+      { title: "Analisis data", description: "Tampilan dataset setelah dibersihkan, dengan harga diubah ke jutaan dan tiap rumah diberi label murah, menengah, atau mahal berdasarkan kuartil." },
+      { title: "Evaluasi model", description: "MAE, MSE, dan skor R2 pada data latih dan data uji, sehingga kualitas model terlihat langsung di aplikasi." },
+      { title: "Insight", description: "Grafik distribusi harga dan heatmap korelasi yang menunjukkan hubungan tiap fitur dengan harga." },
+      { title: "Halaman penjelasan", description: "Halaman utama yang menjelaskan tujuan, dataset, praproses, dan metode dengan bahasa yang mudah dipahami." },
+    ],
+    contributions: [
+      "Menyiapkan dataset: mengganti nama kolom, menghapus kolom yang tidak dipakai, dan mengubah harga ke jutaan.",
+      "Melatih dan menyimpan model regresi linear dengan pembagian data latih dan uji 80/20.",
+      "Membangun aplikasi Streamlit dengan navigasi, slider prediksi, grafik, dan halaman evaluasi.",
+    ],
+    challenges: [
+      "Harga rumah sangat condong ke kanan dengan beberapa rumah yang sangat mahal, jadi model linear sederhana lebih cocok untuk rumah biasa daripada rumah mewah.",
+    ],
+    learnings: [
+      "Alur machine learning lengkap, dari data mentah sampai model yang bisa dipakai di browser.",
+      "Cara membaca metrik evaluasi dan apa yang dikatakannya tentang batas kemampuan model.",
+    ],
+    screenshotCaptions: ["Prediksi harga", "Distribusi harga", "Tampilan dataset", "Evaluasi model"],
+  },
 };
