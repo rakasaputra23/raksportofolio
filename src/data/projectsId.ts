@@ -396,4 +396,30 @@ export const projectsId: Record<string, Partial<Project>> = {
     ],
     screenshotCaptions: ["Dashboard phpNuxBill", "Pengaturan paket hotspot", "Halaman login hotspot MikroTik", "Hasil uji kecepatan"],
   },
+  "proxmox-cloud": {
+    category: "Cloud Computing · Tugas Kuliah",
+    summary:
+      "Cluster Proxmox VE dua node dengan penyimpanan bersama NFS di CentOS 7, dibangun bertahap di VirtualBox.",
+    role: "Mahasiswa (Praktikum Cloud Computing)",
+    timeline: "2026",
+    overview:
+      "Tiga praktikum mata kuliah Cloud Computing yang saya gabungkan menjadi satu private cloud kecil. Saya memasang Proxmox VE, mengkloningnya menjadi node kedua lalu menggabungkan keduanya dalam satu cluster, kemudian membangun server CentOS 7 yang membagikan penyimpanan lewat NFS agar semua node di cluster bisa memakainya. Semuanya berjalan sebagai mesin virtual di VirtualBox.",
+    features: [
+      { title: "Instalasi Proxmox VE", description: "Proxmox VE 8.0 dipasang di mesin virtual VirtualBox dengan IP manajemen, gateway, dan DNS tetap, lalu diakses lewat antarmuka web." },
+      { title: "Node kedua lewat kloning", description: "Full clone dari node pertama, dengan hostname, alamat IP, dan antarmuka jaringan baru, serta entri host lama dihapus agar node kedua punya identitas sendiri." },
+      { title: "Cluster", description: "Cluster dibuat di node pertama, lalu node kedua bergabung memakai join information, sehingga keduanya dikelola dari satu tempat." },
+      { title: "Server penyimpanan NFS", description: "CentOS 7 dengan IP statis, layanan NFS dan RPC, port firewall dibuka, dan direktori bersama yang diekspor ke jaringan cluster." },
+      { title: "Storage bersama di Proxmox", description: "Share NFS ditambahkan di tingkat Datacenter agar setiap node bisa menyimpan disk image, ISO, backup, dan container di sana." },
+    ],
+    contributions: [
+      "Memasang Proxmox VE dan mengatur sumber daya mesin virtual serta jaringannya.",
+      "Mengkloning node dan mengonfigurasi ulang hostname, IP, dan entri host lewat command line.",
+      "Membuat cluster dan menggabungkan node kedua ke dalamnya.",
+      "Membangun server NFS CentOS 7 dan menghubungkannya ke cluster sebagai penyimpanan bersama.",
+    ],
+    learnings: [
+      "Bagaimana virtualisasi, clustering, dan penyimpanan bersama bekerja bersama dalam private cloud.",
+      "Mengapa setiap node butuh hostname dan IP sendiri sebelum bergabung ke cluster.",
+    ],
+  },
 };

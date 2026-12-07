@@ -332,6 +332,37 @@ export const projects: Project[] = [
     screenshotCount: 4,
   },
   {
+    slug: "proxmox-cloud",
+    title: "Proxmox Cloud Cluster",
+    category: "Cloud Computing · Coursework",
+    summary:
+      "A two-node Proxmox VE high-availability cluster with shared NFS storage on CentOS 7, built step by step on VirtualBox.",
+    stack: ["Proxmox VE", "VirtualBox", "CentOS 7", "NFS", "Linux", "Virtualization", "Clustering"],
+    featured: false,
+    role: "Student (Cloud Computing practicum)",
+    timeline: "2026",
+    overview:
+      "A set of three practicums for the Cloud Computing class, combined into one small private cloud. I installed Proxmox VE, cloned it into a second node and joined both nodes into a cluster, then built a CentOS 7 server that shares storage over NFS so every node in the cluster can use it. Everything runs as virtual machines on VirtualBox.",
+    features: [
+      { title: "Proxmox VE installation", description: "Proxmox VE 8.0 installed in a VirtualBox virtual machine with a fixed management IP, gateway, and DNS, then opened through its web interface." },
+      { title: "Second node by cloning", description: "A full clone of the first node, with a new hostname, IP address, and network interface, and the old host entry removed so the second node has its own identity." },
+      { title: "Cluster", description: "A cluster created on the first node, and the second node joined with the join information, so both are managed from one place." },
+      { title: "NFS storage server", description: "CentOS 7 with a static IP, the NFS and RPC services, open firewall ports, and a shared directory exported to the cluster network." },
+      { title: "Shared storage in Proxmox", description: "The NFS share added at the Datacenter level so every node can store disk images, ISOs, backups, and containers on it." },
+    ],
+    contributions: [
+      "Installed Proxmox VE and set up the virtual machine resources and network.",
+      "Cloned the node and reconfigured the hostname, IP, and host entries from the command line.",
+      "Created the cluster and joined the second node to it.",
+      "Built the CentOS 7 NFS server and attached it to the cluster as shared storage.",
+    ],
+    learnings: [
+      "How virtualization, clustering, and shared storage work together in a private cloud.",
+      "Why each node needs its own hostname and IP before joining a cluster.",
+    ],
+    screenshotCount: 0,
+  },
+  {
     slug: "executive-dashboard",
     title: "Executive Dashboard",
     category: "Web Application · Project",
