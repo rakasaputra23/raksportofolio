@@ -288,8 +288,10 @@ export const projects: Project[] = [
       "An ESP32-based warehouse monitoring system that reads temperature, humidity, gas level, and motion, stores the data in Firebase, and raises warnings through Telegram.",
     stack: ["ESP32", "C++", "DHT22", "MQ-9", "PIR Sensor", "Firebase", "JavaScript", "Tailwind CSS", "Chart.js", "Telegram"],
     featured: false,
+    role: "Student (Internet of Things final exam)",
+    timeline: "2025",
     overview:
-      "A coursework project for the Internet of Things class. An ESP32 reads a DHT22, an MQ-9, and a PIR sensor every few seconds and sends the readings and warehouse status to Firebase Realtime Database over WiFi. Warning messages are delivered to a Telegram bot.",
+      "The final exam project for the Internet of Things class. An ESP32 reads a DHT22, an MQ-9, and a PIR sensor every few seconds and sends the readings and warehouse status to Firebase Realtime Database over WiFi. Warning messages are delivered to a Telegram bot.",
     features: [
       { title: "Real-time web dashboard", description: "Live sensor cards, warehouse status, temperature and humidity charts, and an activity log read from Firebase." },
       { title: "Temperature and humidity", description: "A DHT22 sensor tracks conditions and flags high temperature or humidity." },
@@ -371,10 +373,10 @@ export const projects: Project[] = [
       "A Streamlit web app that predicts house prices in Tebet, South Jakarta from building size, land size, rooms, and garage, using linear regression on about a thousand listings.",
     stack: ["Python", "Streamlit", "scikit-learn", "pandas", "NumPy", "Matplotlib", "Seaborn"],
     featured: false,
-    role: "Group member (Intelligent Systems final exam)",
+    role: "Student (Intelligent Systems final exam)",
     timeline: "Dec 2024",
     overview:
-      "The final exam project for the Intelligent Systems class, built by group 4. We took a dataset of 1,010 house listings in Tebet, South Jakarta, cleaned it, studied it, trained a linear regression model, and put everything into a multi-page Streamlit app where anyone can enter a house's features and get an estimated price.",
+      "The final exam project for the Intelligent Systems class. I took a dataset of 1,010 house listings in Tebet, South Jakarta, cleaned and studied it, trained a linear regression model, and put everything into a multi-page Streamlit app where anyone can enter a house's features and get an estimated price.",
     features: [
       { title: "Price prediction", description: "Sliders for building area, land area, bedrooms, bathrooms, and garages, and a button that shows the estimated price in millions of rupiah." },
       { title: "Data analysis", description: "A view of the dataset after cleaning, with prices converted to millions and each house labeled cheap, medium, or expensive by quartile." },

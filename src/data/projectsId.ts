@@ -223,10 +223,12 @@ export const projectsId: Record<string, Partial<Project>> = {
   "monitoring-gudang": {
     title: "Sistem Monitoring Gudang",
     category: "IoT · Tugas Kuliah",
+    role: "Mahasiswa (UAS Internet of Things)",
+    timeline: "2025",
     summary:
       "Sistem monitoring gudang berbasis ESP32 yang membaca suhu, kelembapan, level gas, dan gerakan, menyimpan data ke Firebase, dan memberi peringatan lewat Telegram.",
     overview:
-      "Tugas mata kuliah Internet of Things. ESP32 membaca sensor DHT22, MQ-9, dan PIR setiap beberapa detik, lalu mengirim data dan status gudang ke Firebase Realtime Database lewat WiFi. Pesan peringatan dikirim ke bot Telegram.",
+      "Proyek UAS mata kuliah Internet of Things. ESP32 membaca sensor DHT22, MQ-9, dan PIR setiap beberapa detik, lalu mengirim data dan status gudang ke Firebase Realtime Database lewat WiFi. Pesan peringatan dikirim ke bot Telegram.",
     features: [
       { title: "Dashboard web real-time", description: "Kartu sensor, status gudang, grafik suhu dan kelembapan, serta log aktivitas yang dibaca langsung dari Firebase." },
       { title: "Suhu dan kelembapan", description: "Sensor DHT22 memantau kondisi dan menandai suhu atau kelembapan tinggi." },
@@ -427,10 +429,10 @@ export const projectsId: Record<string, Partial<Project>> = {
     category: "Machine Learning · Tugas Kuliah",
     summary:
       "Aplikasi web Streamlit yang memprediksi harga rumah di Tebet, Jakarta Selatan dari luas bangunan, luas tanah, kamar, dan garasi, memakai regresi linear pada sekitar seribu data.",
-    role: "Anggota kelompok (UAS Sistem Cerdas)",
+    role: "Mahasiswa (UAS Sistem Cerdas)",
     timeline: "Des 2024",
     overview:
-      "Proyek UAS mata kuliah Sistem Cerdas yang dikerjakan kelompok 4. Kami memakai dataset 1.010 data rumah di Tebet, Jakarta Selatan, membersihkan dan mempelajarinya, melatih model regresi linear, lalu menyatukan semuanya dalam aplikasi Streamlit multi-halaman tempat siapa saja bisa memasukkan fitur rumah dan mendapat perkiraan harga.",
+      "Proyek UAS mata kuliah Sistem Cerdas. Saya memakai dataset 1.010 data rumah di Tebet, Jakarta Selatan, membersihkan dan mempelajarinya, melatih model regresi linear, lalu menyatukan semuanya dalam aplikasi Streamlit multi-halaman tempat siapa saja bisa memasukkan fitur rumah dan mendapat perkiraan harga.",
     features: [
       { title: "Prediksi harga", description: "Slider untuk luas bangunan, luas tanah, kamar tidur, kamar mandi, dan garasi, serta tombol yang menampilkan perkiraan harga dalam jutaan rupiah." },
       { title: "Analisis data", description: "Tampilan dataset setelah dibersihkan, dengan harga diubah ke jutaan dan tiap rumah diberi label murah, menengah, atau mahal berdasarkan kuartil." },
