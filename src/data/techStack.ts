@@ -20,7 +20,7 @@ export const techStack: TechGroup[] = [
   {
     label: "Backend",
     hint: { en: "APIs and admin systems", id: "API dan sistem admin" },
-    items: ["Laravel", "PHP", "MySQL", "REST API", "Filament", "PDF Generation", "Workflow Design", "Database Management", "Laravel Sanctum", "DOMPDF", "Laravel Excel", "QR Code"],
+    items: ["Laravel", "PHP", "Node.js", "MySQL", "REST API", "Filament", "PDF Generation", "Workflow Design", "Database Management", "Laravel Sanctum", "DOMPDF", "Laravel Excel", "QR Code"],
   },
   {
     label: "IT Support & Networking",
@@ -34,7 +34,17 @@ export const techStack: TechGroup[] = [
       "Cyber Security Basics",
       "Kali Linux",
       "DVWA",
+      "MikroTik",
+      "Winbox",
+      "DHCP",
+      "NAT",
+      "phpNuxBill",
     ],
+  },
+  {
+    label: "Cloud & Virtualization",
+    hint: { en: "Private cloud, clusters, and shared storage", id: "Private cloud, cluster, dan penyimpanan bersama" },
+    items: ["Proxmox VE", "VirtualBox", "CentOS", "NFS", "Virtualization", "Clustering"],
   },
   {
     label: "Mobile",
@@ -54,13 +64,13 @@ export const techStack: TechGroup[] = [
   {
     label: "Tools",
     hint: { en: "Workflow and deployment", id: "Alur kerja dan deployment" },
-    items: ["Git", "GitHub", "Vercel", "IT Project Management", "Team Coordination"],
+    items: ["Git", "GitHub", "Vercel", "XAMPP", "phpMyAdmin", "IT Project Management", "Team Coordination"],
   },
 ];
 
 // Keahlian (bukan teknologi) tidak ikut dihitung pada angka "Teknologi".
 const nonTech = new Set([
   "PDF Generation", "Workflow Design", "Database Management", "IT Technical Support", "Computer Networking",
-  "System Administration", "Cyber Security Basics", "Android Development", "IT Project Management", "Team Coordination",
+  "System Administration", "Cyber Security Basics", "Virtualization", "Clustering", "Android Development", "IT Project Management", "Team Coordination",
 ]);
 export const techCount = new Set(techStack.flatMap((g) => g.items).filter((item) => !nonTech.has(item))).size;

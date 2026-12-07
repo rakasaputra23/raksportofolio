@@ -337,7 +337,7 @@ export const projects: Project[] = [
     category: "Cloud Computing · Coursework",
     summary:
       "A two-node Proxmox VE high-availability cluster with shared NFS storage on CentOS 7, built step by step on VirtualBox.",
-    stack: ["Proxmox VE", "VirtualBox", "CentOS 7", "NFS", "Linux", "Virtualization", "Clustering"],
+    stack: ["Proxmox VE", "VirtualBox", "CentOS", "NFS", "Linux", "Virtualization", "Clustering"],
     featured: false,
     role: "Student (Cloud Computing practicum)",
     timeline: "2026",

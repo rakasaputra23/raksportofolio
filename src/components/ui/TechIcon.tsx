@@ -3,6 +3,7 @@ import {
   siJetpackcompose, siKotlin, siLaravel, siLinux, siMysql, siNextdotjs, siNginx,
   siAlpinedotjs, siArduino, siCplusplus, siEspressif, siFlutter, siJavascript, siKalilinux,
   siNumpy, siOpenjdk, siPandas, siPython, siScikitlearn, siStreamlit, siTelegram,
+  siNodedotjs, siProxmox, siVirtualbox, siCentos, siXampp, siMikrotik, siPhpmyadmin,
   siPhp, siReact, siShadcnui, siTailwindcss, siTypescript, siVercel, siVite,
 } from "simple-icons";
 
@@ -50,6 +51,14 @@ const brands: Record<string, Brand> = {
   "Telegram Bot": siTelegram,
   Telegram: siTelegram,
   "Kali Linux": siKalilinux,
+  "Node.js": siNodedotjs,
+  "Proxmox VE": siProxmox,
+  VirtualBox: siVirtualbox,
+  CentOS: siCentos,
+  "CentOS 7": siCentos,
+  XAMPP: siXampp,
+  MikroTik: siMikrotik,
+  phpMyAdmin: siPhpmyadmin,
 };
 
 // Warna merek yang terlalu gelap untuk latar gelap diganti agar tetap terbaca.
@@ -60,6 +69,9 @@ const readable: Record<string, string> = {
   "150458": "#a99cf0",
   "013243": "#6fa8dc",
   "02569B": "#47c5fb",
+  "293239": "#9fb3c8",
+  "262577": "#8a93f0",
+  "2F61B4": "#5b8def",
 };
 
 // Ikon garis untuk keahlian yang tidak punya logo merek.
