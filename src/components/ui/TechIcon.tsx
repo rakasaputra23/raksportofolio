@@ -3,7 +3,7 @@ import {
   siJetpackcompose, siKotlin, siLaravel, siLinux, siMysql, siNextdotjs, siNginx,
   siAlpinedotjs, siArduino, siCplusplus, siEspressif, siFlutter, siJavascript, siKalilinux,
   siNumpy, siOpenjdk, siPandas, siPython, siScikitlearn, siStreamlit, siTelegram,
-  siNodedotjs, siProxmox, siVirtualbox, siCentos, siXampp, siMikrotik, siPhpmyadmin,
+  siLaragon, siCloudflare, siGooglecloud, siNodedotjs, siProxmox, siVirtualbox, siCentos, siXampp, siMikrotik, siPhpmyadmin,
   siPhp, siReact, siShadcnui, siTailwindcss, siTypescript, siVercel, siVite,
 } from "simple-icons";
 
@@ -52,6 +52,9 @@ const brands: Record<string, Brand> = {
   Telegram: siTelegram,
   "Kali Linux": siKalilinux,
   "Node.js": siNodedotjs,
+  Laragon: siLaragon,
+  Cloudflare: siCloudflare,
+  "Google Cloud Console": siGooglecloud,
   "Proxmox VE": siProxmox,
   VirtualBox: siVirtualbox,
   CentOS: siCentos,

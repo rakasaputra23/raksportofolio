@@ -31,6 +31,7 @@ export const techStack: TechGroup[] = [
       "System Administration",
       "Linux & VPS Deployment",
       "Nginx",
+      "Cloudflare",
       "Cyber Security Basics",
       "Kali Linux",
       "DVWA",
@@ -64,7 +65,7 @@ export const techStack: TechGroup[] = [
   {
     label: "Tools",
     hint: { en: "Workflow and deployment", id: "Alur kerja dan deployment" },
-    items: ["Git", "GitHub", "Vercel", "XAMPP", "phpMyAdmin", "IT Project Management", "Team Coordination"],
+    items: ["Git", "GitHub", "Vercel", "Laragon", "Google Cloud Console", "XAMPP", "phpMyAdmin", "IT Project Management", "Team Coordination"],
   },
 ];
 
