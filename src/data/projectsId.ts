@@ -421,5 +421,6 @@ export const projectsId: Record<string, Partial<Project>> = {
       "Bagaimana virtualisasi, clustering, dan penyimpanan bersama bekerja bersama dalam private cloud.",
       "Mengapa setiap node butuh hostname dan IP sendiri sebelum bergabung ke cluster.",
     ],
+    screenshotCaptions: ["Instalasi Proxmox VE", "Mesin virtual di VirtualBox", "Konsol web Proxmox", "Cluster dua node"],
   },
 };

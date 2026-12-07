@@ -360,7 +360,8 @@ export const projects: Project[] = [
       "How virtualization, clustering, and shared storage work together in a private cloud.",
       "Why each node needs its own hostname and IP before joining a cluster.",
     ],
-    screenshotCount: 0,
+    screenshotCaptions: ["Proxmox VE installer", "Virtual machines in VirtualBox", "Proxmox web console", "Two-node cluster"],
+    screenshotCount: 4,
   },
   {
     slug: "executive-dashboard",
