@@ -29,25 +29,27 @@ export default function CvPage() {
       </div>
 
       {/* Ditampilkan langsung di halaman dengan bingkai yang sama seperti foto profil */}
-      <div className="slide-up">
-        <div className="relative mt-10">
-          <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/50 via-accent/15 to-transparent blur-2xl" />
-          <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
-            <div className="relative overflow-hidden rounded-[1.75rem] bg-white">
-              <Image
-                src="/images/cv-preview.png"
-                alt="CV Mohammad Raka Saputra"
-                width={1406}
-                height={1988}
-                priority
-                sizes="(min-width: 768px) 720px, 100vw"
-                className="h-auto w-full"
-              />
-              <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-white/10" />
+      {["/images/cv-preview.png", "/images/cv-preview-2.png"].map((src, i) => (
+        <div key={src} className="slide-up">
+          <div className="relative mt-10">
+            <div className="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-primary/50 via-accent/15 to-transparent blur-2xl" />
+            <div className="relative rounded-[2rem] bg-gradient-to-br from-accent/50 via-primary/30 to-line p-px">
+              <div className="relative overflow-hidden rounded-[1.75rem] bg-white">
+                <Image
+                  src={src}
+                  alt={`CV Mohammad Raka Saputra, page ${i + 1}`}
+                  width={1406}
+                  height={1988}
+                  priority={i === 0}
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  className="h-auto w-full"
+                />
+                <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-white/10" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 }
