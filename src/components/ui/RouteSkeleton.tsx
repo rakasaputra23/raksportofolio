@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import LottieIcon from "@/components/ui/LottieIcon";
 import loader from "@/lottie/loader.json";

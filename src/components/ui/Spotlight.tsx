@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useScroll } from "framer-motion";
+import { motion, useScroll } from "motion/react";
+import { gsap } from "@/components/ui/gsap";
 
-// Cahaya pada kartu mengikuti kursor, plus garis progres membaca di atas halaman.
+// Cahaya pada kartu mengikuti kursor (satu pembaruan per tick GSAP), plus garis progres membaca di atas halaman (Motion).
 export default function Spotlight() {
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     // Layar sentuh tidak butuh efek kursor, jadi listener tidak dipasang.
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let frame = 0;
-    const apply = (e: PointerEvent) => {
+    let last: PointerEvent | null = null;
+    const apply = () => {
+      const e = last;
+      if (!e) return;
+      last = null;
       const root = document.documentElement.style;
       root.setProperty("--px", `${(e.clientX / window.innerWidth - 0.5) * 14}px`);
       root.setProperty("--py", `${(e.clientY / window.innerHeight - 0.5) * 14}px`);
@@ -23,14 +27,13 @@ export default function Spotlight() {
       card.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 4}deg`);
       card.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 4}deg`);
     };
-    // Maksimal satu pembaruan per frame.
     const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => apply(e));
+      last = e;
     };
     document.addEventListener("pointermove", onMove, { passive: true });
+    gsap.ticker.add(apply);
     return () => {
-      cancelAnimationFrame(frame);
+      gsap.ticker.remove(apply);
       document.removeEventListener("pointermove", onMove);
     };
   }, []);

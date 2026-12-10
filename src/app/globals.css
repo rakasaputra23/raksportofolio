@@ -59,6 +59,16 @@ html[data-theme="light"] {
 }
 
 @theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-primary: var(--primary);
@@ -167,29 +177,10 @@ h2 {
   }
 }
 
-/* ---- Marquee ikon tech stack (jalan otomatis, berhenti saat hover/sentuh) ---- */
-.marquee {
+/* Marquee tech stack: tepi memudar */
+.marquee-fade {
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-.marquee-track {
-  animation: marquee 50s linear infinite;
-  will-change: transform;
-}
-.marquee-reverse {
-  animation-direction: reverse;
-}
-.marquee:hover .marquee-track,
-.marquee:active .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ---- Dua bahasa: keduanya dirender, yang tidak aktif disembunyikan ---- */
@@ -248,29 +239,12 @@ html[data-lang="id"] .lang-btn[data-lang-btn="id"] {
 
 
 
-/* ---- Slide masuk saat scroll (dipicu Slides.tsx). Tanpa kelas .slides-on, semua tampil biasa. ---- */
-.slides-on .slide-up,
-.slides-on .slide-left,
-.slides-on .slide-right {
-  --sx: 0px;
-  --sy: 56px;
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
-}
-@media (min-width: 1024px) {
-  .slides-on .slide-left { --sx: -80px; --sy: 0px; }
-  .slides-on .slide-right { --sx: 80px; --sy: 0px; }
-}
-.slides-on .slide-up:not(.in),
-.slides-on .slide-left:not(.in),
-.slides-on .slide-right:not(.in) {
+/* ---- Slide masuk saat scroll (digerakkan GSAP di Slides.tsx). Tanpa kelas .slides-on, semua tampil biasa. ---- */
+/* Sebelum GSAP mengambil alih (data-gs), elemen disembunyikan agar tidak berkedip. */
+.slides-on .slide-up:not([data-gs]),
+.slides-on .slide-left:not([data-gs]),
+.slides-on .slide-right:not([data-gs]) {
   opacity: 0;
-  transform: translate3d(var(--sx), var(--sy), 0);
-  /* Saat menghilang (gulir ke atas): gerak lembut tanpa jeda berurutan */
-  transition-delay: 0ms;
-  transition-duration: 0.55s, 0.7s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Lenis */
@@ -282,21 +256,10 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* ---- Pembuka hero: satu gerakan berurutan saat halaman dimuat ---- */
-@keyframes hero-rise {
-  from { opacity: 0; transform: translate3d(0, 44px, 0); }
-  to { opacity: 1; transform: none; }
-}
-.hero > div:first-child > * {
-  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.hero > div:first-child > :nth-child(2) { animation-delay: 0.1s; }
-.hero > div:first-child > :nth-child(3) { animation-delay: 0.2s; }
-.hero > div:first-child > :nth-child(4) { animation-delay: 0.3s; }
-.hero > div:first-child > :nth-child(5) { animation-delay: 0.4s; }
-.hero > div:first-child > :nth-child(n + 6) { animation-delay: 0.5s; }
-.hero > div:last-child {
-  animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+/* ---- Pembuka hero: digerakkan GSAP (HeroIntro.tsx). Disembunyikan dulu agar tidak berkedip. ---- */
+.slides-on .hero > div:first-child > *:not([data-gs]),
+.slides-on .hero > div:last-child:not([data-gs]) {
+  opacity: 0;
 }
 
 /* Peran warna: tombol utama (amber), tombol sekunder (cyan), merek (biru-ungu) */
@@ -456,3 +419,8 @@ html.lenis body {
 .btn-cta:hover::before, .btn-cta:active::before { transform: translateX(0); }
 .btn-cta:hover, .btn-cta:active { color: #fff; }
 .btn-sec:active { background-size: 100% 100%; color: #fff; border-color: var(--primary); }
+
+@keyframes dlg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

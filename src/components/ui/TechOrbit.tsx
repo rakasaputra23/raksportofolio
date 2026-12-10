@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { gsap, ScrollTrigger } from "@/components/ui/gsap";
 import TechIcon, { techColor } from "@/components/ui/TechIcon";
 
 const techs = [
@@ -33,26 +34,22 @@ export default function TechOrbit({ children }: { children: ReactNode }) {
     const root = rootRef.current;
     if (!root) return;
 
-    let frame = 0;
-    let last = 0;
     let turn = 0;
-    const tick = (now: number) => {
-      if (last) turn = (turn + (now - last) / (SECONDS_PER_TURN * 1000)) % 1;
-      last = now;
+    const tick = (_time: number, deltaMs: number) => {
+      turn = (turn + deltaMs / (SECONDS_PER_TURN * 1000)) % 1;
       itemRefs.current.forEach((item, i) => item && Object.assign(item.style, place(i, turn)));
-      frame = requestAnimationFrame(tick);
     };
 
-    // Animasi hanya berjalan saat foto terlihat di layar.
-    const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    // Animasi hanya berjalan saat foto terlihat di layar (ScrollTrigger mengatur ticker GSAP).
+    const st = ScrollTrigger.create({
+      trigger: root,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => (self.isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)),
     });
-    observer.observe(root);
     return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
+      st.kill();
+      gsap.ticker.remove(tick);
     };
   }, []);
 

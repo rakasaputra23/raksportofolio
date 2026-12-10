@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Fragment, useEffect, useState } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import T from "@/components/ui/T";
 
 type Props = {
@@ -28,26 +28,9 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
     captionId: captionsId[i] ?? captions[i] ?? `Tangkapan layar ${i + 1}`,
   }));
 
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const isOpen = active !== null;
-
-  // Saat lightbox terbuka: kunci scroll halaman dan pindahkan fokus, lalu kembalikan.
-  useEffect(() => {
-    if (!isOpen) return;
-    const root = document.documentElement;
-    const previous = document.activeElement as HTMLElement | null;
-    root.style.overflow = "hidden";
-    closeRef.current?.focus({ preventScroll: true });
-    return () => {
-      root.style.overflow = "";
-      previous?.focus({ preventScroll: true });
-    };
-  }, [isOpen]);
-
   useEffect(() => {
     if (active === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActive(null);
       if (e.key === "ArrowRight") setActive((v) => (v === null ? v : (v % count) + 1));
       if (e.key === "ArrowLeft") setActive((v) => (v === null ? v : v === 1 ? count : v - 1));
     };
@@ -118,29 +101,12 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
         })}
       </div>
 
-      <AnimatePresence>
+      <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
         {current && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={current.caption}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setActive(null)}
-            data-lenis-prevent
-            className="fixed inset-0 z-[100] grid place-items-center bg-bg/90 p-4 backdrop-blur-md"
-          >
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={() => setActive(null)}
-              aria-label="Close"
-              className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-lg transition hover:border-accent/50"
-            >
-              ×
-            </button>
+          <DialogContent onClick={() => setActive(null)} aria-describedby={undefined}>
+            <DialogTitle className="sr-only">
+              {title} — {current.caption}
+            </DialogTitle>
             <div className="relative h-[80vh] w-[92vw] max-w-5xl" onClick={(e) => e.stopPropagation()}>
               <Image
                 src={current.src}
@@ -153,9 +119,9 @@ export default function ScreenshotGallery({ slug, title, count, captions = [], c
             <p className="absolute bottom-5 font-mono text-xs text-muted">
               <T en={current.caption} id={current.captionId} /> · {current.n}/{count}
             </p>
-          </motion.div>
+          </DialogContent>
         )}
-      </AnimatePresence>
+      </Dialog>
     </>
   );
 }

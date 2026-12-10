@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { navLinks, site } from "@/data/site";
 import T from "@/components/ui/T";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";

@@ -8,6 +8,7 @@ import { techCount } from "@/data/techStack";
 import { getGithubActivity } from "@/lib/github";
 import SocialLinks from "@/components/ui/SocialLinks";
 import CountUp from "@/components/ui/CountUp";
+import HeroIntro from "@/components/ui/HeroIntro";
 
 const stats: { value: string; label: Bi }[] = [
   { value: "1+", label: { en: "Year as software developer", id: "Tahun sebagai software developer" } },
@@ -136,6 +137,7 @@ export default async function Hero() {
           </TechOrbit>
         </div>
       </div>
+      <HeroIntro />
     </section>
   );
 }

@@ -1,34 +1,27 @@
 "use client";
 
 import { useEffect } from "react";
+import { gsap, ScrollTrigger } from "@/components/ui/gsap";
 
 const SEL = ".slide-up, .slide-left, .slide-right";
 
-// Elemen .slide-up/.slide-left/.slide-right:
-// - Saat halaman dibuka/di-refresh/berpindah, yang terlihat di layar muncul bergiliran sampai layar terisi.
+// Elemen .slide-up/.slide-left/.slide-right dianimasikan dengan GSAP + ScrollTrigger:
+// - Saat halaman dibuka/berpindah, yang terlihat di layar muncul bergiliran sampai layar terisi.
 // - Saat menggulir ke bawah, elemen baru meluncur masuk.
-// - Saat menggulir ke atas, hanya elemen di bagian bawah layar yang berbalik menghilang; yang di atas (sudah dilihat) tetap.
-// Memakai MutationObserver, jadi konten yang datang terlambat (streaming / perpindahan halaman) pasti ikut terdeteksi
-// dan tidak pernah tertinggal tersembunyi.
+// - Saat menggulir ke atas, elemen yang kembali ke bawah layar berbalik menghilang (reverse).
+// MutationObserver memastikan konten yang datang terlambat (streaming / perpindahan halaman) ikut terdeteksi.
 export default function Slides() {
   useEffect(() => {
     const known = new WeakSet<Element>();
-    const waiting = new WeakSet<Element>(); // sedang menunggu gilirannya (jangan disentuh IntersectionObserver)
-    const timers = new Set<number>();
+    const triggers: ScrollTrigger[] = [];
+    const tweens: gsap.core.Tween[] = [];
     let debounce = 0;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const el = e.target as HTMLElement;
-          if (waiting.has(el)) continue;
-          if (e.isIntersecting) el.classList.add("in");
-          else if (e.boundingClientRect.top > 0) el.classList.remove("in"); // keluar lewat bawah: berbalik menghilang
-          // keluar lewat atas: tetap tampil, sudah dilihat
-        }
-      },
-      { rootMargin: "0px 0px -14% 0px", threshold: 0 },
-    );
+    const offsets = (el: HTMLElement) => {
+      const wide = window.matchMedia("(min-width: 1024px)").matches;
+      const side = el.classList.contains("slide-left") ? -80 : el.classList.contains("slide-right") ? 80 : 0;
+      return wide && side ? { x: side, y: 0 } : { x: 0, y: 56 };
+    };
 
     const scan = () => {
       if (window.__skeleton) return; // tunggu skeleton perpindahan halaman lepas
@@ -36,34 +29,44 @@ export default function Slides() {
       if (!fresh.length) return;
       const h = window.innerHeight;
 
-      // Jeda berurutan antar saudara kandung untuk elemen yang masuk saat menggulir.
-      const seen = new Map<Element, number>();
-      fresh.forEach((el) => {
-        known.add(el);
-        const n = seen.get(el.parentElement as Element) ?? 0;
-        seen.set(el.parentElement as Element, n + 1);
-        el.style.setProperty("--d", `${Math.min(n, 4) * 90}ms`);
-      });
-
-      // Yang sudah terlihat di layar: muncul bergiliran dari atas ke bawah.
-      const visible = fresh
+      const siblings = new Map<Element, number>();
+      const onScreen = fresh
         .filter((el) => {
           const r = el.getBoundingClientRect();
           return r.top < h * 0.9 && r.bottom > 0;
         })
         .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-      visible.forEach((el, i) => {
-        waiting.add(el);
-        el.style.setProperty("--d", "0ms");
-        const t = window.setTimeout(() => {
-          el.classList.add("in");
-          waiting.delete(el);
-          timers.delete(t);
-        }, 60 + i * 80);
-        timers.add(t);
-      });
 
-      fresh.forEach((el) => io.observe(el));
+      fresh.forEach((el) => {
+        known.add(el);
+        el.dataset.gs = "1";
+        const from = offsets(el);
+        gsap.set(el, { autoAlpha: 0, ...from });
+        const tween = gsap.to(el, { autoAlpha: 1, x: 0, y: 0, duration: 0.9, ease: "expo.out", paused: true });
+        tweens.push(tween);
+
+        const n = siblings.get(el.parentElement as Element) ?? 0;
+        siblings.set(el.parentElement as Element, n + 1);
+        const loadIndex = onScreen.indexOf(el);
+        // Tampil di layar saat dibuka: berurutan dari atas. Selain itu: jeda kecil antar saudara kandung.
+        let delay = loadIndex >= 0 ? 0.06 + loadIndex * 0.08 : Math.min(n, 4) * 0.09;
+
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 86%",
+            onEnter: () => {
+              tween.timeScale(1);
+              gsap.delayedCall(delay, () => tween.play());
+              delay = 0;
+            },
+            onLeaveBack: () => {
+              tween.timeScale(1.6).reverse();
+            },
+          }),
+        );
+      });
+      ScrollTrigger.refresh();
     };
 
     const schedule = () => {
@@ -82,19 +85,20 @@ export default function Slides() {
       const h = window.innerHeight;
       document.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
         if (!known.has(el)) return scan();
-        if (el.classList.contains("in") || waiting.has(el)) return;
         const r = el.getBoundingClientRect();
-        if (r.top < h * 0.8 && r.bottom > 0) el.classList.add("in");
+        if (r.top < h * 0.8 && r.bottom > 0 && Number(gsap.getProperty(el, "opacity")) < 0.05 && !gsap.isTweening(el)) {
+          gsap.to(el, { autoAlpha: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out", overwrite: true });
+        }
       });
     }, 900);
 
     return () => {
       mo.disconnect();
-      io.disconnect();
       window.removeEventListener("route-ready", scan);
       window.clearTimeout(debounce);
       window.clearInterval(guard);
-      timers.forEach(clearTimeout);
+      triggers.forEach((t) => t.kill());
+      tweens.forEach((t) => t.kill());
     };
   }, []);
 
