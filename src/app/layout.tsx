@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import SplitHeadings from "@/components/ui/SplitHeadings";
 import Slides from "@/components/ui/Slides";
 import RouteSkeleton from "@/components/ui/RouteSkeleton";
 import Spotlight from "@/components/ui/Spotlight";
@@ -160,6 +161,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Spotlight />
         <SmoothScroll />
         <Slides />
+        <SplitHeadings />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
